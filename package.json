@@ -1,0 +1,19 @@
+{
+  "name": "jobstart",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plataforma local de microoportunidades y portafolios estudiantiles",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "css": "tailwindcss -i ./src/tailwind.css -o ./public/assets/tailwind.css --minify",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
