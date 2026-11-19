@@ -1,7 +1,7 @@
 # Entrega de revisión 1
 
 **Proyecto:** JobStart<br>
-**Equipo e integrantes:** TODO: nombre del equipo, integrantes, matrículas y roles<br>
+**Equipo e integrantes:** Proyecto individual (1 integrante); nombre y matrícula: —<br>
 **Revisión/fecha:** Semana 1 – 19 nov 2026<br>
 **Repositorio GitHub:** [Amsket/JobStart](https://github.com/Amsket/JobStart)<br>
 **Rama de integración:** develop
@@ -16,15 +16,15 @@ Las historias se describen en [HISTORIAS_USUARIO.md](HISTORIAS_USUARIO.md). La v
 
 | Historia/Issue | Qué hace | Responsable | Rama feature | PR | Estado |
 | --- | --- | --- | --- | --- | --- |
-| HU-01 | Catálogo público de oportunidades abiertas con organización, tipo, modalidad y fecha de cierre. | TODO: responsable | No separada; commit inicial local | TODO: URL/ID | Implementada localmente |
-| HU-02 | Búsqueda por tecnología o habilidad y filtros por tipo y fecha. | TODO: responsable | No separada; commit inicial local | TODO: URL/ID | Implementada localmente |
-| HU-03 [#2](https://github.com/Amsket/JobStart/issues/2) | Perfil estudiantil con biografía, habilidades y enlaces, editable por su titular. | TODO: responsable | No separada; commit inicial local | [PR #1](https://github.com/Amsket/JobStart/pull/1), draft | Implementada localmente; T-13 cubre aislamiento entre cuentas |
-| HU-04 | Alta, edición y eliminación de proyectos propios con enlaces validados. | TODO: responsable | No separada; commit inicial local | TODO: URL/ID | Implementada localmente |
-| HU-05 | Postulación con mensaje, estado pendiente y control de duplicados. | TODO: responsable | No separada; commit inicial local | TODO: URL/ID | Implementada localmente |
-| HU-06 | Consulta del estado de postulaciones del estudiante. | TODO: responsable | No separada; commit inicial local | TODO: URL/ID | Implementada localmente |
-| HU-07 | Creación y actualización de oportunidades por su publicador. | TODO: responsable | No separada; commit inicial local | TODO: URL/ID | Implementada localmente |
-| HU-08 | Cierre de convocatorias y aceptación o rechazo de postulaciones. | TODO: responsable | No separada; commit inicial local | TODO: URL/ID | Implementada localmente |
-| HU-09 | Administración de convocatorias por el rol administrador. | TODO: responsable | No separada; commit inicial local | TODO: URL/ID | Implementada localmente |
+| HU-01 | Catálogo público de oportunidades abiertas con organización, tipo, modalidad y fecha de cierre. | Responsable único | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
+| HU-02 | Búsqueda por tecnología o habilidad y filtros por tipo y fecha. | Responsable único | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
+| HU-03 [#2](https://github.com/Amsket/JobStart/issues/2) | Perfil estudiantil con biografía, habilidades y enlaces, editable por su titular. | Responsable único | No separada; commit inicial local | [PR #1](https://github.com/Amsket/JobStart/pull/1) (test T-13 y evidencia; funcionalidad en commit base) | Implementada localmente; T-13 cubre aislamiento entre cuentas |
+| HU-04 | Alta, edición y eliminación de proyectos propios con enlaces validados. | Responsable único | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
+| HU-05 | Postulación con mensaje, estado pendiente y control de duplicados. | Responsable único | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
+| HU-06 | Consulta del estado de postulaciones del estudiante. | Responsable único | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
+| HU-07 | Creación y actualización de oportunidades por su publicador. | Responsable único | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
+| HU-08 | Cierre de convocatorias y aceptación o rechazo de postulaciones. | Responsable único | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
+| HU-09 | Administración de convocatorias por el rol administrador. | Responsable único | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
 
 ## 3. Instrucciones para ejecutar
 
@@ -70,6 +70,7 @@ La matriz T-01 a T-13 está en [PRUEBAS.md](PRUEBAS.md). La salida actual de 13 
 | T-10 | Crear una convocatoria con una fecha imposible. | La fecha se rechaza con un mensaje de validación. | Aprobada | [salida de pruebas](evidencias/pruebas-2026-11-19.txt); prueba automatizada de API |
 | T-11 | Enviar un cambio sin token CSRF. | El servidor rechaza la petición. | Aprobada | [salida de pruebas](evidencias/pruebas-2026-11-19.txt); prueba automatizada de API |
 | T-12 | Borrar los datos del perfil propio. | Se eliminan el perfil, las habilidades y los proyectos; la cuenta permanece. | Aprobada | [salida de pruebas](evidencias/pruebas-2026-11-19.txt); prueba automatizada de API |
+| T-13 | Manipular el ID de destino en la edición de perfil desde una segunda sesión. | El perfil ajeno permanece intacto; la sesión edita solo el propio. | Aprobada en API | [Salida de 13 pruebas](evidencias/pruebas-13-2026-11-19.txt) |
 
 ### Capturas del recorrido
 
@@ -101,8 +102,8 @@ La matriz T-01 a T-13 está en [PRUEBAS.md](PRUEBAS.md). La salida actual de 13 
 ## 7. Problemas conocidos, pendientes y riesgos
 
 - El repositorio privado está publicado en GitHub; master es la rama predeterminada y las tres ramas solicitadas están enviadas.
-- El PR #1 está abierto como draft y todavía no se ha integrado en develop.
-- Faltan nombres, matrículas, responsables y participación por integrante.
+- El estado del PR #1 y su eventual integración se consultan en GitHub. La revisión técnica asistida por IA no constituye aprobación humana independiente.
+- Proyecto individual (un responsable); nombre y matrícula sin proporcionar (—). La contribución verificable se enlaza al historial de GitHub.
 - La salida automatizada actual cubre T-01 a T-13. Las cuatro capturas corresponden al recorrido visual solicitado y no son capturas de cada caso automatizado.
 - La implementación usa JavaScript de navegador, Node.js HTTP integrado y SQLite; la guía solo enumera PHP + SQLite, JavaScript + Firebase o PHP + SQLite + API externa. No usa Express, pero el stack Node.js + SQLite no está entre las opciones indicadas.
 - Node.js puede mostrar un aviso ExperimentalWarning para node:sqlite. Las sesiones son en memoria y se pierden al reiniciar el servidor.
@@ -112,8 +113,7 @@ La matriz T-01 a T-13 está en [PRUEBAS.md](PRUEBAS.md). La salida actual de 13 
 
 | Integrante | Actividades realizadas | Evidencia/commits |
 | --- | --- | --- |
-| TODO: nombre y matrícula | TODO: describir contribuciones | TODO: enlaces a commits y PR |
-| TODO: nombre y matrícula | TODO: describir contribuciones | TODO: enlaces a commits y PR |
+| — (responsable único; matrícula sin proporcionar) | Proyecto inicial y entrega de evidencias documentadas | [Commit base](https://github.com/Amsket/JobStart/commit/5160bb1) · [PR #1](https://github.com/Amsket/JobStart/pull/1) |
 
 ## 9. Guion de demostración
 
