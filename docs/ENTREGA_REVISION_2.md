@@ -1,7 +1,7 @@
 # Entrega de revisión 2
 
 **Proyecto:** JobStart  
-**Equipo e integrantes:** TODO: completar con el equipo real  
+**Equipo e integrantes:** Proyecto individual (1 integrante); nombre y matrícula: —  
 **Revisión/fecha:** Semana 2 – 26 nov 2026 (material preparado antes de la fecha; revisión no realizada)  
 **Repositorio GitHub:** [Amsket/JobStart](https://github.com/Amsket/JobStart)  
 **Rama de integración:** develop  
@@ -15,13 +15,13 @@ Preparar la revisión de persistencia, operaciones de escritura/lectura, permiso
 
 | Historia/Issue | Qué hace | Responsable | Rama feature | PR | Estado |
 | --- | --- | --- | --- | --- | --- |
-| HU-03 [#2](https://github.com/Amsket/JobStart/issues/2) | Perfil, habilidades y enlaces del estudiante. | TODO | feature/evidencias-revision-1 | [PR #1](https://github.com/Amsket/JobStart/pull/1) (draft) | Implementado localmente; el control por sesión está probado en T-13 |
-| HU-04 [#9](https://github.com/Amsket/JobStart/issues/9) | CRUD de proyectos propios con URL de repositorio/evidencia. | TODO | Incluido en el commit base local | TODO: PR rastreable | Implementado; prueba automatizada |
-| HU-05 [#11](https://github.com/Amsket/JobStart/issues/11) | Envío de interés a una oportunidad vigente. | TODO | Incluido en el commit base local | TODO: PR rastreable | Implementado; pendiente prueba manual documentada |
-| HU-06 [#5](https://github.com/Amsket/JobStart/issues/5) | Consulta de postulaciones y sus estados. | TODO | Incluido en el commit base local | TODO: PR rastreable | Implementado; aceptación automatizada |
-| HU-07 [#4](https://github.com/Amsket/JobStart/issues/4) | CRUD de oportunidades para publicadores. | TODO | Incluido en el commit base local | TODO: PR rastreable | Implementado; autorización parcial probada |
-| HU-08 [#6](https://github.com/Amsket/JobStart/issues/6) | Cierre y resolución de postulaciones. | TODO | Incluido en el commit base local | TODO: PR rastreable | Implementado; rechazo debe añadirse a pruebas |
-| HU-09 [#12](https://github.com/Amsket/JobStart/issues/12) | Administración de oportunidades. | TODO | Incluido en el commit base local | TODO: PR rastreable | Implementado; falta caso automatizado explícito |
+| HU-03 [#2](https://github.com/Amsket/JobStart/issues/2) | Perfil, habilidades y enlaces del estudiante. | Responsable único | — (perfil en commit base; evidencia en feature) | [PR #1](https://github.com/Amsket/JobStart/pull/1) (test T-13 y evidencia; funcionalidad en commit base) | Implementado localmente; el control por sesión está probado en T-13 |
+| HU-04 [#9](https://github.com/Amsket/JobStart/issues/9) | CRUD de proyectos propios con URL de repositorio/evidencia. | Responsable único | Incluido en el commit base local | — (sin PR histórico) | Implementado; prueba automatizada |
+| HU-05 [#11](https://github.com/Amsket/JobStart/issues/11) | Envío de interés a una oportunidad vigente. | Responsable único | Incluido en el commit base local | — (sin PR histórico) | Implementado; prueba manual M-02 documentada |
+| HU-06 [#5](https://github.com/Amsket/JobStart/issues/5) | Consulta de postulaciones y sus estados. | Responsable único | Incluido en el commit base local | — (sin PR histórico) | Implementado; aceptación automatizada |
+| HU-07 [#4](https://github.com/Amsket/JobStart/issues/4) | CRUD de oportunidades para publicadores. | Responsable único | Incluido en el commit base local | — (sin PR histórico) | Implementado; autorización parcial probada |
+| HU-08 [#6](https://github.com/Amsket/JobStart/issues/6) | Cierre y resolución de postulaciones. | Responsable único | Incluido en el commit base local | — (sin PR histórico) | Implementado; rechazo debe añadirse a pruebas |
+| HU-09 [#12](https://github.com/Amsket/JobStart/issues/12) | Administración de oportunidades. | Responsable único | Incluido en el commit base local | — (sin PR histórico) | Implementado; falta caso automatizado explícito |
 
 ## 3. Instrucciones para ejecutar
 
@@ -40,7 +40,7 @@ SQLite almacena usuarios, perfiles, habilidades, proyectos, oportunidades, habil
 
 ## 5. Matriz de pruebas
 
-Resultados automatizados actuales: T-01 a T-13 aprobadas en local. La matriz está en [PRUEBAS.md](PRUEBAS.md); evidencia visual del recorrido está en [evidencias](evidencias/). Aún no se ejecutó ni registró la lista manual de esta revisión.
+Resultados automatizados actuales: T-01 a T-13 aprobadas en local. La matriz está en [PRUEBAS.md](PRUEBAS.md); evidencia visual del recorrido está en [evidencias](evidencias/). Se registraron seis comprobaciones manuales parciales (M-01 a M-06); aún faltan aceptación/rechazo de publicador y validación visual de URL.
 
 | ID | Acción | Resultado esperado | Resultado actual | Evidencia | Estado |
 | --- | --- | --- | --- | --- | --- |
@@ -58,7 +58,7 @@ Resultados automatizados actuales: T-01 a T-13 aprobadas en local. La matriz est
 
 - Repositorio: [Amsket/JobStart](https://github.com/Amsket/JobStart).
 - Issues de historias: [HU-01](https://github.com/Amsket/JobStart/issues/3), [HU-02](https://github.com/Amsket/JobStart/issues/8), [HU-03](https://github.com/Amsket/JobStart/issues/2), [HU-04](https://github.com/Amsket/JobStart/issues/9), [HU-05](https://github.com/Amsket/JobStart/issues/11), [HU-06](https://github.com/Amsket/JobStart/issues/5), [HU-07](https://github.com/Amsket/JobStart/issues/4), [HU-08](https://github.com/Amsket/JobStart/issues/6), [HU-09](https://github.com/Amsket/JobStart/issues/12).
-- PR de evidencias [#1](https://github.com/Amsket/JobStart/pull/1): draft y sin merge.
+- PR de evidencias [#1](https://github.com/Amsket/JobStart/pull/1): consultar estado y resultado de revisión en GitHub.
 - Issues de revisiones: [Review 2](https://github.com/Amsket/JobStart/issues/7), [entrega final](https://github.com/Amsket/JobStart/issues/10).
 - Commits, PR adicionales y release: pendientes; no se atribuyen contribuciones retroactivas.
 
@@ -67,14 +67,14 @@ Resultados automatizados actuales: T-01 a T-13 aprobadas en local. La matriz est
 - El curso permite PHP + SQLite, JavaScript + Firebase o PHP + SQLite + API externa. Esta implementación usa JavaScript de navegador, Node.js con servidor HTTP propio y SQLite. No usa PHP ni Firebase y, aunque no usa Express ni otro framework, la opción Node.js + SQLite no coincide literalmente con los stacks permitidos. Esto puede afectar la evaluación de cumplimiento tecnológico. Requiere decisión docente antes de una migración importante.
 - Hay registro manual de restart persistence, duplicate UI state y empty catalog state. Falta prueba manual de rechazo de postulaciones y validación de URL.
 - El suite actual cubre vencimiento, duplicado, acceso de publicador, CSRF y propiedad entre dos estudiantes (T-13). Faltan escenarios específicos de URL inválida y rol administrador.
-- El PR #1 está en draft; falta revisión humana y merge.
+- Proyecto individual: no existe otro integrante para hacer revisión. Se publica revisión técnica asistida por IA y el estado del PR se verifica en GitHub.
 - No se inventan responsables ni integrantes; quedan pendientes.
 
 ## 8. Participación por integrante
 
 | Integrante | Actividades realizadas | Evidencia |
 | --- | --- | --- |
-| TODO: nombre y matrícula | TODO: contribuciones reales | TODO: commits/PR |
+| — (responsable único; matrícula sin proporcionar) | Desarrollo base y evidencia de pruebas documentada | [Commit base](https://github.com/Amsket/JobStart/commit/5160bb1) · [PR #1](https://github.com/Amsket/JobStart/pull/1) |
 
 ## 9. Guion de demostración
 
