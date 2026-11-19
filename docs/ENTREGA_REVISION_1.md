@@ -101,7 +101,7 @@ La matriz T-01 a T-16 está en [PRUEBAS.md](PRUEBAS.md). La salida actual está 
 - Documento de entrega: [f93828f](https://github.com/Amsket/JobStart/commit/f93828f).
 - PR hacia develop: [#1](https://github.com/Amsket/JobStart/pull/1) (integrado); [#14](https://github.com/Amsket/JobStart/pull/14) agrega cobertura automatizada; [#15](https://github.com/Amsket/JobStart/pull/15) organiza evidencia final. No se atribuye aprobación humana.
 - Issues HU: [#2](https://github.com/Amsket/JobStart/issues/2), [#3](https://github.com/Amsket/JobStart/issues/3), [#4](https://github.com/Amsket/JobStart/issues/4), [#5](https://github.com/Amsket/JobStart/issues/5), [#6](https://github.com/Amsket/JobStart/issues/6), [#8](https://github.com/Amsket/JobStart/issues/8), [#9](https://github.com/Amsket/JobStart/issues/9), [#11](https://github.com/Amsket/JobStart/issues/11), [#12](https://github.com/Amsket/JobStart/issues/12).
-- Release y etiqueta: pendientes hasta concluir la verificación técnica y de aceptación.
+- [Release v1.0.0](https://github.com/Amsket/JobStart/releases/tag/v1.0.0) publicado después de verificaciones técnicas; no implica evaluación docente ni aprobación del stack por el instructor.
 
 ## 8. Problemas conocidos, pendientes y riesgos
 
@@ -117,7 +117,7 @@ La matriz T-01 a T-16 está en [PRUEBAS.md](PRUEBAS.md). La salida actual está 
 
 | Integrante | Actividades realizadas | Evidencia/commits |
 | --- | --- | --- |
-| — (responsable único; matrícula —) | Trabajo individual verificable en el historial disponible; no se atribuye retrospectivamente autoría de commits sin datos de autor confirmados. | [Commit base](https://github.com/Amsket/JobStart/commit/5160bb1) · [PR #1](https://github.com/Amsket/JobStart/pull/1) · [PR #14](https://github.com/Amsket/JobStart/pull/14) · [PR #15](https://github.com/Amsket/JobStart/pull/15) |
+| — (responsable único; matrícula —) | Trabajo individual verificable en el historial disponible; no se atribuye retrospectivamente autoría de commits sin datos de autor confirmados. | [Commit base](https://github.com/Amsket/JobStart/commit/5160bb1) · [PR #1](https://github.com/Amsket/JobStart/pull/1) · [PR #14](https://github.com/Amsket/JobStart/pull/14) · [PR #15](https://github.com/Amsket/JobStart/pull/15) · [PR #16](https://github.com/Amsket/JobStart/pull/16) |
 
 ## 10. Guion de demostración
 
