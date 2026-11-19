@@ -91,8 +91,9 @@ La matriz T-01 a T-12 está transcrita de [PRUEBAS.md](PRUEBAS.md). La salida de
 
 ## 6. GitHub: commits, PR, issues y release
 
-- Commit base local: 77beadf, chore: iniciar repositorio JobStart. Enlace GitHub: TODO: URL del commit.
-- Commits de evidencias: TODO: enlaces GitHub cuando exista el repositorio remoto.
+- Commit base local: 5160bb1, chore: iniciar repositorio JobStart. Enlace GitHub: TODO: URL del commit.
+- Automatización de capturas: 48e3733. Capturas: 1e7c093. Enlace GitHub: TODO: URLs de los commits.
+- Documento de entrega: f93828f. Actualización de README y flujo GitHub: e615a55. Enlace GitHub: TODO: URLs de los commits.
 - PR hacia develop: TODO: URL e ID; todavía no creado.
 - Issues: TODO: enlaces o IDs que correspondan.
 - Release y etiqueta: TODO; no creados.

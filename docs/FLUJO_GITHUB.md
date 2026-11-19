@@ -4,7 +4,7 @@
 
 JobStart ya tiene un repositorio Git propio dentro de esta carpeta. Se comprobó la raíz con git rev-parse --show-toplevel; apunta a JobStart y el remoto del directorio padre no se modificó.
 
-- master y develop parten del commit local 77beadf, chore: iniciar repositorio JobStart.
+- master y develop parten del commit local 5160bb1, chore: iniciar repositorio JobStart.
 - feature/evidencias-revision-1 se creó desde develop para esta entrega.
 - gh auth status funciona, pero todavía no se confirmó la URL del repositorio GitHub.
 - No se creó un repositorio remoto, no se agregó origin y no se han enviado commits.
