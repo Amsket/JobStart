@@ -1,9 +1,9 @@
 # Entrega de revisión 1
 
-**Proyecto:** JobStart  
-**Equipo e integrantes:** TODO: nombre del equipo, integrantes, matrículas y roles  
-**Revisión/fecha:** Semana 1 – 19 nov 2026  
-**Repositorio GitHub:** TODO: URL del repositorio  
+**Proyecto:** JobStart<br>
+**Equipo e integrantes:** TODO: nombre del equipo, integrantes, matrículas y roles<br>
+**Revisión/fecha:** Semana 1 – 19 nov 2026<br>
+**Repositorio GitHub:** TODO: URL del repositorio<br>
 **Rama de integración:** develop
 
 ## 1. Objetivo de esta entrega
