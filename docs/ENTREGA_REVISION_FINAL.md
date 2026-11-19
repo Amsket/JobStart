@@ -82,7 +82,7 @@ Estado comprobado hasta el 19 nov 2026: T-01 a T-16 automatizadas aprobadas. La 
 - Issues HU: #2 a #12 según su mapeo en la [entrega de revisión 2](ENTREGA_REVISION_2.md).
 - PR #1, #14 y [#15](https://github.com/Amsket/JobStart/pull/15) están integrados en `develop`; el release [PR #16](https://github.com/Amsket/JobStart/pull/16) está integrado en `master`.
 - No existe aprobación humana de pares; es un proyecto individual. La autoevaluación asistida no se presenta como aprobación independiente.
-- La etiqueta anotada [v1.0.0](https://github.com/Amsket/JobStart/releases/tag/v1.0.0) y el release están publicados en el commit `e11bd1f4187244fa0fed46d1450b4caec9fa03d2`. Falta sincronizar `release/1.0.0` hacia `develop` mediante PR.
+- La etiqueta anotada [v1.0.0](https://github.com/Amsket/JobStart/releases/tag/v1.0.0) y el release están publicados en el commit `e11bd1f4187244fa0fed46d1450b4caec9fa03d2`. La sincronización hacia `develop` se integró mediante [PR #17](https://github.com/Amsket/JobStart/pull/17), merge commit `4cceb8b10763141071ab5ca0fb57e87ea909877e`.
 - El proyecto tiene un solo integrante; no se atribuye aprobación a otra persona. La auditoría técnica asistida por IA está documentada en el PR.
 
 ## 8. Problemas, pendientes y riesgos
@@ -100,7 +100,7 @@ Estado comprobado hasta el 19 nov 2026: T-01 a T-16 automatizadas aprobadas. La 
 
 | Integrante | Aportación realizada | Commits/Issues/PR |
 | --- | --- | --- |
-| — (responsable único; matrícula —) | Trabajo individual verificable en el historial disponible; no se atribuye retrospectivamente autoría de commits sin datos de autor confirmados. | [Commit base](https://github.com/Amsket/JobStart/commit/5160bb1) · [PR #1](https://github.com/Amsket/JobStart/pull/1) · [PR #14](https://github.com/Amsket/JobStart/pull/14) · [PR #15](https://github.com/Amsket/JobStart/pull/15) · [PR #16](https://github.com/Amsket/JobStart/pull/16) |
+| — (responsable único; matrícula —) | Trabajo individual verificable en el historial disponible; no se atribuye retrospectivamente autoría de commits sin datos de autor confirmados. | [Commit base](https://github.com/Amsket/JobStart/commit/5160bb1) · [PR #1](https://github.com/Amsket/JobStart/pull/1) · [PR #14](https://github.com/Amsket/JobStart/pull/14) · [PR #15](https://github.com/Amsket/JobStart/pull/15) · [PR #16](https://github.com/Amsket/JobStart/pull/16) · [PR #17](https://github.com/Amsket/JobStart/pull/17) |
 
 ## 10. Guion de demostración (8–10 minutos)
 
