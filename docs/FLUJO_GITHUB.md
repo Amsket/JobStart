@@ -1,14 +1,14 @@
 # Flujo de GitHub
 
-## Estado al 19 de noviembre de 2026
+## Estado actualizado
 
-JobStart ya tiene un repositorio Git propio dentro de esta carpeta. Se comprobó la raíz con git rev-parse --show-toplevel; apunta a JobStart y el remoto del directorio padre no se modificó.
+La raíz Git es esta carpeta. El repositorio padre y su remoto no se modificaron. El repositorio privado está en [Amsket/JobStart](https://github.com/Amsket/JobStart), con origin apuntando a ese URL.
 
 - master y develop parten del commit local 5160bb1, chore: iniciar repositorio JobStart.
-- feature/evidencias-revision-1 se creó desde develop para esta entrega.
-- gh auth status funciona, pero todavía no se confirmó la URL del repositorio GitHub.
-- No se creó un repositorio remoto, no se agregó origin y no se han enviado commits.
-- El primer pull request hacia develop y el release siguen pendientes.
+- feature/evidencias-revision-1 se creó desde develop para esta entrega y está publicada.
+- master es la rama predeterminada de GitHub. Las tres ramas locales están publicadas.
+- PR #1 está abierto como draft hacia develop; no se ha mergeado ni aprobado.
+- No hay release branch ni etiqueta v1.0.0; están bloqueadas por la compatibilidad tecnológica y aceptación pendiente.
 
 ## Ramas de la guía
 
@@ -21,26 +21,8 @@ El código original de HU-01 a HU-09 quedó en el commit inicial local; no se in
 
 ## Publicación pendiente
 
-Cuando se confirme el nombre y la visibilidad del repositorio, si aún no existe se puede crear con GitHub CLI desde esta carpeta:
-
-    gh repo create OWNER/JobStart --source . --remote origin
-
-Si el repositorio ya existe, agrega la URL confirmada:
-
-    git remote add origin URL_DEL_REPOSITORIO
-
-Después publica las ramas locales:
-
-    git push -u origin master
-    git push -u origin develop
-    git push -u origin feature/evidencias-revision-1
-
-Abre el primer PR desde feature/evidencias-revision-1 hacia develop:
-
-    gh pr create --base develop --head feature/evidencias-revision-1 --title "docs: evidencias de la revision 1" --body "Agrega las capturas del catálogo, la búsqueda por JavaScript, el detalle y el perfil de estudiante. Incluye la plantilla de entrega de Semana 1, la automatización de capturas y la actualización del estado de GitHub. No modifica el comportamiento de la aplicación."
-
-No uses el remoto del directorio padre: pertenece a otro proyecto.
+Los pasos iniciales ya se realizaron. Para ver PR #1 usa https://github.com/Amsket/JobStart/pull/1. No usar el remoto del directorio padre.
 
 ## Release
 
-Al cerrar la versión, crea release/número desde develop. Integra esa rama a master mediante pull request, etiqueta el commit integrado y devuelve los cambios del release a develop mediante otro pull request, según la guía del curso. Todavía no se ha realizado ninguna de esas acciones.
+No iniciar release/1.0.0 hasta resolver la compatibilidad del stack, cerrar criterios de aceptación, obtener la revisión requerida y pasar pruebas. Después: feature/* → develop → release/1.0.0 → master, y sincronizar release/1.0.0 de regreso a develop mediante PR. Ninguna de esas integraciones o etiquetas se ha realizado.
