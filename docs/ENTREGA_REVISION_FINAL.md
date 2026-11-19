@@ -52,13 +52,13 @@ Estado comprobado hasta el 19 nov 2026: T-01 a T-13 automatizadas aprobadas. La 
 | ID | Acción | Resultado esperado | Resultado actual | Evidencia | Estado |
 | --- | --- | --- | --- | --- | --- |
 | F-T01 | Leer catálogo y filtrar por JavaScript. | Solo resultados coincidentes y vigentes. | Automatizado y capturado en navegador. | [Catálogo](evidencias/01-catalogo.png), [búsqueda](evidencias/02-busqueda.png) | Verificado |
-| F-T02 | Guardar perfil/proyecto y consultar tras reiniciar servidor. | Datos persistentes en SQLite. | Lectura tras escritura probada; reinicio no documentado aún. | [T-02/T-03](evidencias/pruebas-2026-11-19.txt) | Parcial |
+| F-T02 | Enviar postulación, reiniciar servidor con la misma ruta SQLite y consultar tras iniciar sesión de nuevo. | Datos persistentes en SQLite. | Postulación, mensaje y estado pendiente reaparecieron; perfil semilla también cargó. No se probó una edición de perfil atravesando restart. | [Registro manual](evidencias/pruebas-manuales-2026-11-19.md), [captura](evidencias/07-postulacion-pendiente-persistida.png) | Verificado parcialmente |
 | F-T03 | Usuario A intenta modificar perfil de usuario B. | B conserva sus datos. | Automatizado en T-13 usando dos sesiones. | [Salida T-13](evidencias/pruebas-13-2026-11-19.txt) | Verificado en API |
 | F-T04 | Enviar solicitud a una convocatoria vencida. | Rechazo y cero filas nuevas. | Automatizado en T-06. | [salida anterior](evidencias/pruebas-2026-11-19.txt) | Verificado en API |
 | F-T05 | Enviar solicitudes duplicadas. | Una sola postulación por pareja usuario/oportunidad. | Automatizado en T-05 y restricción SQLite. | [schema](../database/schema.sql) | Verificado en API/DB |
-| F-T06 | Probar estado pendiente, aceptado y rechazado. | Los tres valores persisten y se muestran. | Aceptación probada; rechazo pendiente de caso automatizado explícito. | [T-09](evidencias/pruebas-2026-11-19.txt) | Parcial |
+| F-T06 | Probar estado pendiente, aceptado y rechazado. | Los tres valores persisten y se muestran. | Pendiente observado manualmente; aceptada probada en API; rechazada pendiente. | [Registro manual](evidencias/pruebas-manuales-2026-11-19.md), [T-09](evidencias/pruebas-13-2026-11-19.txt) | Parcial |
 | F-T07 | Guardar URLs inválidas y fecha imposible. | Validación visible; no persistir. | Fecha imposible probada; URL inválida pendiente de caso dedicado. | [T-10](evidencias/pruebas-2026-11-19.txt) | Parcial |
-| F-T08 | Revisar navegación responsive y estado vacío. | Menú usable y mensaje cuando no hay datos. | CSS responsive y textos vacíos existen; falta evidencia de viewport y captura. | [capturas actuales](evidencias/) | Pendiente de evidencia |
+| F-T08 | Revisar navegación responsive y estado vacío. | Menú usable y mensaje cuando no hay datos. | Estado vacío de búsqueda confirmado y capturado; responsive aún no probado en viewport pequeño. | [Estado vacío](evidencias/05-catalogo-sin-resultados.png), [registro manual](evidencias/pruebas-manuales-2026-11-19.md) | Parcial |
 
 ## 6. GitHub: commits, Issues, PR y release
 
@@ -71,9 +71,9 @@ Estado comprobado hasta el 19 nov 2026: T-01 a T-13 automatizadas aprobadas. La 
 ## 7. Problemas, pendientes y riesgos
 
 - **Compatibilidad de tecnología:** la guía enumera PHP + SQLite, JavaScript + Firebase, o PHP + SQLite + API externa. El proyecto usa JavaScript de navegador, Node.js con HTTP integrado y SQLite. No usa PHP, Firebase, API externa ni Express. Node.js + SQLite no coincide con las opciones enumeradas, por lo que existe riesgo de incumplir la restricción. No se hizo una migración mayor sin autorización.
-- Persistencia tras reinicio debe probarse manualmente en una sesión documentada.
+- Persistencia de una postulación tras restart ya está documentada; falta repetirla para una edición de perfil y proyecto.
 - Faltan casos automatizados específicos para URL malformada, rechazo de postulación, rol administrador y estados vacíos.
-- Falta completar al menos cinco pruebas manuales reales, incluyendo dos negativas, y adjuntar sus evidencias.
+- Se documentaron seis acciones browser; faltan pruebas manuales de rechazo/aceptación por publicador y URL inválida, con capturas.
 - La revisión final está fechada para el futuro y este documento es preparación, no constancia de evaluación.
 - Faltan integrantes, matrículas, responsables y contribuciones auténticas.
 - El release requiere PR a master, merge legítimo, etiqueta v1.0.0 y sincronización por PR a develop.

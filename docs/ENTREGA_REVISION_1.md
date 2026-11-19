@@ -54,7 +54,7 @@ En esta revisión se agregaron capturas de recorrido, una plantilla de entrega y
 
 ## 5. Evidencia de pruebas
 
-La matriz T-01 a T-13 está en [PRUEBAS.md](PRUEBAS.md). La salida actual de 13 pruebas está en [pruebas-13-2026-11-19.txt](evidencias/pruebas-13-2026-11-19.txt). Las capturas documentan pantallas del recorrido y no sustituyen la salida automatizada de las pruebas de API.
+La matriz T-01 a T-13 está en [PRUEBAS.md](PRUEBAS.md). La salida actual de 13 pruebas está en [pruebas-13-2026-11-19.txt](evidencias/pruebas-13-2026-11-19.txt). Las acciones browser verificadas y sus límites están en [pruebas-manuales-2026-11-19.md](evidencias/pruebas-manuales-2026-11-19.md).
 
 | ID | Acción | Resultado esperado | Resultado | Evidencia |
 | --- | --- | --- | --- | --- |
@@ -94,7 +94,7 @@ La matriz T-01 a T-13 está en [PRUEBAS.md](PRUEBAS.md). La salida actual de 13 
 - Commit base: [5160bb1](https://github.com/Amsket/JobStart/commit/5160bb1).
 - Automatización: [48e3733](https://github.com/Amsket/JobStart/commit/48e3733). Capturas: [1e7c093](https://github.com/Amsket/JobStart/commit/1e7c093).
 - Documento de entrega: [f93828f](https://github.com/Amsket/JobStart/commit/f93828f).
-- PR hacia develop: [#1](https://github.com/Amsket/JobStart/pull/1), abierto como draft; no integrado.
+- PR hacia develop: [#1](https://github.com/Amsket/JobStart/pull/1), listo para revisión; no integrado ni aprobado.
 - Issues HU: [#2](https://github.com/Amsket/JobStart/issues/2), [#3](https://github.com/Amsket/JobStart/issues/3), [#4](https://github.com/Amsket/JobStart/issues/4), [#5](https://github.com/Amsket/JobStart/issues/5), [#6](https://github.com/Amsket/JobStart/issues/6), [#8](https://github.com/Amsket/JobStart/issues/8), [#9](https://github.com/Amsket/JobStart/issues/9), [#11](https://github.com/Amsket/JobStart/issues/11), [#12](https://github.com/Amsket/JobStart/issues/12).
 - Release y etiqueta: TODO; no creados.
 

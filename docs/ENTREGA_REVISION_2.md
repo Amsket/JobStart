@@ -44,14 +44,14 @@ Resultados automatizados actuales: T-01 a T-13 aprobadas en local. La matriz est
 
 | ID | Acción | Resultado esperado | Resultado actual | Evidencia | Estado |
 | --- | --- | --- | --- | --- | --- |
-| R2-T01 | Guardar perfil, reiniciar servidor y volver a consultarlo. | Los datos persisten en SQLite. | No ejecutada como prueba manual; API automatizada confirma lectura tras escritura. | [T-02](evidencias/pruebas-2026-11-19.txt) | Pendiente manual |
+| R2-T01 | Enviar una postulación, detener y reiniciar el servidor con la misma ruta SQLite, iniciar sesión y consultarla. | La postulación y estado persisten. | La postulación y mensaje pendiente reaparecieron tras el reinicio. Perfil semilla también cargó tras reinicio; no se editó el perfil en esta prueba. | [Registro manual](evidencias/pruebas-manuales-2026-11-19.md), [captura](evidencias/07-postulacion-pendiente-persistida.png) | Verificada para postulación |
 | R2-T02 | Crear y editar un proyecto propio. | Los cambios se conservan y el proyecto se puede consultar. | Aprobada en API. | [T-03](evidencias/pruebas-2026-11-19.txt) | Verificada en API |
 | R2-T03 | Publicador crea/edita oportunidad propia. | Se conserva el cambio. | Aprobada en API. | [T-07](evidencias/pruebas-2026-11-19.txt) | Verificada en API |
 | R2-T04 | Publicador modifica oportunidad ajena. | Se rechaza por permiso. | Aprobada en API. | [T-08](evidencias/pruebas-2026-11-19.txt) | Verificada en API |
 | R2-T05 | Estudiante intenta publicar oportunidad. | Se rechaza por rol. | Aprobada en API. | [T-04](evidencias/pruebas-2026-11-19.txt) | Verificada en API |
 | R2-T06 | Usuario intenta cambiar el perfil de otra cuenta. | La sesión solo modifica su propio perfil. | Aprobada en T-13; el API deriva el dueño de la sesión y no acepta ID objetivo. | [Salida T-13](evidencias/pruebas-13-2026-11-19.txt) | Verificada en API |
 | R2-T07 | Enviar postulación repetida y a oportunidad vencida. | Rechazar ambos casos sin duplicar filas. | Aprobadas en API. | [T-05 y T-06](evidencias/pruebas-2026-11-19.txt) | Verificada en API |
-| R2-T08 | Transitar una postulación por pendiente, aceptada y rechazada. | Mostrar y persistir los tres estados. | Pendiente y aceptada están cubiertas; transición a rechazada sin prueba automatizada. | [T-09](evidencias/pruebas-2026-11-19.txt) | Parcial |
+| R2-T08 | Transitar una postulación por pendiente, aceptada y rechazada. | Mostrar y persistir los tres estados. | Pendiente observada en browser tras reinicio; aceptada probada en API; rechazada no verificada. | [Registro manual](evidencias/pruebas-manuales-2026-11-19.md), [T-09](evidencias/pruebas-13-2026-11-19.txt) | Parcial |
 | R2-T09 | Guardar enlaces inválidos y fechas imposibles. | Mostrar validación y no persistir entradas incorrectas. | Fecha imposible cubierta por T-10; los casos de URL requieren prueba específica. | [T-10](evidencias/pruebas-2026-11-19.txt) | Parcial |
 
 ## 6. GitHub: commits, Issues, PR y release
@@ -65,7 +65,7 @@ Resultados automatizados actuales: T-01 a T-13 aprobadas en local. La matriz est
 ## 7. Problemas conocidos, pendientes y riesgos
 
 - El curso permite PHP + SQLite, JavaScript + Firebase o PHP + SQLite + API externa. Esta implementación usa JavaScript de navegador, Node.js con servidor HTTP propio y SQLite. No usa PHP ni Firebase y, aunque no usa Express ni otro framework, la opción Node.js + SQLite no coincide literalmente con los stacks permitidos. Esto puede afectar la evaluación de cumplimiento tecnológico. Requiere decisión docente antes de una migración importante.
-- No hay pruebas manuales documentadas para persistencia tras reinicio, los tres estados, URL inválidas y estados vacíos.
+- Hay registro manual de restart persistence, duplicate UI state y empty catalog state. Falta prueba manual de rechazo de postulaciones y validación de URL.
 - El suite actual cubre vencimiento, duplicado, acceso de publicador, CSRF y propiedad entre dos estudiantes (T-13). Faltan escenarios específicos de URL inválida y rol administrador.
 - El PR #1 está en draft; falta revisión humana y merge.
 - No se inventan responsables ni integrantes; quedan pendientes.
