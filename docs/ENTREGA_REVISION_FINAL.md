@@ -53,7 +53,7 @@ Estado comprobado hasta el 19 nov 2026: T-01 a T-13 automatizadas aprobadas. La 
 | --- | --- | --- | --- | --- | --- |
 | F-T01 | Leer catálogo y filtrar por JavaScript. | Solo resultados coincidentes y vigentes. | Automatizado y capturado en navegador. | [Catálogo](evidencias/01-catalogo.png), [búsqueda](evidencias/02-busqueda.png) | Verificado |
 | F-T02 | Guardar perfil/proyecto y consultar tras reiniciar servidor. | Datos persistentes en SQLite. | Lectura tras escritura probada; reinicio no documentado aún. | [T-02/T-03](evidencias/pruebas-2026-11-19.txt) | Parcial |
-| F-T03 | Usuario A intenta modificar perfil de usuario B. | B conserva sus datos. | Automatizado en T-13 usando dos sesiones. | T-13 en suite local | Verificado en API |
+| F-T03 | Usuario A intenta modificar perfil de usuario B. | B conserva sus datos. | Automatizado en T-13 usando dos sesiones. | [Salida T-13](evidencias/pruebas-13-2026-11-19.txt) | Verificado en API |
 | F-T04 | Enviar solicitud a una convocatoria vencida. | Rechazo y cero filas nuevas. | Automatizado en T-06. | [salida anterior](evidencias/pruebas-2026-11-19.txt) | Verificado en API |
 | F-T05 | Enviar solicitudes duplicadas. | Una sola postulación por pareja usuario/oportunidad. | Automatizado en T-05 y restricción SQLite. | [schema](../database/schema.sql) | Verificado en API/DB |
 | F-T06 | Probar estado pendiente, aceptado y rechazado. | Los tres valores persisten y se muestran. | Aceptación probada; rechazo pendiente de caso automatizado explícito. | [T-09](evidencias/pruebas-2026-11-19.txt) | Parcial |

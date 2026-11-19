@@ -54,7 +54,7 @@ En esta revisión se agregaron capturas de recorrido, una plantilla de entrega y
 
 ## 5. Evidencia de pruebas
 
-La matriz T-01 a T-12 está transcrita de [PRUEBAS.md](PRUEBAS.md). La salida de la última ejecución está en [pruebas-2026-11-19.txt](evidencias/pruebas-2026-11-19.txt). Las capturas documentan pantallas del recorrido y no sustituyen la salida automatizada de las pruebas de API.
+La matriz T-01 a T-13 está en [PRUEBAS.md](PRUEBAS.md). La salida actual de 13 pruebas está en [pruebas-13-2026-11-19.txt](evidencias/pruebas-13-2026-11-19.txt). Las capturas documentan pantallas del recorrido y no sustituyen la salida automatizada de las pruebas de API.
 
 | ID | Acción | Resultado esperado | Resultado | Evidencia |
 | --- | --- | --- | --- | --- |
