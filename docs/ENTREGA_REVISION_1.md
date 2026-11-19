@@ -75,6 +75,9 @@ La matriz T-01 a T-16 está en [PRUEBAS.md](PRUEBAS.md). La salida actual está 
 | T-11 | Enviar un cambio sin token CSRF. | El servidor rechaza la petición. | Aprobada | [salida de pruebas](evidencias/pruebas-16-2026-11-19.txt) |
 | T-12 | Borrar los datos del perfil propio. | Se eliminan el perfil, las habilidades y los proyectos; la cuenta permanece. | Aprobada | [salida de pruebas](evidencias/pruebas-16-2026-11-19.txt) |
 | T-13 | Manipular el ID de destino en la edición de perfil desde una segunda sesión. | El perfil ajeno permanece intacto; la sesión edita solo el propio. | Aprobada en API | [Salida de 16 pruebas](evidencias/pruebas-16-2026-11-19.txt) |
+| T-14 | El publicador rechaza una postulación pendiente. | El estudiante consulta el estado rechazado. | Aprobada en API y flujo browser. | [Salida de 16 pruebas](evidencias/pruebas-16-2026-11-19.txt) · [Panel](evidencias/15-panel-estados-resueltos.png) · [seguimiento](evidencias/16-seguimiento-tres-estados.png) |
+| T-15 | Guardar una URL de perfil con esquema javascript:. | El servidor la rechaza con HTTP 400 y mensaje de validación. | Aprobada en API y browser. | [Salida de 16 pruebas](evidencias/pruebas-16-2026-11-19.txt) · [captura](evidencias/17-url-invalida-rechazada.png) |
+| T-16 | Administrador edita convocatoria de otro publicador. | El cambio se guarda con rol administrador. | Aprobada en API. | [Salida de 16 pruebas](evidencias/pruebas-16-2026-11-19.txt) |
 
 ### Capturas del recorrido
 
