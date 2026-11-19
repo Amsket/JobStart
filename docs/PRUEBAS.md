@@ -1,6 +1,6 @@
 # Matriz de pruebas
 
-Las pruebas automatizadas de la API se ejecutan con npm test. Cada ejecución crea una base SQLite temporal y la elimina al terminar, por lo que no cambia los datos locales de demostración.
+Ejecuta `npm test` para correr las pruebas de API. Cada ejecución usa y elimina una base SQLite temporal; los datos locales de demostración no cambian.
 
 | ID | Acción | Resultado esperado | Resultado |
 | --- | --- | --- | --- |
@@ -21,10 +21,10 @@ Las pruebas automatizadas de la API se ejecutan con npm test. Cada ejecución cr
 | T-15 | Guardar una URL de perfil con esquema javascript:. | Se rechaza con HTTP 400 y mensaje de esquema permitido. | Aprobada |
 | T-16 | Administrador edita convocatoria de otro publicador. | El cambio se guarda con rol administrador. | Aprobada |
 
-La ejecución automatizada del 19 nov 2026 terminó con 16 pruebas aprobadas y 0 fallidas. Su salida está en [pruebas-16-2026-11-19.txt](evidencias/pruebas-16-2026-11-19.txt). Las salidas previas se conservan para trazabilidad.
+El 19 nov 2026 pasaron las 16 pruebas, sin fallos. La [salida](evidencias/pruebas-16-2026-11-19.txt) y las ejecuciones anteriores se conservan.
 
 Las pruebas adicionales T-14 a T-16 atienden [Issue #13](https://github.com/Amsket/JobStart/issues/13), además de los criterios de [HU-03](https://github.com/Amsket/JobStart/issues/2) y [HU-09](https://github.com/Amsket/JobStart/issues/12).
 
 ## Evidencia manual en navegador
 
-Los resultados manuales, datos aislados y límites de cada comprobación están en [pruebas-manuales-finales-2026-11-19.md](evidencias/pruebas-manuales-finales-2026-11-19.md). Allí se enlazan capturas de persistencia tras reinicio, acciones del publicador, los tres estados estudiantiles, validación de URL de perfil y repositorio, duplicado, vistas vacías y navegación móvil. Los casos de oportunidad vencida y permisos cruzados se comprobaron en las pruebas automatizadas de API; no se reportan capturas de esos casos.
+El [registro manual](evidencias/pruebas-manuales-finales-2026-11-19.md) incluye los resultados, límites y capturas de persistencia tras reinicio, acciones del publicador, tres estados, validación de enlaces, duplicados, estados vacíos y navegación móvil. Vencimiento y permisos cruzados se probaron en la API; no hay capturas de interfaz para esos casos.

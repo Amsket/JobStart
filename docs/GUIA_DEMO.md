@@ -14,4 +14,4 @@ Duración sugerida: 8 a 10 minutos. Usa solo las cuentas y los datos de demostra
 
 Antes de empezar, ejecuta npm start y abre http://127.0.0.1:3000. Para enseñar la persistencia, no borres data/jobstart.sqlite entre pasos.
 
-El proyecto es individual; nombre y matrícula: —. El guion es una pauta preparada, no evidencia de evaluación docente. La versión actual usa Node.js con SQLite; la compatibilidad con las opciones del curso sigue pendiente de aclaración con el instructor.
+Proyecto individual; nombre y matrícula: —. Este guion es una pauta, no constancia de evaluación. Falta confirmar con el instructor si acepta Node.js + SQLite.

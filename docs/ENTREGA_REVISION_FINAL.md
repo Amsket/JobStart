@@ -9,11 +9,11 @@
 
 ## 1. Proyecto, equipo, fecha y repositorio
 
-Proyecto individual de una persona. Nombre y matrícula: —. Revisión final: Semana 3 – 3 dic 2026, fecha futura respecto de esta preparación. Repositorio privado: [Amsket/JobStart](https://github.com/Amsket/JobStart). Rama de integración: `develop`. Demo pública: no disponible; ejecución local.
+Proyecto individual; nombre y matrícula: —. La aplicación se ejecuta localmente; no hay demo pública.
 
 ## 2. Objetivo
 
-Documentar la verificación técnica y preparar los materiales para la revisión final del 3 dic 2026. El release técnico v1.0.0 está publicado; la evaluación futura y la decisión docente sobre compatibilidad tecnológica no se presentan como ocurridas.
+Documentar las comprobaciones técnicas y preparar la revisión del 3 dic 2026. v1.0.0 está publicado; la evaluación y la decisión del instructor sobre el stack siguen pendientes.
 
 ## 3. Funcionalidades y trazabilidad
 
@@ -81,20 +81,16 @@ Estado comprobado hasta el 19 nov 2026: T-01 a T-16 automatizadas aprobadas. La 
 - Repositorio privado: [Amsket/JobStart](https://github.com/Amsket/JobStart).
 - Issues HU: #2 a #12 según su mapeo en la [entrega de revisión 2](ENTREGA_REVISION_2.md).
 - PR #1, #14 y [#15](https://github.com/Amsket/JobStart/pull/15) están integrados en `develop`; el release [PR #16](https://github.com/Amsket/JobStart/pull/16) está integrado en `master`.
-- No existe aprobación humana de pares; es un proyecto individual. La autoevaluación asistida no se presenta como aprobación independiente.
-- La etiqueta anotada [v1.0.0](https://github.com/Amsket/JobStart/releases/tag/v1.0.0) y el release están publicados en el commit `e11bd1f4187244fa0fed46d1450b4caec9fa03d2`. La sincronización hacia `develop` se integró mediante [PR #17](https://github.com/Amsket/JobStart/pull/17), merge commit `4cceb8b10763141071ab5ca0fb57e87ea909877e`.
-- El proyecto tiene un solo integrante; no se atribuye aprobación a otra persona. La auditoría técnica asistida por IA está documentada en el PR.
+- La etiqueta [v1.0.0](https://github.com/Amsket/JobStart/releases/tag/v1.0.0) está publicada en `e11bd1f4187244fa0fed46d1450b4caec9fa03d2`; [PR #17](https://github.com/Amsket/JobStart/pull/17) sincronizó el release con `develop`.
+- Proyecto individual: no hubo revisión de pares. La auditoría asistida por IA se declara como tal, no como aprobación humana.
 
 ## 8. Problemas, pendientes y riesgos
 
-- **Compatibilidad de tecnología:** la guía enumera PHP + SQLite, JavaScript + Firebase, o PHP + SQLite + API externa. El proyecto usa JavaScript de navegador, Node.js con HTTP integrado y SQLite. No usa PHP, Firebase, API externa ni Express. Node.js + SQLite no coincide con las opciones enumeradas, por lo que existe riesgo de incumplir la restricción. No se hizo una migración mayor sin autorización.
-- Perfil y proyecto sintético persistieron tras restart en una base SQLite aislada.
-- T-14 a T-16 agregan cobertura automatizada de rechazo, URL con esquema no permitido y permiso de administrador. No hay captura de interfaz para vencimiento o edición ajena; esos casos se verifican en la API.
-- La navegación móvil se comprobó en Chrome con viewport emulado, no en un dispositivo físico.
-- La revisión final está fechada para el futuro y este documento es preparación, no constancia de evaluación.
-- Proyecto individual; nombre y matrícula no proporcionados (—). No se inventan otros integrantes ni contribuciones.
-- La excepción académica Node.js + SQLite sigue a la espera de decisión del instructor. El release técnico no equivale a aprobación académica ni afirma cumplimiento literal del stack permitido.
-- La evaluación del 3 dic 2026 es futura; este documento es preparación y evidencia técnica, no constancia de evaluación.
+- **Compatibilidad tecnológica:** la guía permite PHP + SQLite, JavaScript + Firebase o PHP + SQLite + API externa. El proyecto usa JavaScript de navegador, Node.js con HTTP integrado y SQLite; no usa Express. Node.js + SQLite no aparece entre las opciones. Falta consultar al instructor; el release técnico no demuestra cumplimiento ni aprobación de la excepción.
+- El perfil, proyecto y postulación sintéticos persistieron tras reiniciar el servidor con una base SQLite aislada. T-14 a T-16 cubren rechazo, URL no permitida y permisos de administrador; no hay capturas de interfaz para vencimiento o edición ajena.
+- La navegación se comprobó en Chrome con viewport móvil emulado, no en un teléfono físico.
+- El proyecto es individual; nombre y matrícula: —. No hubo revisión de pares y no se atribuyen aportaciones sin evidencia.
+- La evaluación del 3 dic 2026 aún no se realiza; este documento reúne preparación y evidencia técnica, no una calificación.
 
 ## 9. Participación por integrante
 

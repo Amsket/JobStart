@@ -9,11 +9,11 @@
 
 ## 1. Proyecto, equipo, fecha y repositorio
 
-Proyecto individual de una persona. Nombre y matrícula: —. Revisión de semana 2: 26 nov 2026, fecha futura respecto de esta preparación. Repositorio privado: [Amsket/JobStart](https://github.com/Amsket/JobStart). Rama de integración: `develop`. Demo pública: no disponible; ejecución local.
+Proyecto individual; nombre y matrícula: —. La aplicación se ejecuta localmente; no hay demo pública.
 
 ## 2. Objetivo de esta entrega
 
-Preparar la revisión de persistencia, operaciones de escritura/lectura, permisos, estados de postulaciones y validaciones. Este documento se preparó por anticipado. No afirma que la revisión del 26 de noviembre ya se haya realizado.
+Documentar persistencia, lecturas y escrituras, permisos, estados y validaciones. Preparé este material antes del 26 de noviembre; la evaluación docente aún no se ha realizado.
 
 ## 3. Funcionalidades implementadas
 
