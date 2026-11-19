@@ -11,7 +11,8 @@ La raíz Git es esta carpeta. El repositorio padre y su remoto no se modificaron
 - PR #14 de pruebas se integró mediante merge commit fd14c5a. Su descripción declara autoevaluación asistida; no se atribuye aprobación humana.
 - PR #15 integró la verificación browser y la documentación de evidencias finales en `develop` mediante merge commit e163d61.
 - El proyecto tiene una persona; no existe revisión de otro integrante. La autoevaluación asistida no se atribuye a una persona revisora.
-- Las pruebas automatizadas y las verificaciones manuales están documentadas; el release PR aún no se abrió.
+- PR #16 se integró en `master` mediante merge commit e11bd1f; `v1.0.0` apunta a ese commit y el [release publicado](https://github.com/Amsket/JobStart/releases/tag/v1.0.0) contiene las notas.
+- El PR para sincronizar `release/1.0.0` de vuelta a `develop` aún está pendiente.
 
 ## Ramas de la guía
 
@@ -28,4 +29,4 @@ Los pasos iniciales ya se realizaron. Se trata de un proyecto académico individ
 
 ## Release
 
-`release/1.0.0` parte de `develop` después de las verificaciones. Antes de integrar a `master`, revisar el diff y las notas en [RELEASE_1.0.0.md](RELEASE_1.0.0.md). La excepción académica de Node.js + SQLite queda pendiente de respuesta del instructor y el release no afirmará cumplimiento de esa restricción. El orden es `feature/* → develop → release/1.0.0 → master`; después, abrir el PR de sincronización `release/1.0.0 → develop`.
+`release/1.0.0` partió de `develop` después de las verificaciones. [PR #16](https://github.com/Amsket/JobStart/pull/16) fue integrado en `master`; el tag anotado `v1.0.0` apunta a `e11bd1f4187244fa0fed46d1450b4caec9fa03d2`. El [release](https://github.com/Amsket/JobStart/releases/tag/v1.0.0) está publicado. La excepción académica de Node.js + SQLite queda pendiente de respuesta del instructor; no se afirma cumplimiento de esa restricción. Falta abrir e integrar el PR `release/1.0.0 → develop`.

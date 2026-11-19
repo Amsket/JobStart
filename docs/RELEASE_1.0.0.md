@@ -8,6 +8,13 @@
 **Fecha de preparación:** 19 nov 2026  
 **Evaluación docente:** no realizada; las fechas de revisión del 26 nov y 3 dic son futuras.
 
+## Publicación
+
+- PR de release a `master`: [#16](https://github.com/Amsket/JobStart/pull/16), integrado.
+- Commit de `master` y destino del tag anotado: `e11bd1f4187244fa0fed46d1450b4caec9fa03d2`.
+- Tag: [`v1.0.0`](https://github.com/Amsket/JobStart/releases/tag/v1.0.0).
+- PR de sincronización `release/1.0.0` → `develop`: pendiente de integración.
+
 ## Alcance
 
 Este release reúne la aplicación local y su paquete de documentación. Incluye catálogo y filtros de oportunidades, perfiles con habilidades y enlaces, proyectos, postulación y seguimiento de estados, administración de oportunidades, validaciones y permisos.

@@ -13,7 +13,7 @@ Proyecto individual de una persona. Nombre y matrícula: —. Revisión final: S
 
 ## 2. Objetivo
 
-Preparar la lista de comprobación para la entrega final sin afirmar que la evaluación futura, la revisión técnica de un proyecto individual o el release ya ocurrieron.
+Documentar la verificación técnica y preparar los materiales para la revisión final del 3 dic 2026. El release técnico v1.0.0 está publicado; la evaluación futura y la decisión docente sobre compatibilidad tecnológica no se presentan como ocurridas.
 
 ## 3. Funcionalidades y trazabilidad
 
@@ -80,9 +80,9 @@ Estado comprobado hasta el 19 nov 2026: T-01 a T-16 automatizadas aprobadas. La 
 
 - Repositorio privado: [Amsket/JobStart](https://github.com/Amsket/JobStart).
 - Issues HU: #2 a #12 según su mapeo en la [entrega de revisión 2](ENTREGA_REVISION_2.md).
-- PR #1 y PR #14 están integrados en develop; [PR #15](https://github.com/Amsket/JobStart/pull/15) contiene evidencia y documentación final. Consultar GitHub para el estado de integración.
+- PR #1, #14 y [#15](https://github.com/Amsket/JobStart/pull/15) están integrados en `develop`; el release [PR #16](https://github.com/Amsket/JobStart/pull/16) está integrado en `master`.
 - No existe aprobación humana de pares; es un proyecto individual. La autoevaluación asistida no se presenta como aprobación independiente.
-- Release y etiqueta v1.0.0: pendientes hasta cerrar los gates técnicos y de aceptación. La compatibilidad tecnológica requiere aclaración del instructor.
+- La etiqueta anotada [v1.0.0](https://github.com/Amsket/JobStart/releases/tag/v1.0.0) y el release están publicados en el commit `e11bd1f4187244fa0fed46d1450b4caec9fa03d2`. Falta sincronizar `release/1.0.0` hacia `develop` mediante PR.
 - El proyecto tiene un solo integrante; no se atribuye aprobación a otra persona. La auditoría técnica asistida por IA está documentada en el PR.
 
 ## 8. Problemas, pendientes y riesgos
@@ -93,13 +93,14 @@ Estado comprobado hasta el 19 nov 2026: T-01 a T-16 automatizadas aprobadas. La 
 - La navegación móvil se comprobó en Chrome con viewport emulado, no en un dispositivo físico.
 - La revisión final está fechada para el futuro y este documento es preparación, no constancia de evaluación.
 - Proyecto individual; nombre y matrícula no proporcionados (—). No se inventan otros integrantes ni contribuciones.
-- El release requiere PR a master, merge legítimo, etiqueta v1.0.0 y sincronización por PR a develop.
+- La excepción académica Node.js + SQLite sigue a la espera de decisión del instructor. El release técnico no equivale a aprobación académica ni afirma cumplimiento literal del stack permitido.
+- La evaluación del 3 dic 2026 es futura; este documento es preparación y evidencia técnica, no constancia de evaluación.
 
 ## 9. Participación por integrante
 
 | Integrante | Aportación realizada | Commits/Issues/PR |
 | --- | --- | --- |
-| — (responsable único; matrícula —) | Trabajo individual verificable en el historial disponible; no se atribuye retrospectivamente autoría de commits sin datos de autor confirmados. | [Commit base](https://github.com/Amsket/JobStart/commit/5160bb1) · [PR #1](https://github.com/Amsket/JobStart/pull/1) · [PR #14](https://github.com/Amsket/JobStart/pull/14) · [PR #15](https://github.com/Amsket/JobStart/pull/15) |
+| — (responsable único; matrícula —) | Trabajo individual verificable en el historial disponible; no se atribuye retrospectivamente autoría de commits sin datos de autor confirmados. | [Commit base](https://github.com/Amsket/JobStart/commit/5160bb1) · [PR #1](https://github.com/Amsket/JobStart/pull/1) · [PR #14](https://github.com/Amsket/JobStart/pull/14) · [PR #15](https://github.com/Amsket/JobStart/pull/15) · [PR #16](https://github.com/Amsket/JobStart/pull/16) |
 
 ## 10. Guion de demostración (8–10 minutos)
 
