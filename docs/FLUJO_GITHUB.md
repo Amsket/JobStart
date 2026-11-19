@@ -7,8 +7,11 @@ La raíz Git es esta carpeta. El repositorio padre y su remoto no se modificaron
 - master y develop parten del commit local 5160bb1, chore: iniciar repositorio JobStart.
 - feature/evidencias-revision-1 se creó desde develop para esta entrega y está publicada.
 - master es la rama predeterminada de GitHub. Las tres ramas locales están publicadas.
-- El estado y las revisiones del PR #1 pueden consultarse en https://github.com/Amsket/JobStart/pull/1.
-- No hay release branch ni etiqueta v1.0.0; siguen pendientes por criterios de aceptación y revisiones.
+- PR #1 se integró en develop mediante merge commit ad18f58; no se registró revisión de otro integrante.
+- PR #14 de pruebas se integró mediante merge commit fd14c5a. Su descripción declara autoevaluación asistida; no se atribuye aprobación humana.
+- PR #15 reúne la verificación browser y la documentación de evidencias finales; el estado de integración está en [GitHub](https://github.com/Amsket/JobStart/pull/15).
+- El proyecto tiene una persona; no existe revisión de otro integrante. La autoevaluación asistida no se atribuye a una persona revisora.
+- El release `v1.0.0` queda condicionado a las pruebas, la revisión del diff y el registro de la excepción académica del stack Node.js + SQLite.
 
 ## Ramas de la guía
 
@@ -25,4 +28,4 @@ Los pasos iniciales ya se realizaron. Se trata de un proyecto académico individ
 
 ## Release
 
-No iniciar release/1.0.0 hasta cerrar criterios de aceptación, documentar la revisión técnica de la persona autora y pasar pruebas. La compatibilidad tecnológica está documentada por separado y queda para consulta con el instructor. Después: feature/* → develop → release/1.0.0 → master, y sincronizar release/1.0.0 de regreso a develop mediante PR. Ninguna de esas integraciones o etiquetas se ha realizado.
+Iniciar release/1.0.0 después de cerrar los criterios de aceptación y pasar pruebas. La compatibilidad tecnológica está documentada por separado y queda para consulta con el instructor. Después: feature/* → develop → release/1.0.0 → master, y sincronizar release/1.0.0 de regreso a develop mediante PR.
