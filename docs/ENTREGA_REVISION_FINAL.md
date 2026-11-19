@@ -21,13 +21,13 @@ Las historias HU-01 a HU-09 están registradas como Issues en GitHub y descritas
 
 | Historia/Issue | Descripción | Responsable | Rama feature | PR | Estado |
 | --- | --- | --- | --- | --- | --- |
-| HU-01 [#3](https://github.com/Amsket/JobStart/issues/3) | Catálogo de oportunidades y cierre. | Responsable único | — (commit base, sin feature separada) | — (sin PR histórico) | Implementada localmente |
-| HU-02 [#8](https://github.com/Amsket/JobStart/issues/8) | Búsqueda por habilidad y filtros. | Responsable único | — (commit base, sin feature separada) | — (sin PR histórico) | Implementada localmente |
+| HU-01 [#3](https://github.com/Amsket/JobStart/issues/3) | Catálogo de oportunidades y cierre. | — (responsable único) | — (commit base, sin feature separada) | — (sin PR histórico) | Implementada localmente |
+| HU-02 [#8](https://github.com/Amsket/JobStart/issues/8) | Búsqueda por habilidad y filtros. | — (responsable único) | — (commit base, sin feature separada) | — (sin PR histórico) | Implementada localmente |
 | HU-03 [#2](https://github.com/Amsket/JobStart/issues/2) | Perfil y enlaces estudiantiles. | — (responsable único) | — (evidencia en feature/evidencias-revision-1) | [PR #1](https://github.com/Amsket/JobStart/pull/1) (evidencia; funcionalidad en commit base) | Implementada en commit base; T-13 comprueba el aislamiento |
-| HU-04 [#9](https://github.com/Amsket/JobStart/issues/9) | Proyectos y evidencia. | Responsable único | — (commit base, sin feature separada) | — (sin PR histórico) | Implementada localmente |
-| HU-05 [#11](https://github.com/Amsket/JobStart/issues/11) | Postulación con mensaje. | Responsable único | — (commit base, sin feature separada) | — (sin PR histórico) | Implementada localmente |
+| HU-04 [#9](https://github.com/Amsket/JobStart/issues/9) | Proyectos y evidencia. | — (responsable único) | — (commit base, sin feature separada) | — (sin PR histórico) | Implementada localmente |
+| HU-05 [#11](https://github.com/Amsket/JobStart/issues/11) | Postulación con mensaje. | — (responsable único) | — (commit base, sin feature separada) | — (sin PR histórico) | Implementada localmente |
 | HU-06 [#5](https://github.com/Amsket/JobStart/issues/5) | Seguimiento del estado. | — (responsable único) | feature/evidencias-finales | [PR #15](https://github.com/Amsket/JobStart/pull/15) (evidencia, no implementación) | Implementada; tres estados observados en browser |
-| HU-07 [#4](https://github.com/Amsket/JobStart/issues/4) | Gestión de oportunidades del publicador. | Responsable único | — (commit base, sin feature separada) | — (sin PR histórico) | Implementada localmente |
+| HU-07 [#4](https://github.com/Amsket/JobStart/issues/4) | Gestión de oportunidades del publicador. | — (responsable único) | — (commit base, sin feature separada) | — (sin PR histórico) | Implementada localmente |
 | HU-08 [#6](https://github.com/Amsket/JobStart/issues/6) | Cierre y resolución de postulaciones. | — (responsable único) | feature/validaciones-pruebas | [PR #14](https://github.com/Amsket/JobStart/pull/14) (cobertura de rechazo) | Implementada; aceptación y rechazo comprobados |
 | HU-09 [#12](https://github.com/Amsket/JobStart/issues/12) | Gestión administrativa. | — (responsable único) | feature/validaciones-pruebas | [PR #14](https://github.com/Amsket/JobStart/pull/14) (cobertura de permisos) | Implementada; permiso admin probado en API |
 
