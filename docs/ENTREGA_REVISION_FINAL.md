@@ -61,7 +61,7 @@ Estado comprobado hasta el 19 nov 2026: T-01 a T-16 automatizadas aprobadas. La 
 | F-T04 | Enviar solicitud a una convocatoria vencida. | Rechazo y cero filas nuevas. | Automatizado en T-06. | [Salida de 16 pruebas](evidencias/pruebas-16-2026-11-19.txt) | Verificado en API |
 | F-T05 | Enviar solicitudes duplicadas. | Una sola postulación por pareja usuario/oportunidad. | T-05 y restricción SQLite; browser mostró el mensaje de envío previo. | [schema](../database/schema.sql), [captura duplicado](evidencias/06-postulacion-duplicada.png), [salida](evidencias/pruebas-16-2026-11-19.txt) | Verificado en API/UI |
 | F-T06 | Probar estado pendiente, aceptado y rechazado. | Los tres valores se muestran en seguimiento. | Se capturó una vista simultánea con los tres estados tras acciones en la interfaz del publicador. | [Registro manual](evidencias/pruebas-manuales-finales-2026-11-19.md), [estados](evidencias/16-seguimiento-tres-estados.png), [panel](evidencias/15-panel-estados-resueltos.png) | Verificado en browser |
-| F-T07 | Guardar URLs inválidas y fecha imposible. | Validación visible; no guardar entradas incorrectas. | URL no permitida rechazada en browser y T-15; fecha imposible probada en T-10. | [URL inválida](evidencias/17-url-invalida-rechazada.png), [salida de pruebas](evidencias/pruebas-16-2026-11-19.txt) | Verificado |
+| F-T07 | Guardar URL inválida de perfil/repositorio y fecha imposible. | El formulario/API rechaza entradas incorrectas. | URL de perfil rechazada con mensaje; el navegador no aceptó URL mal formada de repositorio; T-15 y T-10 verifican servidor/API. | [URL perfil](evidencias/17-url-invalida-rechazada.png), [URL repositorio](evidencias/20-repositorio-invalido-rechazado.png), [salida de pruebas](evidencias/pruebas-16-2026-11-19.txt) | Verificado |
 | F-T08 | Revisar navegación responsive y estado vacío. | Navegación utilizable y mensaje cuando no hay datos. | Se navegó a Mi perfil en viewport emulado 390×844; se capturaron búsqueda y postulaciones vacías. | [Navegación móvil](evidencias/18-navegacion-movil.png), [búsqueda vacía](evidencias/05-catalogo-sin-resultados.png), [postulaciones vacías](evidencias/19-postulaciones-vacias.png) | Verificado en Chrome emulado |
 
 ### Evidencia visual
@@ -71,6 +71,8 @@ Estado comprobado hasta el 19 nov 2026: T-01 a T-16 automatizadas aprobadas. La 
 ![Seguimiento con los tres estados](evidencias/16-seguimiento-tres-estados.png)
 
 ![Validación de URL no permitida](evidencias/17-url-invalida-rechazada.png)
+
+![Validación del campo de repositorio](evidencias/20-repositorio-invalido-rechazado.png)
 
 ![Estado vacío de postulaciones](evidencias/19-postulaciones-vacias.png)
 
