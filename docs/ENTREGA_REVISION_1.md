@@ -20,15 +20,15 @@ Las historias se describen en [HISTORIAS_USUARIO.md](HISTORIAS_USUARIO.md). La v
 
 | Historia/Issue | Qué hace | Responsable | Rama feature | PR | Estado |
 | --- | --- | --- | --- | --- | --- |
-| HU-01 | Catálogo público de oportunidades abiertas con organización, tipo, modalidad y fecha de cierre. | Responsable único | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
-| HU-02 | Búsqueda por tecnología o habilidad y filtros por tipo y fecha. | Responsable único | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
-| HU-03 [#2](https://github.com/Amsket/JobStart/issues/2) | Perfil estudiantil con biografía, habilidades y enlaces, editable por su titular. | Responsable único | No separada; commit inicial local | [PR #1](https://github.com/Amsket/JobStart/pull/1) (test T-13 y evidencia; funcionalidad en commit base) | Implementada localmente; T-13 cubre aislamiento entre cuentas |
-| HU-04 | Alta, edición y eliminación de proyectos propios con enlaces validados. | Responsable único | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
-| HU-05 | Postulación con mensaje, estado pendiente y control de duplicados. | Responsable único | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
-| HU-06 | Consulta del estado de postulaciones del estudiante. | Responsable único | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
-| HU-07 | Creación y actualización de oportunidades por su publicador. | Responsable único | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
-| HU-08 | Cierre de convocatorias y aceptación o rechazo de postulaciones. | Responsable único | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
-| HU-09 | Administración de convocatorias por el rol administrador. | Responsable único | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
+| HU-01 | Catálogo público de oportunidades abiertas con organización, tipo, modalidad y fecha de cierre. | — (responsable único) | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
+| HU-02 | Búsqueda por tecnología o habilidad y filtros por tipo y fecha. | — (responsable único) | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
+| HU-03 [#2](https://github.com/Amsket/JobStart/issues/2) | Perfil estudiantil con biografía, habilidades y enlaces, editable por su titular. | — (responsable único) | No separada; commit inicial local | [PR #1](https://github.com/Amsket/JobStart/pull/1) (test T-13 y evidencia; funcionalidad en commit base) | Implementada localmente; T-13 cubre aislamiento entre cuentas |
+| HU-04 | Alta, edición y eliminación de proyectos propios con enlaces validados. | — (responsable único) | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
+| HU-05 | Postulación con mensaje, estado pendiente y control de duplicados. | — (responsable único) | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
+| HU-06 | Consulta del estado de postulaciones del estudiante. | — (responsable único) | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
+| HU-07 | Creación y actualización de oportunidades por su publicador. | — (responsable único) | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
+| HU-08 | Cierre de convocatorias y aceptación o rechazo de postulaciones. | — (responsable único) | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
+| HU-09 | Administración de convocatorias por el rol administrador. | — (responsable único) | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
 
 ## 4. Instrucciones para ejecutar
 
@@ -106,7 +106,7 @@ La matriz T-01 a T-16 está en [PRUEBAS.md](PRUEBAS.md). La salida actual está 
 ## 8. Problemas conocidos, pendientes y riesgos
 
 - El repositorio privado está publicado en GitHub; master es la rama predeterminada y master, develop y las ramas feature usadas están publicadas.
-- PR #1 y PR #14 se integraron en develop. La autoevaluación asistida no es aprobación humana independiente.
+- PR #1, #14 y #15 están integrados en develop; PR #16 publicó v1.0.0 en master y PR #17 sincronizó el release de regreso a develop. Las autoevaluaciones asistidas no son aprobación humana independiente.
 - Proyecto individual (un responsable); nombre y matrícula sin proporcionar (—). La contribución verificable se enlaza al historial de GitHub.
 - La salida automatizada actual cubre T-01 a T-16. Las capturas documentan recorridos browser y no sustituyen las pruebas de API.
 - La implementación usa JavaScript de navegador, Node.js HTTP integrado y SQLite; la guía solo enumera PHP + SQLite, JavaScript + Firebase o PHP + SQLite + API externa. No usa Express, pero el stack Node.js + SQLite no está entre las opciones indicadas.

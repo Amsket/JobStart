@@ -61,11 +61,10 @@ Resultados automatizados actuales: T-01 a T-16 aprobadas. La matriz está en [PR
 ## 7. GitHub: commits, Issues, PR y release
 
 - Repositorio: [Amsket/JobStart](https://github.com/Amsket/JobStart).
-- PR #1 y PR #14 están integrados en develop. La cobertura de pruebas adicional está en [PR #14](https://github.com/Amsket/JobStart/pull/14); su autoevaluación asistida no representa revisión humana independiente.
+- PR #1, [#14](https://github.com/Amsket/JobStart/pull/14) y [#15](https://github.com/Amsket/JobStart/pull/15) están integrados en `develop`. La autoevaluación asistida no es aprobación humana independiente.
 - Issues de historias: [HU-01](https://github.com/Amsket/JobStart/issues/3), [HU-02](https://github.com/Amsket/JobStart/issues/8), [HU-03](https://github.com/Amsket/JobStart/issues/2), [HU-04](https://github.com/Amsket/JobStart/issues/9), [HU-05](https://github.com/Amsket/JobStart/issues/11), [HU-06](https://github.com/Amsket/JobStart/issues/5), [HU-07](https://github.com/Amsket/JobStart/issues/4), [HU-08](https://github.com/Amsket/JobStart/issues/6), [HU-09](https://github.com/Amsket/JobStart/issues/12).
-- PR #1 y PR #14 están integrados en develop. [PR #14](https://github.com/Amsket/JobStart/pull/14) añade cobertura automatizada; no se registra aprobación humana.
 - Issues de revisiones: [Review 2](https://github.com/Amsket/JobStart/issues/7), [entrega final](https://github.com/Amsket/JobStart/issues/10).
-- PR #15 documenta estas capturas y la matriz actualizada; PR #16 integró el paquete técnico v1.0.0 en master y el tag está publicado. La compatibilidad académica del stack sigue pendiente de decisión docente.
+- PR [#16](https://github.com/Amsket/JobStart/pull/16) integró el paquete técnico v1.0.0 en `master`; la sincronización a `develop` quedó integrada por [PR #17](https://github.com/Amsket/JobStart/pull/17). La compatibilidad académica del stack sigue pendiente de decisión docente.
 
 ## 8. Problemas conocidos, pendientes y riesgos
 
@@ -79,7 +78,7 @@ Resultados automatizados actuales: T-01 a T-16 aprobadas. La matriz está en [PR
 
 | Integrante | Actividades realizadas | Evidencia |
 | --- | --- | --- |
-| — (responsable único; matrícula —) | Trabajo individual verificable en el historial; no se infieren aportaciones anteriores a los commits disponibles. | [Commit base](https://github.com/Amsket/JobStart/commit/5160bb1) · [PR #1](https://github.com/Amsket/JobStart/pull/1) · [PR #14](https://github.com/Amsket/JobStart/pull/14) · [PR #15](https://github.com/Amsket/JobStart/pull/15) · [PR #16](https://github.com/Amsket/JobStart/pull/16) |
+| — (responsable único; matrícula —) | Trabajo individual verificable en el historial; no se infieren aportaciones anteriores a los commits disponibles. | [Commit base](https://github.com/Amsket/JobStart/commit/5160bb1) · [PR #1](https://github.com/Amsket/JobStart/pull/1) · [PR #14](https://github.com/Amsket/JobStart/pull/14) · [PR #15](https://github.com/Amsket/JobStart/pull/15) · [PR #16](https://github.com/Amsket/JobStart/pull/16) · [PR #17](https://github.com/Amsket/JobStart/pull/17) |
 
 ## 10. Guion de demostración
 
