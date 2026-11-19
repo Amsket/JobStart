@@ -95,7 +95,7 @@ La matriz T-01 a T-13 está en [PRUEBAS.md](PRUEBAS.md). La salida actual de 13 
 - Commit base: [5160bb1](https://github.com/Amsket/JobStart/commit/5160bb1).
 - Automatización: [48e3733](https://github.com/Amsket/JobStart/commit/48e3733). Capturas: [1e7c093](https://github.com/Amsket/JobStart/commit/1e7c093).
 - Documento de entrega: [f93828f](https://github.com/Amsket/JobStart/commit/f93828f).
-- PR hacia develop: [#1](https://github.com/Amsket/JobStart/pull/1), listo para revisión; no integrado ni aprobado.
+- PR hacia develop: [#1](https://github.com/Amsket/JobStart/pull/1); consultar estado y revisión técnica en GitHub (sin atribuir aprobación humana).
 - Issues HU: [#2](https://github.com/Amsket/JobStart/issues/2), [#3](https://github.com/Amsket/JobStart/issues/3), [#4](https://github.com/Amsket/JobStart/issues/4), [#5](https://github.com/Amsket/JobStart/issues/5), [#6](https://github.com/Amsket/JobStart/issues/6), [#8](https://github.com/Amsket/JobStart/issues/8), [#9](https://github.com/Amsket/JobStart/issues/9), [#11](https://github.com/Amsket/JobStart/issues/11), [#12](https://github.com/Amsket/JobStart/issues/12).
 - Release y etiqueta: TODO; no creados.
 
