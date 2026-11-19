@@ -67,6 +67,13 @@ async function cuentaPublicador() {
   return cliente
 }
 
+async function cuentaAdmin() {
+  const cliente = await crearCliente()
+  const respuesta = await cliente.entrar('admin@jobstart.test', 'AdminJob2026!')
+  assert.equal(respuesta.estado, 200)
+  return cliente
+}
+
 before(async () => {
   carpetaTemporal = fs.mkdtempSync(path.join(os.tmpdir(), 'jobstart-pruebas-'))
   servidor = crearServidor({ rutaBase: path.join(carpetaTemporal, 'pruebas.sqlite') })
@@ -316,4 +323,110 @@ test('T-12 el estudiante puede borrar los datos de su perfil', async () => {
   assert.equal(perfil.datos.perfil.biografia, undefined)
   assert.deepEqual(perfil.datos.perfil.habilidades, [])
   assert.deepEqual(perfil.datos.perfil.proyectos, [])
+})
+
+test('T-13 un estudiante no puede cambiar el perfil de otra cuenta', async () => {
+  const propietaria = await crearCliente()
+  const correoPropietaria = 'propietaria-' + crypto.randomUUID() + '@ejemplo.test'
+  const registroPropietaria = await propietaria.pedir('/api/auth/registro', {
+    method: 'POST',
+    body: { nombre: 'Estudiante Propietaria', correo: correoPropietaria, clave: 'ClaveSegura2026!' }
+  })
+  assert.equal(registroPropietaria.estado, 201)
+  await propietaria.pedir('/api/perfil', {
+    method: 'PUT',
+    body: {
+      nombre: 'Estudiante Propietaria',
+      biografia: 'Este perfil pertenece a la primera cuenta de prueba.',
+      habilidades: ['JavaScript'],
+      github_url: '',
+      portafolio_url: '',
+      linkedin_url: ''
+    }
+  })
+
+  const otraCuenta = await crearCliente()
+  const correoOtraCuenta = 'otra-cuenta-' + crypto.randomUUID() + '@ejemplo.test'
+  const registroOtraCuenta = await otraCuenta.pedir('/api/auth/registro', {
+    method: 'POST',
+    body: { nombre: 'Otra Estudiante', correo: correoOtraCuenta, clave: 'ClaveSegura2026!' }
+  })
+  assert.equal(registroOtraCuenta.estado, 201)
+  const intento = await otraCuenta.pedir('/api/perfil', {
+    method: 'PUT',
+    body: {
+      usuario_id: registroPropietaria.datos.usuario.id,
+      nombre: 'Nombre cambiado',
+      biografia: 'Este cambio solo debe afectar a la cuenta autenticada.',
+      habilidades: ['SQLite'],
+      github_url: '',
+      portafolio_url: '',
+      linkedin_url: ''
+    }
+  })
+  assert.equal(intento.estado, 200)
+
+  const perfilPropietaria = await propietaria.pedir('/api/perfil')
+  const perfilOtraCuenta = await otraCuenta.pedir('/api/perfil')
+  assert.equal(perfilPropietaria.datos.perfil.nombre, 'Estudiante Propietaria')
+  assert.equal(perfilPropietaria.datos.perfil.biografia, 'Este perfil pertenece a la primera cuenta de prueba.')
+  assert.equal(perfilOtraCuenta.datos.perfil.nombre, 'Nombre cambiado')
+})
+
+test('T-14 el publicador puede rechazar una postulación pendiente', async () => {
+  servidor.baseDatos.prepare(
+    "INSERT INTO oportunidades (id, publicador_id, titulo, organizacion, tipo, modalidad, descripcion, fecha_cierre) " +
+    "VALUES ('oportunidad-rechazo-prueba', 'demo-publicador', 'Prueba de rechazo', 'Equipo de prueba', " +
+    "'Reto corto', 'Remoto', 'Oportunidad aislada para probar el rechazo.', date('now', 'localtime', '+10 days'))"
+  ).run()
+  const estudiante = await cuentaEstudiante()
+  const creada = await estudiante.pedir('/api/postulaciones', {
+    method: 'POST',
+    body: { oportunidad_id: 'oportunidad-rechazo-prueba', mensaje: 'Me interesa colaborar y documentar las pruebas del proyecto.' }
+  })
+  assert.equal(creada.estado, 201)
+  const publicador = await cuentaPublicador()
+  const rechazada = await publicador.pedir('/api/postulaciones/' + creada.datos.postulacion.id, {
+    method: 'PATCH',
+    body: { estado: 'rechazada' }
+  })
+  assert.equal(rechazada.estado, 200)
+  assert.equal(rechazada.datos.postulacion.estado, 'rechazada')
+  const visibles = await estudiante.pedir('/api/estudiante/postulaciones')
+  assert.equal(visibles.datos.postulaciones.find(item => item.id === creada.datos.postulacion.id).estado, 'rechazada')
+})
+
+test('T-15 el perfil rechaza URL con esquema no permitido', async () => {
+  const cliente = await cuentaEstudiante()
+  const rechazada = await cliente.pedir('/api/perfil', {
+    method: 'PUT',
+    body: {
+      nombre: 'Ana López',
+      biografia: 'Perfil temporal para validar los enlaces de la aplicación.',
+      habilidades: ['JavaScript'],
+      github_url: 'javascript:alert(1)',
+      portafolio_url: '',
+      linkedin_url: ''
+    }
+  })
+  assert.equal(rechazada.estado, 400)
+  assert.match(rechazada.datos.error, /http:\/\/ o https:\/\//)
+})
+
+test('T-16 el administrador puede editar una oportunidad de otro publicador', async () => {
+  const admin = await cuentaAdmin()
+  const actualizada = await admin.pedir('/api/oportunidades/oportunidad-datos-verdes', {
+    method: 'PUT',
+    body: {
+      titulo: 'Visualiza los datos del campus (revisión admin)',
+      organizacion: 'Laboratorio de Innovación UG',
+      tipo: 'Reto corto',
+      modalidad: 'Híbrido',
+      descripcion: 'Convocatoria de semilla editada con el rol administrador.',
+      fecha_cierre: nuevaFecha(12),
+      habilidades: ['JavaScript', 'SQLite']
+    }
+  })
+  assert.equal(actualizada.estado, 200)
+  assert.equal(actualizada.datos.oportunidad.titulo, 'Visualiza los datos del campus (revisión admin)')
 })

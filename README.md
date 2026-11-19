@@ -8,7 +8,7 @@ JobStart reúne perfiles estudiantiles, proyectos con evidencia y oportunidades 
 - npm 10 o posterior para compilar los estilos.
 - Un navegador moderno.
 
-No se usa PHP, Firebase ni un framework de frontend o backend. El servidor usa los módulos incluidos en Node.js y SQLite. Tailwind CSS se compila para las clases de presentación.
+La interfaz usa JavaScript sin framework. El servidor usa Node.js con su módulo HTTP integrado y SQLite; no se usa Express, PHP, Firebase ni API externa. Tailwind CSS se compila para las clases de presentación. La guía del curso enumera PHP + SQLite, JavaScript + Firebase o PHP + SQLite + API externa: Node.js + SQLite no coincide literalmente con esas opciones y puede afectar la evaluación. No se hizo una migración mayor sin autorización.
 
 ## Instalación
 
@@ -66,4 +66,4 @@ Este proyecto está preparado para una demostración local. Antes de publicarlo 
 
 El guion de 8 a 10 minutos está en docs/GUIA_DEMO.md. Las credenciales de demostración permiten recorrer los flujos de estudiante y de publicador desde la misma instalación.
 
-La guía de ramas y pull requests está en docs/FLUJO_GITHUB.md. Aún falta configurar el repositorio propio y crear los pull requests y la etiqueta remota.
+Las capturas verificadas están en [docs/evidencias](docs/evidencias/), con los resultados y límites anotados en [el registro manual](docs/evidencias/pruebas-manuales-finales-2026-11-19.md). El script de Playwright requiere Google Chrome y un servidor local activo; para los modos de estados y estado vacío usa `JOBSTART_CAPTURE_STATES=1` o `JOBSTART_CAPTURE_EMPTY=1` y una base de datos sintética aislada (`JOBSTART_DB_PATH`), como se describe en el registro. El repositorio privado es [Amsket/JobStart](https://github.com/Amsket/JobStart); `master` es la rama predeterminada. PR #1 y PR #14 están integrados en `develop`; PR #15 reúne la evidencia final. La preparación de estos materiales no representa evaluación docente. El release `v1.0.0` sigue pendiente hasta completar los gates documentados.
