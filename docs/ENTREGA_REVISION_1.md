@@ -8,15 +8,15 @@
 
 ## 1. Proyecto, equipo, fecha y repositorio
 
-Proyecto individual de una persona. Nombre y matrícula: —. Fecha: Semana 1 – 19 nov 2026. Repositorio privado: [Amsket/JobStart](https://github.com/Amsket/JobStart). Rama de integración: `develop`. Demo pública: no disponible; se ejecuta localmente.
+Proyecto individual; nombre y matrícula: —. La aplicación se ejecuta localmente; no hay demo pública.
 
 ## 2. Objetivo de esta entrega
 
-Presentar el MVP local de JobStart para la revisión de la Semana 1: explorar oportunidades académicas breves, mostrar perfiles y proyectos estudiantiles, y documentar el modelo de datos, las pruebas y el recorrido de demostración.
+Presentar el MVP local: catálogo de oportunidades académicas breves, perfiles y proyectos estudiantiles, junto con el modelo de datos, las pruebas y una guía de demostración.
 
 ## 3. Funcionalidades implementadas
 
-Las historias se describen en [HISTORIAS_USUARIO.md](HISTORIAS_USUARIO.md). La versión local incluye las funcionalidades siguientes. El código base quedó en el commit inicial local; no se reconstruyeron ramas feature ni PR históricos para esas historias.
+Las historias están en [HISTORIAS_USUARIO.md](HISTORIAS_USUARIO.md). Las funciones de la tabla ya estaban en el commit base; no se crearon ramas o PR retroactivos para ellas.
 
 | Historia/Issue | Qué hace | Responsable | Rama feature | PR | Estado |
 | --- | --- | --- | --- | --- | --- |
@@ -108,10 +108,8 @@ La matriz T-01 a T-16 está en [PRUEBAS.md](PRUEBAS.md). La salida actual está 
 
 ## 8. Problemas conocidos, pendientes y riesgos
 
-- El repositorio privado está publicado en GitHub; master es la rama predeterminada y master, develop y las ramas feature usadas están publicadas.
-- PR #1, #14 y #15 están integrados en develop; PR #16 publicó v1.0.0 en master y PR #17 sincronizó el release de regreso a develop. Las autoevaluaciones asistidas no son aprobación humana independiente.
-- Proyecto individual (un responsable); nombre y matrícula sin proporcionar (—). La contribución verificable se enlaza al historial de GitHub.
-- La salida automatizada actual cubre T-01 a T-16. Las capturas documentan recorridos browser y no sustituyen las pruebas de API.
+- El release v1.0.0 está publicado; los PR #1, #14 y #15 están integrados en `develop`, y #16 y #17 completaron el release y su sincronización. No hubo aprobación humana de pares.
+- Las 16 pruebas automatizadas y las capturas tienen sus límites descritos en la matriz; una captura no sustituye una prueba de API.
 - La implementación usa JavaScript de navegador, Node.js HTTP integrado y SQLite; la guía solo enumera PHP + SQLite, JavaScript + Firebase o PHP + SQLite + API externa. No usa Express, pero el stack Node.js + SQLite no está entre las opciones indicadas.
 - Node.js puede mostrar un aviso ExperimentalWarning para node:sqlite. Las sesiones son en memoria y se pierden al reiniciar el servidor.
 - Antes de publicar en Internet hacen falta HTTPS, almacenamiento de sesiones compartido, recuperación de contraseña y una política de privacidad.
