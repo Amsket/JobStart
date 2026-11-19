@@ -4,14 +4,14 @@
 
 La raíz Git es esta carpeta. El repositorio padre y su remoto no se modificaron. El repositorio privado está en [Amsket/JobStart](https://github.com/Amsket/JobStart), con origin apuntando a ese URL.
 
-- master y develop parten del commit local 5160bb1, chore: iniciar repositorio JobStart.
-- feature/evidencias-revision-1 se creó desde develop para esta entrega y está publicada.
-- master es la rama predeterminada de GitHub. Las tres ramas locales están publicadas.
+- master conserva el commit base 5160bb1; `develop` integra los cambios aprobados por PR.
+- `feature/evidencias-revision-1`, `feature/validaciones-pruebas` y `feature/evidencias-finales` están publicadas.
+- master es la rama predeterminada de GitHub. `release/1.0.0` se creó desde `develop` para preparar el release.
 - PR #1 se integró en develop mediante merge commit ad18f58; no se registró revisión de otro integrante.
 - PR #14 de pruebas se integró mediante merge commit fd14c5a. Su descripción declara autoevaluación asistida; no se atribuye aprobación humana.
-- PR #15 reúne la verificación browser y la documentación de evidencias finales; el estado de integración está en [GitHub](https://github.com/Amsket/JobStart/pull/15).
+- PR #15 integró la verificación browser y la documentación de evidencias finales en `develop` mediante merge commit e163d61.
 - El proyecto tiene una persona; no existe revisión de otro integrante. La autoevaluación asistida no se atribuye a una persona revisora.
-- El release `v1.0.0` queda condicionado a las pruebas, la revisión del diff y el registro de la excepción académica del stack Node.js + SQLite.
+- Las pruebas automatizadas y las verificaciones manuales están documentadas; el release PR aún no se abrió.
 
 ## Ramas de la guía
 
@@ -28,4 +28,4 @@ Los pasos iniciales ya se realizaron. Se trata de un proyecto académico individ
 
 ## Release
 
-Iniciar release/1.0.0 después de cerrar los criterios de aceptación y pasar pruebas. La compatibilidad tecnológica está documentada por separado y queda para consulta con el instructor. Después: feature/* → develop → release/1.0.0 → master, y sincronizar release/1.0.0 de regreso a develop mediante PR.
+`release/1.0.0` parte de `develop` después de las verificaciones. Antes de integrar a `master`, revisar el diff y las notas en [RELEASE_1.0.0.md](RELEASE_1.0.0.md). La excepción académica de Node.js + SQLite queda pendiente de respuesta del instructor y el release no afirmará cumplimiento de esa restricción. El orden es `feature/* → develop → release/1.0.0 → master`; después, abrir el PR de sincronización `release/1.0.0 → develop`.

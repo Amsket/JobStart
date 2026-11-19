@@ -21,6 +21,6 @@ La guía de la materia enumera PHP + SQLite, JavaScript + Firebase, o PHP + SQLi
 
 La opción de menor riesgo para cumplir literalmente la lista parece PHP + SQLite: reutilizar HTML/CSS/JavaScript, modelo relacional, semilla y reglas de negocio como especificación, y migrar solo la capa de servidor. Esto sigue siendo una reescritura mayor, no un ajuste pequeño. No se inició sin autorización explícita y aclaración del criterio del docente.
 
-## Bloqueo
+## Decisión y pendiente académico
 
-Solicitar al docente confirmación de si Node.js + SQLite es aceptable. Si no, autorizar una migración a PHP + SQLite y definir entorno de PHP antes de empezar. No publicar v1.0.0 hasta resolverlo.
+El proyecto se conserva con Node.js + SQLite. La verificación funcional y técnica se documenta por separado; crear el release no significa que este stack cumpla literalmente las opciones enumeradas ni que el instructor haya aprobado la excepción. La persona autora debe solicitar al instructor confirmación. Si se exige cumplimiento literal, hará falta autorización y una migración planificada a PHP + SQLite antes de afirmar cumplimiento académico.
