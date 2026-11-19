@@ -1,7 +1,7 @@
 # Entrega de revisión final
 
 **Proyecto:** JobStart  
-**Equipo e integrantes:** TODO: completar con integrantes reales  
+**Equipo e integrantes:** Proyecto individual (1 integrante); nombre y matrícula: —  
 **Revisión/fecha:** Semana 3 – 3 dic 2026 (material preparado anticipadamente; evaluación no realizada)  
 **Repositorio GitHub:** [Amsket/JobStart](https://github.com/Amsket/JobStart)  
 **Rama de integración:** develop  
@@ -9,7 +9,7 @@
 
 ## 1. Objetivo
 
-Preparar la lista de comprobación para la entrega final sin afirmar que la evaluación futura, la revisión por integrantes o el release ya ocurrieron.
+Preparar la lista de comprobación para la entrega final sin afirmar que la evaluación futura, la revisión técnica de un proyecto individual o el release ya ocurrieron.
 
 ## 2. Funcionalidades y trazabilidad
 
@@ -17,15 +17,15 @@ Las historias HU-01 a HU-09 están registradas como Issues en GitHub y descritas
 
 | Historia/Issue | Descripción | Responsable | Rama feature | PR | Estado |
 | --- | --- | --- | --- | --- | --- |
-| HU-01 [#3](https://github.com/Amsket/JobStart/issues/3) | Catálogo de oportunidades y cierre. | TODO | TODO: registrar rama de origen real | TODO | Implementada localmente |
-| HU-02 [#8](https://github.com/Amsket/JobStart/issues/8) | Búsqueda por habilidad y filtros. | TODO | TODO | TODO | Implementada localmente |
-| HU-03 [#2](https://github.com/Amsket/JobStart/issues/2) | Perfil y enlaces estudiantiles. | TODO | feature/evidencias-revision-1 | [PR #1](https://github.com/Amsket/JobStart/pull/1) | Implementada; PR draft |
-| HU-04 [#9](https://github.com/Amsket/JobStart/issues/9) | Proyectos y evidencia. | TODO | TODO | TODO | Implementada localmente |
-| HU-05 [#11](https://github.com/Amsket/JobStart/issues/11) | Postulación con mensaje. | TODO | TODO | TODO | Implementada localmente |
-| HU-06 [#5](https://github.com/Amsket/JobStart/issues/5) | Seguimiento del estado. | TODO | TODO | TODO | Implementada localmente |
-| HU-07 [#4](https://github.com/Amsket/JobStart/issues/4) | Gestión de oportunidades del publicador. | TODO | TODO | TODO | Implementada localmente |
-| HU-08 [#6](https://github.com/Amsket/JobStart/issues/6) | Cierre y resolución de postulaciones. | TODO | TODO | TODO | Implementada localmente; cobertura parcial |
-| HU-09 [#12](https://github.com/Amsket/JobStart/issues/12) | Gestión administrativa. | TODO | TODO | TODO | Implementada localmente; falta prueba explícita |
+| HU-01 [#3](https://github.com/Amsket/JobStart/issues/3) | Catálogo de oportunidades y cierre. | Responsable único | — (commit base, sin feature separada) | — (sin PR histórico) | Implementada localmente |
+| HU-02 [#8](https://github.com/Amsket/JobStart/issues/8) | Búsqueda por habilidad y filtros. | Responsable único | — (commit base, sin feature separada) | — (sin PR histórico) | Implementada localmente |
+| HU-03 [#2](https://github.com/Amsket/JobStart/issues/2) | Perfil y enlaces estudiantiles. | Responsable único | — (perfil en commit base; evidencia en feature) | [PR #1](https://github.com/Amsket/JobStart/pull/1) (test T-13 y evidencia; funcionalidad en commit base) | Implementada en commit base; PR #1 documenta evidencia |
+| HU-04 [#9](https://github.com/Amsket/JobStart/issues/9) | Proyectos y evidencia. | Responsable único | — (commit base, sin feature separada) | — (sin PR histórico) | Implementada localmente |
+| HU-05 [#11](https://github.com/Amsket/JobStart/issues/11) | Postulación con mensaje. | Responsable único | — (commit base, sin feature separada) | — (sin PR histórico) | Implementada localmente |
+| HU-06 [#5](https://github.com/Amsket/JobStart/issues/5) | Seguimiento del estado. | Responsable único | — (commit base, sin feature separada) | — (sin PR histórico) | Implementada localmente |
+| HU-07 [#4](https://github.com/Amsket/JobStart/issues/4) | Gestión de oportunidades del publicador. | Responsable único | — (commit base, sin feature separada) | — (sin PR histórico) | Implementada localmente |
+| HU-08 [#6](https://github.com/Amsket/JobStart/issues/6) | Cierre y resolución de postulaciones. | Responsable único | — (commit base, sin feature separada) | — (sin PR histórico) | Implementada localmente; cobertura parcial |
+| HU-09 [#12](https://github.com/Amsket/JobStart/issues/12) | Gestión administrativa. | Responsable único | — (commit base, sin feature separada) | — (sin PR histórico) | Implementada localmente; falta prueba explícita |
 
 ## 3. Instalación y ejecución
 
@@ -64,9 +64,9 @@ Estado comprobado hasta el 19 nov 2026: T-01 a T-13 automatizadas aprobadas. La 
 
 - Repositorio privado: [Amsket/JobStart](https://github.com/Amsket/JobStart).
 - Issues HU: #2 a #12 según su mapeo en la [entrega de revisión 2](ENTREGA_REVISION_2.md).
-- PR de revisión 1: [#1](https://github.com/Amsket/JobStart/pull/1), draft; no merge.
-- Release y etiqueta v1.0.0: no creadas. Crear solo cuando los requisitos, revisión humana, PRs y pruebas estén completos.
-- No hay aprobación de otro integrante registrada; no se inventa.
+- PR de revisión 1: [#1](https://github.com/Amsket/JobStart/pull/1) (consultar estado actual); no merge.
+- Release y etiqueta v1.0.0: no creadas. Crear solo cuando los requisitos, revisión técnica individual, PRs y pruebas estén completos.
+- El proyecto tiene un solo integrante; no se atribuye aprobación a otra persona. La auditoría técnica asistida por IA está documentada en el PR.
 
 ## 7. Problemas, pendientes y riesgos
 
@@ -75,14 +75,14 @@ Estado comprobado hasta el 19 nov 2026: T-01 a T-13 automatizadas aprobadas. La 
 - Faltan casos automatizados específicos para URL malformada, rechazo de postulación, rol administrador y estados vacíos.
 - Se documentaron seis acciones browser; faltan pruebas manuales de rechazo/aceptación por publicador y URL inválida, con capturas.
 - La revisión final está fechada para el futuro y este documento es preparación, no constancia de evaluación.
-- Faltan integrantes, matrículas, responsables y contribuciones auténticas.
+- Proyecto individual; nombre y matrícula no proporcionados (—). No se inventan otros integrantes ni contribuciones.
 - El release requiere PR a master, merge legítimo, etiqueta v1.0.0 y sincronización por PR a develop.
 
 ## 8. Participación por integrante
 
 | Integrante | Aportación realizada | Commits/Issues/PR |
 | --- | --- | --- |
-| TODO: integrante real | TODO: describir solo trabajo verificable | TODO: enlaces auténticos |
+| — (responsable único; matrícula sin proporcionar) | Desarrollo base, pruebas y documentación documentadas | [Commit base](https://github.com/Amsket/JobStart/commit/5160bb1) · [PR #1](https://github.com/Amsket/JobStart/pull/1) |
 
 ## 9. Guion de demostración (8–10 minutos)
 
