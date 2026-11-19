@@ -7,10 +7,12 @@
     "start": "node server.js",
     "dev": "node --watch server.js",
     "css": "tailwindcss -i ./src/tailwind.css -o ./public/assets/tailwind.css --minify",
+    "capturar:evidencias": "node scripts/capturar-evidencias.js",
     "test": "node --test"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.1.0",
+    "playwright": "^1.65.1",
     "tailwindcss": "^4.1.0"
   },
   "engines": {

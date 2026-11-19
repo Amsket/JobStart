@@ -1,33 +1,28 @@
 # Flujo de GitHub
 
-El proyecto está preparado para un repositorio propio. La carpeta superior ya tiene un remoto para otro trabajo, así que JobStart no debe enviarse a ese remoto. Crea un repositorio de GitHub independiente y usa su URL al configurar origin.
+## Estado actualizado
 
-El flujo solicitado por la guía es:
+La raíz Git es esta carpeta. El repositorio padre y su remoto no se modificaron. El repositorio privado está en [Amsket/JobStart](https://github.com/Amsket/JobStart), con origin apuntando a ese URL.
 
-- master para la versión estable.
-- develop para integrar funcionalidades.
-- feature/nombre para cada cambio.
-- release/1.0.0 para estabilizar la versión final.
+- master y develop parten del commit local 5160bb1, chore: iniciar repositorio JobStart.
+- feature/evidencias-revision-1 se creó desde develop para esta entrega y está publicada.
+- master es la rama predeterminada de GitHub. Las tres ramas locales están publicadas.
+- El estado y las revisiones del PR #1 pueden consultarse en https://github.com/Amsket/JobStart/pull/1.
+- No hay release branch ni etiqueta v1.0.0; siguen pendientes por criterios de aceptación y revisiones.
 
-Desde la carpeta JobStart, después de crear el repositorio vacío en GitHub:
+## Ramas de la guía
 
-    git init -b master
-    git add .
-    git commit -m "chore: iniciar JobStart"
-    git remote add origin URL_DEL_REPOSITORIO
-    git push -u origin master
-    git branch develop
-    git push -u origin develop
+- master: versión estable.
+- develop: rama de integración.
+- feature/*: desarrollo de una funcionalidad o entrega.
+- release/*: preparación de una versión para integrar a master.
 
-Para cada funcionalidad, crea la rama desde develop, publica los cambios y abre un pull request hacia develop:
+El código original de HU-01 a HU-09 quedó en el commit inicial local; no se inventaron ramas ni PR para ese trabajo previo. La rama feature/evidencias-revision-1 contiene el material y la automatización de capturas para la primera revisión.
 
-    git switch develop
-    git pull origin develop
-    git switch -c feature/perfiles-estudiantiles
-    git add .
-    git commit -m "feat: agregar perfiles estudiantiles"
-    git push -u origin feature/perfiles-estudiantiles
+## Publicación y revisión individual
 
-Al cerrar la versión, crea release/1.0.0 desde develop. La guía pide integrar esa rama a master mediante pull request, etiquetar el commit integrado como v1.0.0 y devolver los cambios del release a develop mediante otro pull request.
+Los pasos iniciales ya se realizaron. Se trata de un proyecto académico individual (1 integrante). La guía exige que revise otro integrante solo cuando el equipo tenga más de una persona. Puede documentarse una auditoría asistida por IA sin presentarla como aprobación humana independiente; el autor realiza la integración legítima del PR. No usar el remoto del directorio padre.
 
-La creación del repositorio, los pull requests y la etiqueta remota no se han realizado desde este workspace.
+## Release
+
+No iniciar release/1.0.0 hasta cerrar criterios de aceptación, documentar la revisión técnica de la persona autora y pasar pruebas. La compatibilidad tecnológica está documentada por separado y queda para consulta con el instructor. Después: feature/* → develop → release/1.0.0 → master, y sincronizar release/1.0.0 de regreso a develop mediante PR. Ninguna de esas integraciones o etiquetas se ha realizado.
