@@ -66,4 +66,4 @@ Este proyecto está preparado para una demostración local. Antes de publicarlo 
 
 El guion de 8 a 10 minutos está en docs/GUIA_DEMO.md. Las credenciales de demostración permiten recorrer los flujos de estudiante y de publicador desde la misma instalación.
 
-La guía de ramas y pull requests está en docs/FLUJO_GITHUB.md. Aún falta configurar el repositorio propio y crear los pull requests y la etiqueta remota.
+Las capturas del recorrido están en docs/evidencias/ y se regeneran con npm run capturar:evidencias mientras el servidor está activo y Google Chrome está instalado. JobStart ya tiene un repositorio Git local independiente con master, develop y feature/evidencias-revision-1. El remoto, la publicación de ramas, el primer pull request y la etiqueta de release siguen pendientes; el flujo y los comandos están en docs/FLUJO_GITHUB.md.
