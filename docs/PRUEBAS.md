@@ -17,5 +17,10 @@ Las pruebas automatizadas de la API se ejecutan con npm test. Cada ejecución cr
 | T-11 | Enviar un cambio sin token CSRF. | El servidor rechaza la petición. | Aprobada |
 | T-12 | Borrar los datos del perfil propio. | Se eliminan el perfil, las habilidades y los proyectos; la cuenta permanece. | Aprobada |
 | T-13 | Intentar cambiar el perfil de otra cuenta autenticada. | Solo se actualiza el perfil asociado a la sesión actual. | Aprobada; cubre API con dos sesiones |
+| T-14 | El publicador rechaza una postulación pendiente. | El estudiante consulta el estado rechazado. | Aprobada |
+| T-15 | Guardar una URL de perfil con esquema javascript:. | Se rechaza con HTTP 400 y mensaje de esquema permitido. | Aprobada |
+| T-16 | Administrador edita convocatoria de otro publicador. | El cambio se guarda con rol administrador. | Aprobada |
 
-La ejecución actual terminó con 13 pruebas aprobadas y 0 fallidas. Su salida está en [pruebas-13-2026-11-19.txt](evidencias/pruebas-13-2026-11-19.txt). La salida previa de 12 pruebas se conserva en [pruebas-2026-11-19.txt](evidencias/pruebas-2026-11-19.txt).
+La ejecución actual terminó con 16 pruebas aprobadas y 0 fallidas. Su salida está en [pruebas-16-2026-11-19.txt](evidencias/pruebas-16-2026-11-19.txt). Las salidas previas se conservan para trazabilidad.
+
+Las pruebas adicionales T-14 a T-16 atienden [Issue #13](https://github.com/Amsket/JobStart/issues/13), además de los criterios de [HU-03](https://github.com/Amsket/JobStart/issues/2) y [HU-09](https://github.com/Amsket/JobStart/issues/12).
