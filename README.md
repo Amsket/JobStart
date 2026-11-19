@@ -8,7 +8,7 @@ JobStart reúne perfiles estudiantiles, proyectos con evidencia y oportunidades 
 - npm 10 o posterior para compilar los estilos.
 - Un navegador moderno.
 
-No se usa PHP, Firebase ni un framework de frontend o backend. El servidor usa los módulos incluidos en Node.js y SQLite. Tailwind CSS se compila para las clases de presentación.
+La interfaz usa JavaScript sin framework. El servidor usa Node.js con su módulo HTTP integrado y SQLite; no se usa Express, PHP, Firebase ni API externa. Tailwind CSS se compila para las clases de presentación. La guía del curso enumera PHP + SQLite, JavaScript + Firebase o PHP + SQLite + API externa: Node.js + SQLite no coincide literalmente con esas opciones y puede afectar la evaluación. No se hizo una migración mayor sin autorización.
 
 ## Instalación
 

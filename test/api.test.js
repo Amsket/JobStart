@@ -317,3 +317,51 @@ test('T-12 el estudiante puede borrar los datos de su perfil', async () => {
   assert.deepEqual(perfil.datos.perfil.habilidades, [])
   assert.deepEqual(perfil.datos.perfil.proyectos, [])
 })
+
+test('T-13 un estudiante no puede cambiar el perfil de otra cuenta', async () => {
+  const propietaria = await crearCliente()
+  const correoPropietaria = 'propietaria-' + crypto.randomUUID() + '@ejemplo.test'
+  const registroPropietaria = await propietaria.pedir('/api/auth/registro', {
+    method: 'POST',
+    body: { nombre: 'Estudiante Propietaria', correo: correoPropietaria, clave: 'ClaveSegura2026!' }
+  })
+  assert.equal(registroPropietaria.estado, 201)
+  await propietaria.pedir('/api/perfil', {
+    method: 'PUT',
+    body: {
+      nombre: 'Estudiante Propietaria',
+      biografia: 'Este perfil pertenece a la primera cuenta de prueba.',
+      habilidades: ['JavaScript'],
+      github_url: '',
+      portafolio_url: '',
+      linkedin_url: ''
+    }
+  })
+
+  const otraCuenta = await crearCliente()
+  const correoOtraCuenta = 'otra-cuenta-' + crypto.randomUUID() + '@ejemplo.test'
+  const registroOtraCuenta = await otraCuenta.pedir('/api/auth/registro', {
+    method: 'POST',
+    body: { nombre: 'Otra Estudiante', correo: correoOtraCuenta, clave: 'ClaveSegura2026!' }
+  })
+  assert.equal(registroOtraCuenta.estado, 201)
+  const intento = await otraCuenta.pedir('/api/perfil', {
+    method: 'PUT',
+    body: {
+      usuario_id: registroPropietaria.datos.usuario.id,
+      nombre: 'Nombre cambiado',
+      biografia: 'Este cambio solo debe afectar a la cuenta autenticada.',
+      habilidades: ['SQLite'],
+      github_url: '',
+      portafolio_url: '',
+      linkedin_url: ''
+    }
+  })
+  assert.equal(intento.estado, 200)
+
+  const perfilPropietaria = await propietaria.pedir('/api/perfil')
+  const perfilOtraCuenta = await otraCuenta.pedir('/api/perfil')
+  assert.equal(perfilPropietaria.datos.perfil.nombre, 'Estudiante Propietaria')
+  assert.equal(perfilPropietaria.datos.perfil.biografia, 'Este perfil pertenece a la primera cuenta de prueba.')
+  assert.equal(perfilOtraCuenta.datos.perfil.nombre, 'Nombre cambiado')
+})

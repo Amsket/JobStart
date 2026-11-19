@@ -16,5 +16,6 @@ Las pruebas automatizadas de la API se ejecutan con npm test. Cada ejecución cr
 | T-10 | Crear una convocatoria con una fecha imposible. | La fecha se rechaza con un mensaje de validación. | Aprobada |
 | T-11 | Enviar un cambio sin token CSRF. | El servidor rechaza la petición. | Aprobada |
 | T-12 | Borrar los datos del perfil propio. | Se eliminan el perfil, las habilidades y los proyectos; la cuenta permanece. | Aprobada |
+| T-13 | Intentar cambiar el perfil de otra cuenta autenticada. | Solo se actualiza el perfil asociado a la sesión actual. | Aprobada |
 
-La ejecución del 19 de noviembre de 2026 terminó con 12 pruebas aprobadas y 0 fallidas. La salida está en docs/evidencias/pruebas-2026-11-19.txt.
+La ejecución actual terminó con 13 pruebas aprobadas y 0 fallidas. La salida inicial de 12 pruebas está en docs/evidencias/pruebas-2026-11-19.txt; se agregará una salida nueva de 13 pruebas para esta revisión.

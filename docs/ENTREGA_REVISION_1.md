@@ -3,7 +3,7 @@
 **Proyecto:** JobStart<br>
 **Equipo e integrantes:** TODO: nombre del equipo, integrantes, matrículas y roles<br>
 **Revisión/fecha:** Semana 1 – 19 nov 2026<br>
-**Repositorio GitHub:** TODO: URL del repositorio<br>
+**Repositorio GitHub:** [Amsket/JobStart](https://github.com/Amsket/JobStart)<br>
 **Rama de integración:** develop
 
 ## 1. Objetivo de esta entrega
@@ -18,7 +18,7 @@ Las historias se describen en [HISTORIAS_USUARIO.md](HISTORIAS_USUARIO.md). La v
 | --- | --- | --- | --- | --- | --- |
 | HU-01 | Catálogo público de oportunidades abiertas con organización, tipo, modalidad y fecha de cierre. | TODO: responsable | No separada; commit inicial local | TODO: URL/ID | Implementada localmente |
 | HU-02 | Búsqueda por tecnología o habilidad y filtros por tipo y fecha. | TODO: responsable | No separada; commit inicial local | TODO: URL/ID | Implementada localmente |
-| HU-03 | Perfil estudiantil con biografía, habilidades y enlaces, editable por su titular. | TODO: responsable | No separada; commit inicial local | TODO: URL/ID | Implementada localmente |
+| HU-03 [#2](https://github.com/Amsket/JobStart/issues/2) | Perfil estudiantil con biografía, habilidades y enlaces, editable por su titular. | TODO: responsable | No separada; commit inicial local | [PR #1](https://github.com/Amsket/JobStart/pull/1), draft | Implementada localmente; T-13 cubre aislamiento entre cuentas |
 | HU-04 | Alta, edición y eliminación de proyectos propios con enlaces validados. | TODO: responsable | No separada; commit inicial local | TODO: URL/ID | Implementada localmente |
 | HU-05 | Postulación con mensaje, estado pendiente y control de duplicados. | TODO: responsable | No separada; commit inicial local | TODO: URL/ID | Implementada localmente |
 | HU-06 | Consulta del estado de postulaciones del estudiante. | TODO: responsable | No separada; commit inicial local | TODO: URL/ID | Implementada localmente |
@@ -91,19 +91,20 @@ La matriz T-01 a T-12 está transcrita de [PRUEBAS.md](PRUEBAS.md). La salida de
 
 ## 6. GitHub: commits, PR, issues y release
 
-- Commit base local: 5160bb1, chore: iniciar repositorio JobStart. Enlace GitHub: TODO: URL del commit.
-- Automatización de capturas: 48e3733. Capturas: 1e7c093. Enlace GitHub: TODO: URLs de los commits.
-- Documento de entrega: f93828f. Actualización de README y flujo GitHub: e615a55. Enlace GitHub: TODO: URLs de los commits.
-- PR hacia develop: TODO: URL e ID; todavía no creado.
-- Issues: TODO: enlaces o IDs que correspondan.
+- Commit base: [5160bb1](https://github.com/Amsket/JobStart/commit/5160bb1).
+- Automatización: [48e3733](https://github.com/Amsket/JobStart/commit/48e3733). Capturas: [1e7c093](https://github.com/Amsket/JobStart/commit/1e7c093).
+- Documento de entrega: [f93828f](https://github.com/Amsket/JobStart/commit/f93828f).
+- PR hacia develop: [#1](https://github.com/Amsket/JobStart/pull/1), abierto como draft; no integrado.
+- Issues HU: [#2](https://github.com/Amsket/JobStart/issues/2), [#3](https://github.com/Amsket/JobStart/issues/3), [#4](https://github.com/Amsket/JobStart/issues/4), [#5](https://github.com/Amsket/JobStart/issues/5), [#6](https://github.com/Amsket/JobStart/issues/6), [#8](https://github.com/Amsket/JobStart/issues/8), [#9](https://github.com/Amsket/JobStart/issues/9), [#11](https://github.com/Amsket/JobStart/issues/11), [#12](https://github.com/Amsket/JobStart/issues/12).
 - Release y etiqueta: TODO; no creados.
 
 ## 7. Problemas conocidos, pendientes y riesgos
 
-- El repositorio local ya está separado del repositorio padre y tiene las ramas master, develop y feature/evidencias-revision-1. Falta confirmar la URL del repositorio GitHub; no se ha creado el remoto ni se ha enviado ningún cambio.
-- Está pendiente publicar las ramas y abrir el primer PR de feature/evidencias-revision-1 hacia develop.
+- El repositorio privado está publicado en GitHub; master es la rama predeterminada y las tres ramas solicitadas están enviadas.
+- El PR #1 está abierto como draft y todavía no se ha integrado en develop.
 - Faltan nombres, matrículas, responsables y participación por integrante.
-- La salida automatizada cubre pruebas de API. Las cuatro capturas corresponden al recorrido visual solicitado y no son capturas de cada caso automatizado.
+- La salida automatizada actual cubre T-01 a T-13. Las cuatro capturas corresponden al recorrido visual solicitado y no son capturas de cada caso automatizado.
+- La implementación usa JavaScript de navegador, Node.js HTTP integrado y SQLite; la guía solo enumera PHP + SQLite, JavaScript + Firebase o PHP + SQLite + API externa. No usa Express, pero el stack Node.js + SQLite no está entre las opciones indicadas.
 - Node.js puede mostrar un aviso ExperimentalWarning para node:sqlite. Las sesiones son en memoria y se pierden al reiniciar el servidor.
 - Antes de publicar en Internet hacen falta HTTPS, almacenamiento de sesiones compartido, recuperación de contraseña y una política de privacidad.
 
