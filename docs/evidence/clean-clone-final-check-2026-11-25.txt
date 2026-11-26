@@ -1,0 +1,14 @@
+Commit:
+26053c87c4bbb26f9cea39c6326bc2afa5cc9f34
+Runtime:
+PHP 8.6.0 (cli) (built: Nov 17 2026 14:21:54) (NTS)
+PHP=8.6.0 PDO_SQLITE=yes SQLite=3.54.1
+SQL files:
+schema.sql and seed.sql present
+Node runtime files:
+absent
+Tailwind CDN:
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+200
+Checkout status:
+## HEAD (no branch)

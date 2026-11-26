@@ -29,7 +29,7 @@ Como prueba controlada, se quitó temporalmente el límite mínimo de contraseñ
 
 ## Verificación de código y clonación
 
-El lint PHP local está en evidence/php-lint-2026-11-25-final.txt y el de la rama feature en evidence/php-lint-target-branch-2026-11-25.txt. Después de integrar PR #28, se clonó develop en limpio al commit b3c21e398dba96260bd90371e442f192165cc54e. La instalación/seed y la suite dieron 208 aprobadas, 0 fallidas. El log y comprobaciones de runtime, SQL, CDN, ausencia de Node y estado limpio están en evidence/test-run-clean-clone-develop-pr28-2026-11-25.txt y evidence/clean-clone-check-pr28-2026-11-25.txt. Este commit es la migración publicada; el PR documental de Revisión 2 no cambia código PHP.
+El lint PHP local está en evidence/php-lint-2026-11-25-final.txt y el de las ramas feature en evidence/php-lint-target-branch-2026-11-25.txt y evidence/php-lint-final-verification-branch-2026-11-25.txt. Después de integrar PR #29, se clonó develop en limpio al commit 26053c87c4bbb26f9cea39c6326bc2afa5cc9f34. La instalación/seed y la suite dieron 208 aprobadas, 0 fallidas. El log y comprobaciones de runtime, SQL, CDN, ausencia de Node y estado limpio están en evidence/test-run-clean-clone-final-develop-2026-11-25.txt y evidence/clean-clone-final-check-2026-11-25.txt. El PHP activo coincide con la versión integrada en PR #28; PR #29 y PR #30 cambian documentación y evidencia, no el runtime.
 
 ## Pruebas manuales y diseño responsive
 

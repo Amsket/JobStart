@@ -54,16 +54,17 @@ La relación se muestra en [architecture.md](architecture.md); el SQL canónico 
 
 La suite de integración registró cinco corridas consecutivas de 208 aprobadas y 0 fallidas en la rama feature y otras cinco corridas de 208/0 en la clonación PHP independiente. El lint cubrió nueve archivos PHP sin errores. La prueba de mutación quitó temporalmente el mínimo de contraseña y ocasionó los dos fallos esperados: mensaje y ausencia de fila; después se restauró el código.
 
-Después de integrar PR #28, se clonó develop en una carpeta limpia al commit b3c21e398dba96260bd90371e442f192165cc54e y la suite dio 208/0. El clone inició sin base existente, contenía schema.sql y seed.sql, no tenía manifests ni servidor Node activo y quedó limpio tras la ejecución. Detalles: [test-results.md](test-results.md) e [inventario de evidencia](evidence/README.md).
+Después de integrar PR #29, se clonó develop en una carpeta limpia al commit 26053c87c4bbb26f9cea39c6326bc2afa5cc9f34 y la suite dio 208/0. El clon inició sin base existente, contenía schema.sql y seed.sql, no tenía manifests ni servidor Node activo y quedó limpio tras la ejecución. Detalles: [test-results.md](test-results.md) e [inventario de evidencia](evidence/README.md).
 
-Hay doce recorridos manuales registrados con el formato ID / Acción / Resultado esperado / Resultado obtenido / Evidencia / Estado, incluidos cuatro negativos. Se documentan filtros, persistencia, roles, operaciones y permisos. Responsive se comprobó en 1280×900, 768×900 y 390×844 sin desbordamiento. Las capturas auténticas se mostraron durante la inspección, pero no quedaron archivadas como imágenes; no se inventan.
+Hay doce recorridos manuales registrados con el formato ID / Acción / Resultado esperado / Resultado obtenido / Evidencia / Estado, incluidos cuatro negativos. Se documentan filtros, persistencia, roles, operaciones y permisos. Responsive se comprobó en 1280×900, 768×900 y 390×844 sin desbordamiento. Las capturas auténticas se mostraron durante la inspección, pero no quedaron archivadas como imágenes; se declara ausente esa evidencia de imagen.
 
 ## 6. GitHub: PR, Issues y release
 
 - PR #28, migración PHP + SQLite, integrado en develop mediante merge commit b3c21e398dba96260bd90371e442f192165cc54e: https://github.com/Amsket/JobStart/pull/28.
-- PR #29, documentación y evidencia académica: https://github.com/Amsket/JobStart/pull/29. Rama feature/rev2-academic-evidence creada desde develop después del merge de PR #28.
-- Issues #7, #8 y #13 se mantienen abiertos para revisión académica; sus comentarios se actualizarán con las referencias de PR #28 y PR #29 y los resultados comprobados.
-- PR #28 se integró por PR y merge commit; PR #29 es el vehículo de esta documentación. No se registra revisión humana independiente.
+- PR #29, matriz de trazabilidad y evidencia de clonación: https://github.com/Amsket/JobStart/pull/29. Rama feature/rev2-academic-evidence creada desde develop después del merge de PR #28.
+- PR #30, correcciones finales de compatibilidad, defectos y evidencia de verificación: https://github.com/Amsket/JobStart/pull/30. Rama feature/rev2-final-verification creada desde develop al commit 26053c87c4bbb26f9cea39c6326bc2afa5cc9f34; solo cambia documentación/evidencia.
+- Issues #7, #8 y #13 permanecen abiertos para revisión académica. Sus comentarios registran la migración PHP, PR #28–#30 y los resultados verificados, sin atribuir participación a revisores.
+- PR #28, #29 y #30 se integraron mediante PR hacia develop. No se registra revisión humana independiente; no había una aprobación obligatoria configurada al momento de integrar.
 - master y el tag histórico v1.0.0 no se modifican. No se crea un release para Revisión 2.
 
 ## 7. Pendientes y límites de evidencia
