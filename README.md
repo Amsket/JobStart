@@ -1,71 +1,76 @@
-# JobStart
+# JobStart PHP
 
-JobStart reúne perfiles estudiantiles, proyectos con evidencia y oportunidades académicas de corta duración. El producto no incluye contratación, pagos ni procesos de nómina.
+Plataforma universitaria en español para conectar estudiantes con prácticas y oportunidades profesionales. Implementada desde cero con PHP nativo, PDO SQLite, HTML5, CSS y JavaScript sin dependencias externas.
 
 ## Requisitos
 
-- Node.js 22.5 o posterior, con el módulo node:sqlite.
-- npm 10 o posterior para compilar los estilos.
-- Un navegador moderno.
+- PHP 8.1 o posterior.
+- Extensiones `PDO`, `pdo_sqlite`, `session` y `mbstring`.
+- No requiere Node.js, npm, Composer, framework ni servicio externo.
 
-La interfaz usa JavaScript sin framework. El servidor usa Node.js con su módulo HTTP integrado y SQLite; no se usa Express, PHP, Firebase ni API externa. Tailwind CSS se compila para las clases de presentación. La guía del curso enumera PHP + SQLite, JavaScript + Firebase o PHP + SQLite + API externa: Node.js + SQLite no coincide literalmente con esas opciones y puede afectar la evaluación. No se hizo una migración mayor sin autorización.
+La implementación se verificó con PHP 8.6.0 y SQLite 3.54.1.
 
-## Instalación
+## Inicio local
 
-Desde esta carpeta:
+Desde la raíz del repositorio:
 
-    npm install
-    npm run css
-    npm start
+```sh
+php -S 127.0.0.1:8001 -t public public/router.php
+```
 
-Abre http://127.0.0.1:3000. Para usar otro puerto, define PORT. La base se crea en data/jobstart.sqlite; también puedes indicar otra ruta con JOBSTART_DB_PATH.
+Abre <http://127.0.0.1:8001>. En la primera solicitud se crea `storage/jobstart.sqlite` y se cargan cuentas y datos ficticios locales. La carpeta de datos está excluida de Git.
 
-La primera ejecución aplica database/schema.sql y carga database/seed.sql. Los registros que agregues después se conservan al reiniciar el servidor.
+Si el comando `php` no está en tu `PATH` en macOS con Homebrew, prueba:
 
-Node.js 22 muestra un aviso ExperimentalWarning para node:sqlite; el servidor continúa funcionando.
+```sh
+/opt/homebrew/bin/php -S 127.0.0.1:8001 -t public public/router.php
+```
 
-## Cuentas de demostración
+Para iniciar con otra base, define `JOBSTART_DB=/ruta/a/jobstart.sqlite` antes del comando. No hay conexión a una API ni envío de correo.
+
+## Cuentas locales de demostración
 
 | Rol | Correo | Contraseña |
 | --- | --- | --- |
-| Estudiante | alumno@jobstart.test | Alumno2026! |
-| Publicador | publicador@jobstart.test | Publicador2026! |
-| Administrador | admin@jobstart.test | AdminJob2026! |
+| Estudiante | `ana@jobstart.local` | `Estudiante2026!` |
+| Estudiante | `mateo@jobstart.local` | `Estudiante2026!` |
+| Empresa | `mariana@jobstart.local` | `Empresa2026!` |
+| Empresa | `diego@jobstart.local` | `Empresa2026!` |
+| Administración | `admin@jobstart.local` | `Admin2026Seguro!` |
 
-Las cuentas y los datos iniciales son sintéticos y solo sirven para la demostración local. El registro crea cuentas de estudiante. Las cuentas de publicador y administrador se cargan desde la semilla.
+Todas las cuentas y vacantes son ficticias. El registro público crea únicamente cuentas de estudiante; los roles de empresa y administración son controlados por el sistema.
 
 ## Funciones
 
-- Catálogo público con búsqueda por texto, tecnología o habilidad, tipo y fecha de cierre.
-- Detalle de oportunidad con descripción, modalidad, habilidades y fecha límite.
-- Perfil de estudiante con biografía, habilidades, enlaces, proyectos y evidencias.
-- Postulación con mensaje, estado pendiente/aceptada/rechazada y seguimiento personal.
-- Panel de publicación para crear, editar, cerrar o eliminar convocatorias y resolver postulaciones.
-- Validación de enlaces, fechas y campos; no permite postulaciones vencidas ni duplicadas.
-- Permisos por rol y propiedad; una cuenta de estudiante solo modifica su perfil y sus proyectos.
-
-## Datos y decisiones
-
-El esquema relacional está en database/schema.sql y la semilla sintética en database/seed.sql. El modelo y las historias están descritos en docs/MODELO_DATOS.md y docs/HISTORIAS_USUARIO.md.
-
-No hace falta una API externa para el MVP: los enlaces de proyectos y repositorios se pueden capturar manualmente. La aplicación no solicita ni guarda datos personales reales de otras personas.
+- Estudiantes: registro, inicio y cierre de sesión, perfil, habilidades, enlaces, portafolio, búsqueda y filtros, postulación y seguimiento.
+- Empresas: publicación, edición, cierre y eliminación lógica de oportunidades propias; revisión de postulaciones y perfiles; decisión de aceptación o rechazo.
+- Administración: gestión global de oportunidades y postulaciones.
+- Seguridad: hashes de contraseña, regeneración de sesión, protección CSRF, validación en servidor, escape HTML, consultas preparadas, claves foráneas, transacciones, unicidad de postulaciones y autorización por rol y propiedad.
 
 ## Pruebas
 
-    npm test
+```sh
+php tests/integration.php
+```
 
-La matriz y los resultados están en docs/PRUEBAS.md.
+La suite crea una base temporal, inicia su servidor de prueba en un puerto local aleatorio, ejecuta pruebas HTTP y elimina la base temporal al terminar. No usa ni modifica la base de demostración del puerto 8001. Para una comprobación rápida de sintaxis:
 
-## Seguridad y alcance local
+```sh
+find app public tests -name '*.php' -print0 | xargs -0 -n1 php -l
+```
 
-Las contraseñas se guardan con scrypt, las consultas usan parámetros, las operaciones de escritura requieren sesión y token CSRF, y el servidor valida el rol y la propiedad de cada registro. La base de datos queda fuera de la carpeta pública. El servidor escucha solo en 127.0.0.1; la sesión vive en memoria y se debe iniciar sesión otra vez después de reiniciarlo.
+Resultados y cobertura planeada: [`docs/test-matrix.md`](docs/test-matrix.md) y [`docs/test-results.md`](docs/test-results.md).
 
-Este proyecto está preparado para una demostración local. Antes de publicarlo en Internet habría que añadir HTTPS, almacenamiento de sesiones compartido, recuperación de contraseña y una política de privacidad.
+## Documentación académica
 
-## Recorrido de demostración
+- Arquitectura y relaciones: [`docs/architecture.md`](docs/architecture.md)
+- Historias de usuario: [`docs/user-stories.md`](docs/user-stories.md)
+- Pruebas funcionales y de seguridad: [`docs/test-matrix.md`](docs/test-matrix.md)
+- Recorrido de demostración: [`docs/demo-guide.md`](docs/demo-guide.md)
+- Revisión de la rúbrica disponible: [`docs/rubric-review.md`](docs/rubric-review.md)
+- Flujo de ramas y propuesta de pull request: [`docs/development-workflow.md`](docs/development-workflow.md)
+- Evidencia visual: [`docs/evidence/`](docs/evidence/)
 
-El guion de 8 a 10 minutos está en docs/GUIA_DEMO.md. Las credenciales de demostración permiten recorrer los flujos de estudiante y de publicador desde la misma instalación.
+## Reiniciar la demostración
 
-Las capturas y los resultados están en [docs/evidencias](docs/evidencias/) y en el [registro manual](docs/evidencias/pruebas-manuales-finales-2026-11-19.md). Playwright necesita Google Chrome y un servidor local; sus modos de estados y lista vacía usan `JOBSTART_CAPTURE_STATES=1` o `JOBSTART_CAPTURE_EMPTY=1` con una base sintética indicada por `JOBSTART_DB_PATH`.
-
-El repositorio privado es [Amsket/JobStart](https://github.com/Amsket/JobStart); `master` es la rama predeterminada. Los PR #1, #14 y #15 se integraron en `develop`; el PR de release [#16](https://github.com/Amsket/JobStart/pull/16) se integró en `master`, y [v1.0.0](https://github.com/Amsket/JobStart/releases/tag/v1.0.0) está publicado. La sincronización de regreso a `develop` se integró mediante [PR #17](https://github.com/Amsket/JobStart/pull/17). Falta confirmar con el instructor si acepta Node.js + SQLite. Las revisiones del 26 de noviembre y 3 de diciembre aún no se realizan; el release no implica aprobación docente.
+Detén el servidor y elimina `storage/jobstart.sqlite`, `storage/jobstart.sqlite-wal` y `storage/jobstart.sqlite-shm`. La siguiente visita crea una base nueva con los datos de demostración. No ejecutes ese paso sobre una base que quieras conservar.
