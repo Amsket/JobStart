@@ -9,7 +9,7 @@
 
 ## Suite automatizada — 25/11/2026
 
-Cinco corridas consecutivas en la versión final del código verificado localmente completaron **208 aprobadas, 0 fallidas** cada una. Los registros íntegros están en evidence/test-run-2026-11-25-repeat-1.txt hasta repeat-5.txt.
+Cinco corridas consecutivas en el checkout PHP independiente completaron **208 aprobadas, 0 fallidas** cada una. La misma versión se transfirió a la rama feature creada desde el develop remoto y volvió a completar cinco corridas con **208 aprobadas, 0 fallidas** cada una. Los registros de ambas series están en evidence/test-run-2026-11-25-repeat-1.txt a repeat-5.txt y evidence/test-run-target-branch-1-2026-11-25.txt a target-branch-5-2026-11-25.txt.
 
 La suite verifica instalación vacía, schema.sql y seed.sql, integridad, transacciones y rollback, migración, autenticación, sesión, CSRF, validaciones y mensajes, valores SQLite, roles, filtros, seguridad, operaciones de portafolio y oportunidades, estados y transiciones, rechazo de oportunidades cerradas o vencidas, aplicaciones duplicadas, concurrencia y persistencia tras reiniciar el servidor.
 
@@ -29,7 +29,7 @@ Como prueba controlada, se quitó temporalmente el límite mínimo de contraseñ
 
 ## Verificación de código y clonación
 
-El lint PHP final se registra en evidence/php-lint-2026-11-25-final.txt. La instalación limpia y la suite ejecutada desde una clonación del branch publicado se documentarán tras la integración; los registros anteriores de 155 checks corresponden a una revisión previa y no sustituyen esa verificación.
+El lint PHP local está en evidence/php-lint-2026-11-25-final.txt y el de la rama feature en evidence/php-lint-target-branch-2026-11-25.txt. La instalación limpia y la suite ejecutada desde una clonación de develop publicado se documentarán tras integrar los PR; los registros anteriores de 155 checks corresponden a una revisión previa y no sustituyen esa verificación.
 
 ## Pruebas manuales y diseño responsive
 

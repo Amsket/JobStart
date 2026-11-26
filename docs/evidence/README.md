@@ -5,9 +5,11 @@ Los registros de consola se conservan íntegros. Las salidas fallidas por mutaci
 | Archivo | Contenido |
 | --- | --- |
 | runtime-check-2026-11-25.txt | Runtime PHP 8.6.0 y extensiones observadas localmente. |
-| php-lint-2026-11-25-final.txt | Lint de todos los archivos PHP de aplicación y pruebas posterior a la remediación. |
+| php-lint-2026-11-25-final.txt y php-lint-target-branch-2026-11-25.txt | Lint PHP local y de la rama feature de GitHub. |
 | test-run-2026-11-25-repeat-1.txt a repeat-5.txt | Cinco corridas consecutivas en PHP 8.6.0; 208 aprobadas y 0 fallidas en cada una. |
-| test-run-2026-11-25-final.txt | Copia del registro completo de la primera corrida aprobada de esta serie. |
+| test-run-target-branch-1-2026-11-25.txt a test-run-target-branch-5-2026-11-25.txt | Cinco corridas en la rama feature preparada desde el develop remoto; 208 aprobadas y 0 fallidas en cada una. |
+| test-run-migration-branch-2026-11-25.txt | Corrida previa al endurecimiento de validaciones; 155 aprobadas, 0 fallidas. |
+| test-run-2026-11-25-final.txt | Copia del registro completo de la primera corrida aprobada del checkout PHP independiente. |
 | test-run-password-mutation-2026-11-25.txt | Prueba de sensibilidad: al quitar temporalmente el mínimo de contraseña, fallan el mensaje y la ausencia de fila. El código fue restaurado. |
 | test-run-2026-11-25-remediation.txt | Ejecución histórica anterior de 155 checks; conservada como antecedente, no es el resultado actual. |
 | test-run-clean-checkout-2026-11-25.txt | Clonación limpia anterior con 155 checks; antecedente de una revisión previa. |
