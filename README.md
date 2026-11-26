@@ -1,71 +1,50 @@
 # JobStart
 
-JobStart reúne perfiles estudiantiles, proyectos con evidencia y oportunidades académicas de corta duración. El producto no incluye contratación, pagos ni procesos de nómina.
+JobStart conecta portafolios estudiantiles con microoportunidades académicas. El MVP permite explorar y filtrar convocatorias, mantener un perfil y proyectos propios, enviar una sola postulación por oportunidad, y resolver solicitudes desde los roles de publicador o administrador. No incluye contratación ni pagos.
 
-## Requisitos
+## Tecnologías
 
-- Node.js 22.5 o posterior, con el módulo node:sqlite.
-- npm 10 o posterior para compilar los estilos.
-- Un navegador moderno.
+- HTML5 y JavaScript nativo en módulos ES.
+- Tailwind CSS 4 por Play CDN para utilidades de presentación y Google Fonts Plus Jakarta Sans.
+- Firebase Authentication y Cloud Firestore con el SDK oficial por CDN.
+- CSS propio limitado a componentes y detalles visuales de JobStart.
 
-La interfaz usa JavaScript sin framework. El servidor usa Node.js con su módulo HTTP integrado y SQLite; no se usa Express, PHP, Firebase ni API externa. Tailwind CSS se compila para las clases de presentación. La guía del curso enumera PHP + SQLite, JavaScript + Firebase o PHP + SQLite + API externa: Node.js + SQLite no coincide literalmente con esas opciones y puede afectar la evaluación. No se hizo una migración mayor sin autorización.
+No hay framework de frontend/backend, Node.js, npm, bundler, SQLite, Firebase CLI, Analytics ni servidor de aplicación. El servidor Python indicado abajo es solo para entregar archivos estáticos durante desarrollo.
 
-## Instalación
+## Inicio local
 
-Desde esta carpeta:
+Requisitos: Python 3 para el servidor estático y un navegador moderno.
 
-    npm install
-    npm run css
-    npm start
+1. Clona el repositorio y entra a su carpeta.
+2. Configura Authentication, Firestore, las reglas y los índices según [docs/FIREBASE_SETUP.md](docs/FIREBASE_SETUP.md).
+3. Desde la raíz ejecuta:
 
-Abre http://127.0.0.1:3000. Para usar otro puerto, define PORT. La base se crea en data/jobstart.sqlite; también puedes indicar otra ruta con JOBSTART_DB_PATH.
+   ```sh
+   python3 -m http.server 8000 --bind 127.0.0.1 --directory public
+   ```
 
-La primera ejecución aplica database/schema.sql y carga database/seed.sql. Los registros que agregues después se conservan al reiniciar el servidor.
+4. Abre `http://localhost:8000`. Si usas `http://127.0.0.1:8000`, autoriza también ese dominio en Firebase Authentication.
 
-Node.js 22 muestra un aviso ExperimentalWarning para node:sqlite; el servidor continúa funcionando.
+No hay secretos administrativos en el cliente. `public/assets/firebase-config.js` contiene la configuración pública de la Web App; el acceso a datos se controla mediante Firestore Security Rules.
 
-## Cuentas de demostración
+## Persistencia y seguridad
 
-| Rol | Correo | Contraseña |
-| --- | --- | --- |
-| Estudiante | alumno@jobstart.test | Alumno2026! |
-| Publicador | publicador@jobstart.test | Publicador2026! |
-| Administrador | admin@jobstart.test | AdminJob2026! |
+Auth administra las identidades. Firestore conserva perfiles, proyectos, oportunidades y postulaciones. Las reglas limitan escrituras por rol y propietario, validan esquemas y fechas de cierre, requieren que la postulación y su contador se escriban atómicamente, y rechazan duplicados.
 
-Las cuentas y los datos iniciales son sintéticos y solo sirven para la demostración local. El registro crea cuentas de estudiante. Las cuentas de publicador y administrador se cargan desde la semilla.
+La fecha se valida con `request.time` de Firestore. La acción **Eliminar perfil y proyectos** elimina el documento propio del perfil y sus proyectos. Conserva Authentication, el documento de identidad/rol y los snapshots históricos de postulaciones. Guardar el perfil crea de nuevo el documento.
 
-## Funciones
+No se consume una API externa: GitHub API es opcional en la ficha JobStart y los enlaces se ingresan manualmente. Para los puntos de enriquecimiento propio, el panel de publicador calcula desde Firestore el total de convocatorias, intereses recibidos y promedio de intereses por convocatoria; no usa valores simulados.
 
-- Catálogo público con búsqueda por texto, tecnología o habilidad, tipo y fecha de cierre.
-- Detalle de oportunidad con descripción, modalidad, habilidades y fecha límite.
-- Perfil de estudiante con biografía, habilidades, enlaces, proyectos y evidencias.
-- Postulación con mensaje, estado pendiente/aceptada/rechazada y seguimiento personal.
-- Panel de publicación para crear, editar, cerrar o eliminar convocatorias y resolver postulaciones.
-- Validación de enlaces, fechas y campos; no permite postulaciones vencidas ni duplicadas.
-- Permisos por rol y propiedad; una cuenta de estudiante solo modifica su perfil y sus proyectos.
+## Documentos y evidencias
 
-## Datos y decisiones
+- [Configuración Firebase y fixtures sintéticas](docs/FIREBASE_SETUP.md)
+- [Modelo de datos](docs/MODELO_DATOS.md)
+- [Matriz de pruebas](docs/PRUEBAS.md)
+- [Guion de demostración](docs/GUIA_DEMO.md)
+- [Resultados QA Firebase](docs/evidencias/qa-firebase-resultados-2026-11-25.md)
 
-El esquema relacional está en database/schema.sql y la semilla sintética en database/seed.sql. El modelo y las historias están descritos en docs/MODELO_DATOS.md y docs/HISTORIAS_USUARIO.md.
+La entrega de revisión 2 usa [Amsket/JobStart](https://github.com/Amsket/JobStart). El release histórico `v1.0.0` conserva la implementación Node.js/SQLite de la revisión 1; la migración Firebase se entrega por PRs `feature/*` hacia `develop`, sin mover ni reemplazar ese tag.
 
-No hace falta una API externa para el MVP: los enlaces de proyectos y repositorios se pueden capturar manualmente. La aplicación no solicita ni guarda datos personales reales de otras personas.
+## Demostración
 
-## Pruebas
-
-    npm test
-
-La matriz y los resultados están en docs/PRUEBAS.md.
-
-## Seguridad y alcance local
-
-Las contraseñas se guardan con scrypt, las consultas usan parámetros, las operaciones de escritura requieren sesión y token CSRF, y el servidor valida el rol y la propiedad de cada registro. La base de datos queda fuera de la carpeta pública. El servidor escucha solo en 127.0.0.1; la sesión vive en memoria y se debe iniciar sesión otra vez después de reiniciarlo.
-
-Este proyecto está preparado para una demostración local. Antes de publicarlo en Internet habría que añadir HTTPS, almacenamiento de sesiones compartido, recuperación de contraseña y una política de privacidad.
-
-## Recorrido de demostración
-
-El guion de 8 a 10 minutos está en docs/GUIA_DEMO.md. Las credenciales de demostración permiten recorrer los flujos de estudiante y de publicador desde la misma instalación.
-
-Las capturas y los resultados están en [docs/evidencias](docs/evidencias/) y en el [registro manual](docs/evidencias/pruebas-manuales-finales-2026-11-19.md). Playwright necesita Google Chrome y un servidor local; sus modos de estados y lista vacía usan `JOBSTART_CAPTURE_STATES=1` o `JOBSTART_CAPTURE_EMPTY=1` con una base sintética indicada por `JOBSTART_DB_PATH`.
-
-El repositorio privado es [Amsket/JobStart](https://github.com/Amsket/JobStart); `master` es la rama predeterminada. Los PR #1, #14 y #15 se integraron en `develop`; el PR de release [#16](https://github.com/Amsket/JobStart/pull/16) se integró en `master`, y [v1.0.0](https://github.com/Amsket/JobStart/releases/tag/v1.0.0) está publicado. La sincronización de regreso a `develop` se integró mediante [PR #17](https://github.com/Amsket/JobStart/pull/17). Falta confirmar con el instructor si acepta Node.js + SQLite. Las revisiones del 26 de noviembre y 3 de diciembre aún no se realizan; el release no implica aprobación docente.
+Usa cuentas de sandbox sintéticas. Las credenciales de demostración se mantienen en un archivo privado fuera del repositorio y se entregan por separado. No uses cuentas personales ni publiques contraseñas.

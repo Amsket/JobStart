@@ -12,7 +12,7 @@
   --rojo: #a83f3e;
   --verde: #276548;
   --radio: 18px;
-  font-family: "DM Sans", sans-serif;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   background: var(--papel);
   color: var(--tinta);
 }
@@ -136,7 +136,6 @@ a {
 }
 
 .marca-nombre {
-  font-family: "Space Grotesk", sans-serif;
   font-size: 21px;
   font-weight: 700;
   letter-spacing: -0.8px;
@@ -259,12 +258,6 @@ a {
   padding: 34px 0 70px;
 }
 
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.28fr) minmax(300px, 0.72fr);
-  gap: 22px;
-}
-
 .hero-principal {
   display: flex;
   flex-direction: column;
@@ -297,7 +290,6 @@ a {
 .hero h1 {
   max-width: 690px;
   margin: 20px 0 14px;
-  font-family: "Space Grotesk", sans-serif;
   font-size: clamp(36px, 5vw, 61px);
   font-weight: 600;
   letter-spacing: -0.055em;
@@ -312,12 +304,7 @@ a {
   line-height: 1.7;
 }
 
-.busqueda {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 9px;
-  margin-top: 26px;
-}
+.busqueda { margin-top: 26px; }
 
 .campo-busqueda {
   display: flex;
@@ -391,7 +378,6 @@ a {
 .hero-lateral h2 {
   max-width: 300px;
   margin: 28px 0 10px;
-  font-family: "Space Grotesk", sans-serif;
   font-size: clamp(24px, 3vw, 34px);
   letter-spacing: -0.04em;
   line-height: 1.12;
@@ -459,7 +445,6 @@ a {
 .titulo-seccion h2,
 .titulo-pagina h1 {
   margin: 0;
-  font-family: "Space Grotesk", sans-serif;
   font-size: 21px;
   letter-spacing: -0.035em;
 }
@@ -496,7 +481,7 @@ a {
   border-radius: 14px;
   background: var(--menta);
   color: var(--azul-oscuro);
-  font-family: "Space Grotesk", sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 15px;
   font-weight: 700;
 }
@@ -507,7 +492,6 @@ a {
 
 .oportunidad-info h3 {
   margin: 0;
-  font-family: "Space Grotesk", sans-serif;
   font-size: 17px;
   letter-spacing: -0.025em;
 }
@@ -586,7 +570,7 @@ a {
 
 .vacio h3 {
   margin: 0 0 7px;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 18px;
 }
 
@@ -612,6 +596,12 @@ a {
   border-color: #e5c7c6;
   background: #fff1ef;
   color: var(--rojo);
+}
+
+.aviso--conectividad {
+  border-color: #e4d8a9;
+  background: #fff9e8;
+  color: #735f17;
 }
 
 .titulo-pagina {
@@ -646,7 +636,7 @@ a {
 
 .detalle-titulo {
   margin: 14px 0 8px;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: clamp(30px, 4vw, 42px);
   letter-spacing: -0.045em;
   line-height: 1.1;
@@ -669,14 +659,14 @@ a {
 .detalle-lateral h2,
 .panel h2 {
   margin: 0 0 16px;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 19px;
   letter-spacing: -0.03em;
 }
 
 .subtitulo-detalle {
   margin: 25px 0 0;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 18px;
 }
 
@@ -764,9 +754,6 @@ textarea.control {
 }
 
 .rejilla-paneles {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(270px, 0.7fr);
-  gap: 20px;
   align-items: start;
 }
 
@@ -784,7 +771,7 @@ textarea.control {
 
 .tarjeta-proyecto h3 {
   margin: 0;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 16px;
 }
 
@@ -871,7 +858,7 @@ textarea.control {
 
 .tarjeta-postulacion h3 {
   margin: 0;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 16px;
 }
 
@@ -904,7 +891,7 @@ textarea.control {
 
 .tarjeta-auth h1 {
   margin: 18px 0 7px;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 30px;
   letter-spacing: -0.045em;
 }
@@ -988,10 +975,6 @@ textarea.control {
     padding: 0 22px;
   }
 
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .hero-principal {
     min-height: 310px;
   }
@@ -1004,8 +987,7 @@ textarea.control {
     max-width: 560px;
   }
 
-  .detalle-grid,
-  .rejilla-paneles {
+  .detalle-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -1075,7 +1057,6 @@ textarea.control {
   }
 
   .busqueda {
-    grid-template-columns: minmax(0, 1fr);
     margin-top: 22px;
   }
 

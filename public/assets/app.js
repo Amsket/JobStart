@@ -1,6 +1,7 @@
+import { api, suscribirCambiosSesion } from './firebase.js'
+
 const estado = {
   usuario: null,
-  csrf: '',
   vista: 'catalogo',
   busqueda: '',
   tipo: '',
@@ -19,11 +20,14 @@ const estado = {
   edicionOportunidad: null,
   edicionProyecto: null,
   aviso: null,
-  retorno: ''
+  retorno: '',
+  sinConexion: !navigator.onLine
 }
 
 const contenedor = document.querySelector('#app')
 let temporizadorBusqueda = 0
+let cambioAuthLocal = false
+let sesionInicializada = false
 
 function escapar(valor) {
   return String(valor ?? '').replace(/[&<>"']/g, caracter => ({
@@ -33,23 +37,6 @@ function escapar(valor) {
     '"': '&quot;',
     "'": '&#39;'
   })[caracter])
-}
-
-function api(ruta, opciones = {}) {
-  const metodo = opciones.method || 'GET'
-  const encabezados = { Accept: 'application/json' }
-  if (opciones.body !== undefined) encabezados['Content-Type'] = 'application/json'
-  if (metodo !== 'GET' && metodo !== 'HEAD') encabezados['X-CSRF-Token'] = estado.csrf
-  return fetch(ruta, {
-    method: metodo,
-    headers: encabezados,
-    credentials: 'same-origin',
-    body: opciones.body === undefined ? undefined : JSON.stringify(opciones.body)
-  }).then(async respuesta => {
-    const datos = await respuesta.json().catch(() => ({}))
-    if (!respuesta.ok) throw new Error(datos.error || 'No se pudo completar la acción.')
-    return datos
-  })
 }
 
 function fechaBonita(fecha) {
@@ -86,8 +73,13 @@ function iniciales(nombre) {
 }
 
 function avisoHtml() {
-  if (!estado.aviso) return ''
-  return '<div class="aviso' + (estado.aviso.error ? ' aviso--error' : '') + '" role="status" aria-live="polite">' + escapar(estado.aviso.texto) + '</div>'
+  const conectividad = estado.sinConexion
+    ? '<div class="aviso aviso--conectividad" role="status" aria-live="polite">Sin conexión de red. Los cambios no están confirmados; espera la reconexión y el aviso de JobStart antes de repetir la acción.</div>'
+    : ''
+  const aviso = estado.aviso
+    ? '<div class="aviso' + (estado.aviso.error ? ' aviso--error' : '') + '" role="status" aria-live="polite">' + escapar(estado.aviso.texto) + '</div>'
+    : ''
+  return conectividad + aviso
 }
 
 function mostrarAviso(texto, error = false) {
@@ -126,10 +118,10 @@ function cabecera() {
       boton('Entrar', 'ir-entrar', 'boton--suave boton--pequeno') +
       boton('Crear cuenta', 'ir-registro', 'boton--principal boton--pequeno') +
       '</div>'
-  return '<header class="barra-superior sticky top-0 z-10 flex items-center justify-between border-b">' +
+  return '<header class="barra-superior flex flex-wrap items-center gap-4">' +
     '<a class="marca-enlace" href="/" data-action="navegar" data-vista="catalogo" aria-label="JobStart, inicio">' +
     '<span class="marca" aria-hidden="true"><i></i><i></i><i></i></span><span class="marca-nombre">JobStart</span></a>' +
-    '<nav class="navegacion flex items-center gap-1" aria-label="Navegación principal">' + navegacion + '</nav>' + controlCuenta +
+    '<nav class="navegacion flex flex-wrap items-center gap-1" aria-label="Navegación principal">' + navegacion + '</nav>' + controlCuenta +
     '</header>'
 }
 
@@ -138,11 +130,12 @@ function pie() {
 }
 
 function contenedorPagina(contenido) {
-  return cabecera() + '<main class="contenedor contenido mx-auto w-full max-w-7xl px-6 py-8">' + avisoHtml() + contenido + '</main>' + pie()
+  return cabecera() + '<main class="contenedor contenido mx-auto w-full max-w-[1240px] px-4 sm:px-6">' + avisoHtml() + contenido + '</main>' + pie()
 }
 
 function renderizarCatalogo() {
   const primera = estado.oportunidades[0]
+  const hayFiltros = Boolean(estado.busqueda.trim() || estado.tipo || estado.cierre || estado.habilidad)
   const filtros = new URLSearchParams()
   if (estado.busqueda.trim()) filtros.set('q', estado.busqueda.trim())
   if (estado.tipo) filtros.set('tipo', estado.tipo)
@@ -154,7 +147,7 @@ function renderizarCatalogo() {
   const lista = estado.oportunidades.length
     ? estado.oportunidades.map(oportunidad => {
       const tags = oportunidad.habilidades.slice(0, 3).map(habilidad => etiqueta(habilidad)).join('')
-      return '<article class="oportunidad-fila grid items-center gap-4 border-b p-5">' +
+      return '<article class="oportunidad-fila">' +
         '<div class="org-marca" aria-hidden="true">' + escapar(iniciales(oportunidad.organizacion)) + '</div>' +
         '<div class="oportunidad-info"><h3>' + escapar(oportunidad.titulo) + '</h3>' +
         '<p>' + escapar(oportunidad.organizacion) + ' · ' + escapar(oportunidad.modalidad) + '</p>' +
@@ -164,7 +157,9 @@ function renderizarCatalogo() {
         '<button class="flecha" type="button" data-action="detalle" data-id="' + escapar(oportunidad.id) + '" aria-label="Ver ' + escapar(oportunidad.titulo) + '">›</button>' +
         '</article>'
     }).join('')
-    : '<div class="vacio"><h3>No encontramos coincidencias</h3><p>Prueba con otra habilidad, cambia los filtros o borra la búsqueda.</p></div>'
+    : hayFiltros
+      ? '<div class="vacio"><h3>No encontramos coincidencias</h3><p>Prueba con otra habilidad, cambia los filtros o borra la búsqueda.</p></div>'
+      : '<div class="vacio"><h3>Aún no hay convocatorias abiertas</h3><p>Las oportunidades vigentes aparecerán aquí cuando se publiquen.</p></div>'
   const total = estado.oportunidades.length
   const filtrosHtml = '<div class="filtros">' +
     '<label class="sr-only" for="filtro-tipo">Tipo de oportunidad</label>' +
@@ -179,24 +174,24 @@ function renderizarCatalogo() {
     (estado.habilidad ? '<button class="boton boton--suave boton--pequeno" type="button" data-action="quitar-habilidad">Quitar ' + escapar(estado.habilidad) + ' ×</button>' : '') +
     '<span class="filtro-resumen">' + total + (total === 1 ? ' oportunidad abierta' : ' oportunidades abiertas') + '</span></div>'
   const destacado = primera
-    ? '<aside class="hero-lateral flex flex-col justify-between rounded-3xl"><div class="hero-lateral-cabecera"><span class="sobretitulo"><i class="punto"></i> Para explorar ahora</span><span class="hero-numero">↗</span></div>' +
+    ? '<aside class="hero-lateral"><div class="hero-lateral-cabecera"><span class="sobretitulo"><i class="punto"></i> Para explorar ahora</span><span class="hero-numero">↗</span></div>' +
       '<div><h2>' + escapar(primera.titulo) + '</h2><p class="hero-organizacion">' + escapar(primera.organizacion) + '</p>' +
       '<div class="etiquetas">' + chips + '</div></div>' +
       '<div class="hero-lateral-pie"><span class="texto-cierre">' + escapar(textoCierre(primera.fecha_cierre)) + '</span>' +
       boton('Ver oportunidad', 'detalle', 'boton--citrico boton--pequeno', 'data-id="' + escapar(primera.id) + '"') + '</div></aside>'
-    : '<aside class="hero-lateral flex flex-col justify-between rounded-3xl"><div class="hero-lateral-cabecera"><span class="sobretitulo"><i class="punto"></i> JobStart</span><span class="hero-numero">✳</span></div>' +
+    : '<aside class="hero-lateral"><div class="hero-lateral-cabecera"><span class="sobretitulo"><i class="punto"></i> JobStart</span><span class="hero-numero">✳</span></div>' +
       '<div><h2>Los proyectos pequeños también abren puertas.</h2><p class="hero-organizacion">Comparte lo que sabes y encuentra un reto que sí cabe en tu semana.</p></div>' +
       '<div class="hero-lateral-pie"><span class="texto-cierre">Tu siguiente paso empieza aquí.</span></div></aside>'
-  return '<section class="hero grid grid-cols-1 gap-5 lg:grid-cols-2">' +
-    '<div class="hero-principal flex min-h-[336px] flex-col justify-between rounded-3xl border bg-white p-10"><div><span class="sobretitulo"><i class="punto"></i> Convocatorias abiertas</span>' +
+  return '<section class="hero grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.28fr)_minmax(300px,0.72fr)]">' +
+    '<div class="hero-principal"><div><span class="sobretitulo"><i class="punto"></i> Convocatorias abiertas</span>' +
     '<h1>Lo que sabes hacer puede llevarte más lejos.</h1>' +
     '<p class="hero-texto">Encuentra proyectos breves, retos académicos y espacios para mostrar lo que ya sabes.</p></div>' +
-    '<form class="busqueda grid grid-cols-[minmax(0,1fr)_auto] gap-2" data-form="busqueda"><label class="campo-busqueda">' +
+    '<form class="busqueda grid grid-cols-1 gap-2 md:grid-cols-[minmax(0,1fr)_auto]" data-form="busqueda"><label class="campo-busqueda">' +
     '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"></circle><path d="m16 16 4.1 4.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>' +
     '<input type="search" name="busqueda" data-busqueda value="' + escapar(estado.busqueda) + '" placeholder="Busca una tecnología o habilidad" autocomplete="off" aria-label="Buscar oportunidades por tecnología o habilidad">' +
     '</label><button class="boton boton--principal" type="submit">Buscar</button></form></div>' + destacado +
     '</section>' + filtrosHtml +
-    '<section class="seccion-lista overflow-hidden rounded-2xl border bg-white" aria-labelledby="titulo-oportunidades">' +
+    '<section class="seccion-lista" aria-labelledby="titulo-oportunidades">' +
     '<div class="titulo-seccion"><div><h2 id="titulo-oportunidades">Oportunidades para ti</h2><p>Convocatorias de corta duración, con fecha de cierre visible.</p></div></div>' +
     '<div>' + lista + '</div></section>'
 }
@@ -226,14 +221,14 @@ function renderizarDetalle() {
   }
   const tecnologias = oportunidad.habilidades.map(habilidad => etiqueta(habilidad)).join('')
   return '<button class="volver" type="button" data-action="navegar" data-vista="catalogo">‹ Volver al catálogo</button>' +
-    '<div class="detalle-grid grid grid-cols-1 gap-5"><article class="panel rounded-2xl border bg-white p-6">' +
+    '<div class="detalle-grid"><article class="panel">' +
     '<div class="etiquetas">' + etiqueta(oportunidad.tipo, 'etiqueta--tipo') + etiqueta(oportunidad.modalidad) + '</div>' +
     '<h1 class="detalle-titulo">' + escapar(oportunidad.titulo) + '</h1>' +
     '<p class="detalle-organizacion">' + escapar(oportunidad.organizacion) + ' · Publicada por ' + escapar(oportunidad.nombre_publicador) + '</p>' +
     '<p class="detalle-descripcion">' + escapar(oportunidad.descripcion) + '</p>' +
     '<h2 class="subtitulo-detalle">Habilidades que puedes aportar</h2>' +
     '<div class="etiquetas">' + tecnologias + '</div></article>' +
-    '<aside class="panel detalle-lateral rounded-2xl border bg-white p-6"><h2>Información de la convocatoria</h2>' +
+    '<aside class="panel detalle-lateral"><h2>Información de la convocatoria</h2>' +
     '<div class="dato"><span>Fecha de cierre</span><strong>' + escapar(fechaBonita(oportunidad.fecha_cierre)) + '</strong></div>' +
     '<div class="dato"><span>Estado</span><strong>' + escapar(textoCierre(oportunidad.fecha_cierre)) + '</strong></div>' +
     '<div class="dato"><span>Intereses recibidos</span><strong>' + Number(oportunidad.total_postulaciones || 0) + '</strong></div>' +
@@ -247,7 +242,7 @@ function renderizarLogin() {
     '<form class="formulario" data-form="entrar"><div class="campo"><label for="correo-entrar">Correo</label><input class="control" id="correo-entrar" name="correo" type="email" autocomplete="username" required></div>' +
     '<div class="campo"><label for="clave-entrar">Contraseña</label><input class="control" id="clave-entrar" name="clave" type="password" autocomplete="current-password" minlength="10" required></div>' +
     '<button class="boton boton--principal" type="submit">Entrar</button></form>' +
-    '<div class="demo-datos"><strong>Cuentas de demostración</strong>Estudiante: alumno@jobstart.test · Alumno2026!<br>Publicador: publicador@jobstart.test · Publicador2026!<br>Admin: admin@jobstart.test · AdminJob2026!</div>' +
+    '<div class="demo-datos">Las cuentas de publicador y administración se habilitan desde la consola de Firebase.</div>' +
     '<p class="cambio-auth">¿Aún no tienes cuenta? <button type="button" data-action="ir-registro">Crear cuenta de estudiante</button></p>' +
     '</div></section>'
 }
@@ -262,6 +257,14 @@ function renderizarRegistro() {
     '<button class="boton boton--principal" type="submit">Crear cuenta</button></form>' +
     '<p class="cambio-auth">¿Ya tienes cuenta? <button type="button" data-action="ir-entrar">Entrar</button></p>' +
     '</div></section>'
+}
+
+function renderizarRecuperacion() {
+  return '<section class="tarjeta-auth"><div class="panel">' +
+    '<a class="marca-enlace" href="/" data-action="navegar" data-vista="catalogo"><span class="marca" aria-hidden="true"><i></i><i></i><i></i></span><span class="marca-nombre">JobStart</span></a>' +
+    '<h1>Completa tu perfil</h1><p>La cuenta de acceso ya existe. Escribe tu nombre para terminar de crear el perfil de estudiante.</p>' +
+    '<form class="formulario" data-form="recuperar"><div class="campo"><label for="nombre-recuperacion">Nombre</label><input class="control" id="nombre-recuperacion" name="nombre" minlength="2" maxlength="80" autocomplete="name" required></div>' +
+    '<button class="boton boton--principal" type="submit">Continuar</button></form></div></section>'
 }
 
 function renderizarPerfil() {
@@ -284,7 +287,7 @@ function renderizarPerfil() {
   const botonFormulario = proyectoEnEdicion ? 'Guardar cambios' : 'Agregar proyecto'
   return '<div class="titulo-pagina"><span class="sobretitulo"><i class="punto"></i> Perfil de estudiante</span><h1>Tu trabajo merece ser visto.</h1>' +
     '<p>Cuenta qué te interesa, qué herramientas usas y qué has construido hasta ahora.</p></div>' +
-    '<div class="rejilla-paneles"><section class="panel"><h2>Información del perfil</h2>' +
+    '<div class="rejilla-paneles grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(270px,0.7fr)]"><section class="panel"><h2>Información del perfil</h2>' +
     '<form class="formulario formulario--doble" data-form="perfil">' +
     '<div class="campo"><label for="nombre-perfil">Nombre</label><input class="control" id="nombre-perfil" name="nombre" maxlength="80" value="' + escapar(perfil.nombre) + '" required></div>' +
     '<div class="campo"><label for="habilidades-perfil">Tecnologías y habilidades</label><input class="control" id="habilidades-perfil" name="habilidades" value="' + escapar(habilidades) + '" placeholder="JavaScript, Figma, Python" required><small>Separa cada habilidad con una coma.</small></div>' +
@@ -293,7 +296,7 @@ function renderizarPerfil() {
     '<div class="campo"><label for="portafolio-perfil">Portafolio</label><input class="control" id="portafolio-perfil" name="portafolio_url" type="url" value="' + escapar(perfil.portafolio_url) + '" placeholder="https://misproyectos.mx"></div>' +
     '<div class="campo campo--ancho"><label for="linkedin-perfil">LinkedIn</label><input class="control" id="linkedin-perfil" name="linkedin_url" type="url" value="' + escapar(perfil.linkedin_url) + '" placeholder="https://www.linkedin.com/in/usuario"></div>' +
     '<div class="fila-acciones"><button class="boton boton--principal" type="submit">Guardar perfil</button>' +
-    '<button class="boton boton--peligro boton--pequeno" type="button" data-action="eliminar-perfil">Borrar perfil y proyectos</button></div></form></section>' +
+    '<button class="boton boton--peligro boton--pequeno" type="button" data-action="eliminar-perfil">Eliminar perfil y proyectos</button></div></form></section>' +
     '<section class="panel"><div class="fila-titulo"><h2>Mis proyectos</h2><span class="contador">' + perfil.proyectos.length + '</span></div>' +
     '<div class="lista-tarjetas">' + proyectos + '</div><div class="separador-form"></div><h2>' + (proyectoEnEdicion ? 'Editar proyecto' : 'Agregar un proyecto') + '</h2>' +
     '<form class="formulario" data-form="proyecto"><input type="hidden" name="id" value="' + escapar(proyectoEnEdicion?.id || '') + '">' +
@@ -342,6 +345,8 @@ function formularioOportunidad() {
 
 function renderizarPanelPublicador() {
   if (estado.panelCargando) return '<div class="titulo-pagina"><h1>Panel de convocatorias</h1><p>Administra las oportunidades y revisa el interés recibido.</p></div><div class="panel"><p class="sin-resultados">Cargando el panel…</p></div>'
+  const totalIntereses = estado.oportunidadesPropias.reduce((total, oportunidad) => total + Number(oportunidad.total_postulaciones || 0), 0)
+  const promedioIntereses = estado.oportunidadesPropias.length ? (totalIntereses / estado.oportunidadesPropias.length).toFixed(1) : '0.0'
   const propias = estado.oportunidadesPropias.length
     ? estado.oportunidadesPropias.map(oportunidad => '<article class="fila-lista"><div><h3>' + escapar(oportunidad.titulo) + '</h3>' +
       '<p>' + escapar(oportunidad.organizacion) + ' · Cierra ' + escapar(fechaBonita(oportunidad.fecha_cierre)) +
@@ -371,7 +376,11 @@ function renderizarPanelPublicador() {
     : '<p class="sin-resultados">Las postulaciones aparecerán aquí cuando alguien envíe su interés.</p>'
   return '<div class="titulo-pagina"><span class="sobretitulo"><i class="punto"></i> Panel de publicación</span><h1>Convocatorias y estudiantes</h1>' +
     '<p>Publica oportunidades breves y revisa cada postulación desde el mismo lugar.</p></div>' +
-    '<div class="rejilla-paneles"><div class="lista-tarjetas">' + formularioOportunidad() +
+    '<dl class="grid grid-cols-1 gap-3 pb-5 sm:grid-cols-3" aria-label="Indicadores de convocatorias">' +
+    '<div class="rounded-xl border border-slate-200 bg-white p-4"><dt class="text-sm text-slate-600">Convocatorias</dt><dd class="mt-1 text-2xl font-semibold text-slate-900">' + estado.oportunidadesPropias.length + '</dd></div>' +
+    '<div class="rounded-xl border border-slate-200 bg-white p-4"><dt class="text-sm text-slate-600">Intereses recibidos</dt><dd class="mt-1 text-2xl font-semibold text-slate-900">' + totalIntereses + '</dd></div>' +
+    '<div class="rounded-xl border border-slate-200 bg-white p-4"><dt class="text-sm text-slate-600">Promedio por convocatoria</dt><dd class="mt-1 text-2xl font-semibold text-slate-900">' + promedioIntereses + '</dd></div></dl>' +
+    '<div class="rejilla-paneles grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(270px,0.7fr)]"><div class="lista-tarjetas">' + formularioOportunidad() +
     '<section class="panel"><div class="fila-titulo"><h2>Mis convocatorias</h2><span class="contador">' + estado.oportunidadesPropias.length + '</span></div><div class="tabla-lista">' + propias + '</div></section></div>' +
     '<section class="panel"><div class="fila-titulo"><h2>Interés recibido</h2><span class="contador">' + estado.postulacionesRecibidas.length + '</span></div><div>' + recibidas + '</div></section></div>'
 }
@@ -386,6 +395,7 @@ function renderizar() {
   else if (estado.vista === 'detalle') contenido = renderizarDetalle()
   else if (estado.vista === 'entrar') contenido = renderizarLogin()
   else if (estado.vista === 'registro') contenido = renderizarRegistro()
+  else if (estado.vista === 'recuperar') contenido = renderizarRecuperacion()
   else if (estado.vista === 'perfil') contenido = renderizarPerfil()
   else if (estado.vista === 'postulaciones') contenido = renderizarPostulaciones()
   else if (estado.vista === 'publicador') contenido = renderizarPanelPublicador()
@@ -467,12 +477,9 @@ async function cargarPanelPublicador() {
   estado.panelCargando = true
   renderizar()
   try {
-    const [respuestaOportunidades, respuestaPostulaciones] = await Promise.all([
-      api('/api/publicador/oportunidades'),
-      api('/api/publicador/postulaciones')
-    ])
-    estado.oportunidadesPropias = respuestaOportunidades.oportunidades
-    estado.postulacionesRecibidas = respuestaPostulaciones.postulaciones
+    const respuesta = await api('/api/publicador/panel')
+    estado.oportunidadesPropias = respuesta.oportunidades
+    estado.postulacionesRecibidas = respuesta.postulaciones
   } catch (error) {
     mostrarAviso(error.message, true)
     estado.vista = 'catalogo'
@@ -516,6 +523,7 @@ function datosFormulario(formulario) {
 async function manejarEnvio(formulario) {
   const tipo = formulario.dataset.form
   const datos = datosFormulario(formulario)
+  if (['entrar', 'registro', 'recuperar'].includes(tipo)) cambioAuthLocal = true
   try {
     if (tipo === 'busqueda') {
       estado.busqueda = String(datos.busqueda || '').trim()
@@ -525,7 +533,7 @@ async function manejarEnvio(formulario) {
     if (tipo === 'entrar') {
       const respuesta = await api('/api/auth/entrar', { method: 'POST', body: datos })
       estado.usuario = respuesta.usuario
-      estado.csrf = respuesta.csrf
+      cambioAuthLocal = false
       estado.vista = estado.retorno || (estado.usuario.rol === 'estudiante' ? 'perfil' : 'publicador')
       estado.retorno = ''
       mostrarAviso('Ya iniciaste sesión.')
@@ -537,9 +545,19 @@ async function manejarEnvio(formulario) {
     if (tipo === 'registro') {
       const respuesta = await api('/api/auth/registro', { method: 'POST', body: datos })
       estado.usuario = respuesta.usuario
-      estado.csrf = respuesta.csrf
+      cambioAuthLocal = false
       estado.vista = 'perfil'
       mostrarAviso('Tu cuenta ya está lista. Completa tu perfil cuando quieras.')
+      cargarPerfil()
+      return
+    }
+    if (tipo === 'recuperar') {
+      const respuesta = await api('/api/auth/recuperar', { method: 'POST', body: datos })
+      estado.usuario = respuesta.usuario
+      cambioAuthLocal = false
+      estado.vista = 'perfil'
+      estado.retorno = ''
+      mostrarAviso('El perfil de estudiante quedó listo.')
       cargarPerfil()
       return
     }
@@ -594,6 +612,8 @@ async function manejarEnvio(formulario) {
       return
     }
   } catch (error) {
+    cambioAuthLocal = false
+    if (error.code === 'registro/nombre-requerido') estado.vista = 'recuperar'
     mostrarAviso(error.message, true)
   }
 }
@@ -635,15 +655,17 @@ document.addEventListener('click', async evento => {
     renderizar()
   }
   if (accion === 'salir') {
+    cambioAuthLocal = true
     try {
-      const respuesta = await api('/api/auth/salir', { method: 'POST', body: {} })
+      await api('/api/auth/salir', { method: 'POST', body: {} })
       estado.usuario = null
-      estado.csrf = respuesta.csrf
+      cambioAuthLocal = false
       estado.vista = 'catalogo'
       estado.oportunidad = null
       await cargarOportunidades()
       mostrarAviso('Sesión cerrada.')
     } catch (error) {
+      cambioAuthLocal = false
       mostrarAviso(error.message, true)
     }
   }
@@ -676,12 +698,12 @@ document.addEventListener('click', async evento => {
     }
   }
   if (accion === 'eliminar-perfil') {
-    if (!window.confirm('¿Borrar tu biografía, habilidades, enlaces y proyectos? La cuenta se conservará.')) return
+    if (!window.confirm('¿Eliminar tu perfil y todos tus proyectos? La cuenta se conservará, igual que los datos históricos de postulaciones ya enviadas.')) return
     try {
       await api('/api/perfil', { method: 'DELETE' })
       const respuesta = await api('/api/perfil')
       estado.perfil = respuesta.perfil
-      mostrarAviso('Se borraron los datos del perfil. Puedes volver a completarlo cuando quieras.')
+      mostrarAviso('Perfil y proyectos eliminados. Tu cuenta y las postulaciones históricas se conservaron; puedes crear un perfil nuevo al guardarlo.')
     } catch (error) {
       mostrarAviso(error.message, true)
     }
@@ -733,20 +755,72 @@ document.addEventListener('click', async evento => {
   }
 })
 
+window.addEventListener('offline', () => {
+  estado.sinConexion = true
+  renderizar()
+})
+
+window.addEventListener('online', () => {
+  estado.sinConexion = false
+  renderizar()
+  mostrarAviso('Conexión de red restablecida. Espera la confirmación de JobStart antes de repetir cualquier cambio.')
+})
+
 async function iniciar() {
   try {
     const sesion = await api('/api/sesion')
     estado.usuario = sesion.usuario
-    estado.csrf = sesion.csrf
     const parametros = new URLSearchParams(window.location.search)
     const idInicial = parametros.get('oportunidad')
     await cargarOportunidades()
     if (idInicial) await abrirOportunidad(idInicial)
     else renderizar()
   } catch (error) {
+    if (error.code === 'registro/nombre-requerido') {
+      estado.vista = 'recuperar'
+      renderizar()
+      mostrarAviso(error.message, true)
+      return
+    }
     contenedor.innerHTML = '<main class="contenedor contenido"><div class="panel"><h1>No se pudo abrir JobStart</h1><p>' +
       escapar(error.message) + '</p><button class="boton boton--principal" type="button" data-action="recargar">Intentar de nuevo</button></div></main>'
   }
 }
 
-iniciar()
+async function sincronizarCambioSesion(uidObservado) {
+  if (!sesionInicializada || cambioAuthLocal || uidObservado === (estado.usuario?.id || null)) return
+  try {
+    const respuesta = await api('/api/sesion')
+    const usuario = respuesta.usuario
+    if ((usuario?.id || null) !== uidObservado || (usuario?.id || null) === (estado.usuario?.id || null)) return
+
+    estado.usuario = usuario
+    estado.retorno = ''
+    if (!usuario) {
+      estado.vista = 'catalogo'
+      estado.oportunidad = null
+      estado.idOportunidad = ''
+      estado.perfil = null
+      estado.postulaciones = []
+      estado.oportunidadesPropias = []
+      estado.postulacionesRecibidas = []
+      estado.edicionOportunidad = null
+      estado.edicionProyecto = null
+    } else if (['entrar', 'registro', 'recuperar'].includes(estado.vista)) {
+      estado.vista = usuario.rol === 'estudiante' ? 'perfil' : 'publicador'
+    }
+
+    renderizar()
+    if (!usuario) await cargarOportunidades()
+    else if (estado.vista === 'perfil' && usuario.rol === 'estudiante') await cargarPerfil()
+    else if (estado.vista === 'postulaciones' && usuario.rol === 'estudiante') await cargarPostulaciones()
+    else if (estado.vista === 'publicador' && ['publicador', 'administrador'].includes(usuario.rol)) await cargarPanelPublicador()
+  } catch (error) {
+    mostrarAviso(error.message, true)
+  }
+}
+
+iniciar().finally(() => {
+  sesionInicializada = true
+  suscribirCambiosSesion(sincronizarCambioSesion)
+})

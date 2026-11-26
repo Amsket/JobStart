@@ -1,4 +1,14 @@
-node_modules/
-data/*.sqlite*
 .DS_Store
+node_modules/
+dist/
+build/
 coverage/
+.firebase/
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*
+*.log
+*.tmp
+*.swp
