@@ -15,7 +15,7 @@ La matriz se basa en Final Projects.pdf, 34 páginas. Se revisaron la tecnologí
 | CSS propio mínimo | Reglas globales y navegación adaptable | public/assets/app.css | Cumplido |
 | Google Fonts | Plus Jakarta Sans | Enlace a Google Fonts en la vista | Cumplido cuando hay conexión |
 | JavaScript nativo | Menú adaptable, confirmaciones y contadores; sin framework | public/assets/app.js | Cumplido |
-| Dependencias prohibidas | Sin Node.js activo, npm, Composer, framework o build tool en PHP | Árbol final del branch PHP tras publicación y prueba desde clon | Pendiente de confirmar en GitHub hasta finalizar PR/clonación limpia |
+| Dependencias prohibidas | Sin Node.js activo, npm, Composer, framework o build tool en PHP | Árbol de develop publicado en b3c21e3; clon limpio confirma ausencia de manifests/runtime Node | Verificado en la clonación publicada |
 
 ## Requisitos funcionales — páginas 30–31
 
@@ -35,12 +35,12 @@ La matriz se basa en Final Projects.pdf, 34 páginas. Se revisaron la tecnologí
 
 | Página / criterio | Cobertura observada | Evidencia | Estado académico |
 | --- | --- | --- | --- |
-| p. 7: persistencia SQLite, lecturas y escrituras | Esquema, seed, CRUD, consultas PDO, reinicio y clonación | Suite de integración y SQL canónico | Verificado localmente; clon del branch publicado se reportará por separado |
+| p. 7: persistencia SQLite, lecturas y escrituras | Esquema, seed, CRUD, consultas PDO, reinicio y clonación | Suite de integración y SQL canónico | Verificado localmente y en clon limpio del develop publicado en b3c21e3 |
 | p. 7: flujo principal, errores y estados | Registro, perfil, oportunidad, postulación, decisión y seguimiento | Suite que compara mensajes y SQLite; manuales | Verificado localmente |
 | p. 8: roles y autorización | Roles, CSRF, propiedad, privilegio fijo y transacción | Suite y negativas de acceso cruzado | Verificado localmente |
 | p. 8: API o justificación | No se integra una API de dominio; se justifica en README | Datos locales y no transmisión de perfiles | Cumplido mediante justificación |
 | p. 8: mínimo de pruebas manuales y casos negativos | 12 casos registrados; 4 negativos | Formato de página 32 | Registrados; evidencia visual no archivada |
-| p. 8: PR adicionales, Issues y colaboración | PR de PHP y estado de Issues se actualizarán en GitHub después de la verificación | Pull requests e Issues enlazados en la entrega final | Pendiente hasta que los PR y comentarios existan |
+| p. 8: PR adicionales, Issues y colaboración | PR #28 está integrado; la segunda rama feature de evidencia está en preparación. Issues #7/#8/#13 aún requieren comentario de cierre | PR #28 y clon limpio; PR #29 se añadirá al abrirlo | Parcial hasta integrar PR #29 y comentar Issues |
 | p. 9: estadística/enriquecimiento | Conteo interno de oportunidades abiertas que cierran hoy–7 días | Consulta SQLite, UI y check automatizado | Implementado y reproducible |
 
 ## Registro de prueba
@@ -54,14 +54,14 @@ En PHP 8.6.0 local se ejecutaron cinco corridas consecutivas con 208 aprobadas y
 - Manual de doce casos con seis columnas: docs/manual-tests-revision-2.md.
 - Arquitectura, modelo SQL, guía de instalación y demostración: README.md, docs/architecture.md y docs/demo-guide.md.
 - Registro de defectos, Issue/PR y evidencia: docs/defect-resolution-log.md, docs/github-integration-plan.md y docs/evidence/.
-- Evidencia ausente declarada: las capturas de navegador desktop/móvil fueron vistas, pero no hay archivos de imagen en este checkout; no hay log bruto PHP 8.3.6; no hay registro de revisión humana de esta migración.
+- Evidencia ausente declarada: las capturas de navegador desktop/móvil fueron vistas, pero no hay archivos de imagen; no hay log bruto PHP 8.3.6; no hay registro de revisión humana de esta migración.
 
 ## Requisitos sin evidencia confirmable
 
 - La independencia de una revisión humana y participación de otra persona no pueden declararse sin registros auténticos. No se inventarán revisores, matrícula o coautores.
 - La reauditoría PHP 8.3.6 se informa separada de la verificación local en PHP 8.6.0.
 - Capturas de escritorio y móvil genuinas no quedaron archivadas; se identifica la carencia.
-- Revisión de PR, integración remota, Issues y clean clone permanecen pendientes hasta que sus enlaces y resultados reales estén disponibles.
+- PR #28 está integrado y el clean clone de develop fue verificado. Falta el segundo PR de evidencia y actualizar los Issues #7, #8 y #13 con los enlaces finales.
 - La resolución del tag para la revisión final queda pendiente con el profesor. El tag histórico v1.0.0 no se moverá ni sustituirá.
 
 ## Justificación de ausencia de API externa

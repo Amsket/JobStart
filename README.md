@@ -67,7 +67,7 @@ No se consume una API externa porque las operaciones centrales no la necesitan. 
 
 ## Resultados y límites de evidencia
 
-En PHP 8.6.0 se ejecutaron cinco corridas consecutivas de la suite: 208 aprobadas y cero fallidas en cada corrida. La prueba de sensibilidad a la validación de contraseña quitó temporalmente la regla, produjo dos fallos esperados y se restauró la implementación; después se comprobará nuevamente en una clonación limpia del branch publicado. La reauditoría independiente reportó PHP 8.3.6 exitoso, sin registro bruto disponible en este repositorio.
+En PHP 8.6.0 se ejecutaron cinco corridas consecutivas de la suite: 208 aprobadas y cero fallidas en cada corrida. La rama de integración publicada se probó desde una clonación limpia al commit b3c21e398dba96260bd90371e442f192165cc54e: 208 aprobadas, 0 fallidas. La prueba de sensibilidad a contraseña quitó temporalmente la regla, produjo dos fallos esperados y se restauró la implementación. La reauditoría independiente reportó PHP 8.3.6 exitoso, sin registro bruto disponible en este repositorio.
 
 Se registraron 12 recorridos manuales en el formato de la página 32, incluidos casos negativos. La inspección responsive midió 1280×900, 768×900 y 390×844 sin desbordamiento horizontal. Las capturas de navegador fueron auténticas, pero no están archivadas como archivos de imagen en el repositorio; no se presentan imágenes sustitutas como evidencia.
 

@@ -1,17 +1,14 @@
-# Flujo de ramas y pull requests
+# Flujo de desarrollo
 
-## Reglas de entrega
+## Ramas
 
-- `master` conserva la línea de producción y recibe entregas solo desde una rama `release/*` por pull request.
-- `develop` integra funciones terminadas.
-- Cada rama `feature/*` se crea desde `develop` y se integra mediante un PR con objetivo, archivos, pruebas y límites conocidos.
-- Una release usa una rama `release/*` creada desde `develop`; el PR de release apunta a `master`. La sincronización a `develop`, si se requieren cambios de release, también se hace mediante PR y no reescribiendo historia.
-- Los commits locales son normales, descriptivos y verificables. No se simulan revisiones ni participación humana.
+- develop: integración de cambios de la revisión.
+- feature/*: trabajo acotado creado desde develop actualizado y propuesto mediante PR hacia develop.
+- release/*: preparación de una versión final mediante PR hacia master.
+- master: se conserva la línea histórica; no recibe commits directos.
 
-## Estado de esta copia
+## Revisión 2 observada
 
-Este repositorio PHP no tiene remoto configurado. Se creó con ramas locales `master` y `develop`; el trabajo de remediación está en `feature/php-transaction-schema`. No hay PR remoto ni despliegue. Para el estado y el plan del repositorio original, consulta [github-integration-plan.md](github-integration-plan.md).
+PR #28 integró PHP + SQLite en develop con merge commit b3c21e398dba96260bd90371e442f192165cc54e. La rama feature/rev2-academic-evidence se creó desde ese commit para documentar la clonación publicada y cerrar la trazabilidad académica. Los enlaces se registrarán después de que GitHub genere el PR.
 
-## Revisión antes de integrar
-
-Antes de fusionar un PR deben pasar PHP lint, la suite de integración, pruebas manuales aplicables, `git diff --check` y revisión de los documentos afectados. El autor registra los resultados reales. Una revisión técnica de IA se identifica como tal; no sustituye una aprobación de otra persona.
+El repositorio no exige checks ni review para develop al momento de esta inspección. La ausencia de revisión humana queda declarada; no se atribuyen aprobaciones a la asistencia automatizada. La autoría de los commits existentes se conserva.

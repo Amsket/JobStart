@@ -1,79 +1,91 @@
-# Plantilla de entrega — Revisión 2
+# Formato de entrega — Revisión 2
 
-Plantilla completada con los campos de las páginas 32–33 de la guía oficial. Los enlaces a PR/issues indican lo que existe o queda autorizado localmente; no se presentan enlaces futuros como artefactos publicados.
+Campos completados con los datos disponibles de la guía de las páginas 32–33 y los registros verificables del proyecto. Los datos ausentes se identifican expresamente.
 
-**Proyecto:** JobStart-PHP — remediación PHP + SQLite para JobStart
+| Campo | Dato |
+| --- | --- |
+| Proyecto | JobStart — plataforma universitaria de oportunidades formativas |
+| Integrante | Proyecto individual según el historial del repositorio. El perfil propietario de Amsket/JobStart muestra el nombre Karlos Demian Flores Pineda. |
+| Matrícula | No proporcionada en los archivos ni en el perfil consultado; pendiente de completar por el titular. |
+| Asistencia de IA | Codex, codename Moon, aportó código, pruebas y documentación. No se presenta como estudiante, coautor humano ni revisión por pares. |
+| Revisión / fecha | Revisión 2 / evaluación programada para 26/11/2026. Preparación y evidencia fechadas 25/11/2026. |
+| Repositorio | [Amsket/JobStart](https://github.com/Amsket/JobStart), privado. |
+| Rama de integración | develop. master conserva el release histórico y recibe cambios futuros solo mediante PR desde release/*. |
+| Commit integrado de la migración | b3c21e398dba96260bd90371e442f192165cc54e. |
+| URL de demostración | http://127.0.0.1:8001, solo local; no está desplegada. |
+## 1. Objetivo
 
-**Equipo e integrantes:** Proyecto individual según los registros históricos visibles de GitHub. Titular estudiante: Karlos Demian Flores Pineda; matrícula: completar por el titular, porque no aparece confirmada en este repositorio. Codex/Moon participó como asistencia de IA para implementación, pruebas y documentación; no es integrante humano. No se registró revisión humana independiente en esta remediación.
+Conectar estudiantes con oportunidades de práctica, proyectos, servicio social y voluntariado. Administrar perfiles y portafolios, filtrar convocatorias, permitir expresiones de interés y seguimiento, y entregar una implementación reproducible en PHP y SQLite que cumpla la guía oficial.
 
-**Revisión / fecha:** Revisión 2 / 26 de noviembre de 2026
+## 2. Funcionalidad entregada
 
-**Repositorio GitHub:** [Amsket/JobStart](https://github.com/Amsket/JobStart), privado. La copia PHP independiente está solo local y aún no se integró ni publicó.
+| Rol | Funcionalidad |
+| --- | --- |
+| Estudiante | Registro, login/logout, perfil completo editable, habilidades y enlaces, CRUD de portafolio, catálogo y filtros combinables, postulaciones y estados pendiente/aceptada/rechazada |
+| Publicador | Perfil de organización, CRUD y cierre de oportunidades propias, revisión de postulantes y portafolios, aceptación o rechazo terminal |
+| Administración | Gestión global autorizada de oportunidades y postulaciones |
+| Reglas compartidas | PDO preparado, transacciones, CSRF, hashing, escape HTML, validación, roles/propietarios, unicidad, fechas, enlaces HTTP/HTTPS, rechazo de cierre/vencimiento y entradas largas explícitamente rechazadas |
 
-**Rama de integración:** `develop`; `master` recibe una release mediante PR desde `release/*` únicamente.
+Criterios de aceptación por historia: [user-stories.md](user-stories.md). Arquitectura y relaciones: [architecture.md](architecture.md). Modelo SQL y datos sintéticos: database/schema.sql y database/seed.sql.
 
-**URL de demostración (si existe):** <http://127.0.0.1:8001> (solo local; no desplegada).
+## 3. Instalación e instrucciones de ejecución
 
-## 1. Objetivo de esta entrega
+Requisitos: PHP 8.x con PDO SQLite, mbstring y sesiones; SQLite 3.35 o posterior para la migración histórica. La reauditoría académica independiente reportó PHP 8.3.6; la verificación local se ejecutó con PHP 8.6.0 y SQLite 3.54.1. El navegador requiere Internet para Tailwind Browser CDN 4.3.5 y Google Fonts. No se requieren Node.js, npm, Composer ni servicios de aplicación.
 
-Persistir perfiles, portafolios, oportunidades y expresiones de interés; aplicar filtros por tecnología, tipo y fecha; reforzar validaciones y permisos; y corregir la gestión de transacciones para que la instalación y la semilla sean reproducibles.
+1. Clonar Amsket/JobStart y cambiar a develop.
+2. Desde la raíz, iniciar:
 
-## 2. Funcionalidades implementadas
+       php -S 127.0.0.1:8001 -t public public/router.php
 
-| Historia/Issue | Qué hace | Responsable | Rama feature | PR | Estado |
-| --- | --- | --- | --- | --- | --- |
-| HU-E01–E04 / historias locales | Cuenta, perfil propio y CRUD del portafolio | Titular estudiante define y valida alcance; Codex/Moon (IA) implementó esta remediación | `feature/php-transaction-schema` local; sin push | No creado | Implementado local; suite ejecutada |
-| HU-E05 / #8 | Catálogo y filtros por modalidad, tecnología, tipo y fecha | Titular estudiante define y valida alcance; Codex/Moon (IA) implementó esta remediación | `feature/php-transaction-schema` local; sin push | No creado | Implementado local; suite y recorrido ejecutados |
-| HU-E06 / historias locales | Interés único y seguimiento de estados | Titular estudiante define y valida alcance; Codex/Moon (IA) implementó esta remediación | `feature/php-transaction-schema` local; sin push | No creado | Implementado local; suite ejecutada |
-| HU-P01–P03 / #13 | Perfil de organización, CRUD de oportunidad, inspección de candidatos y decisión terminal | Titular estudiante define y valida alcance; Codex/Moon (IA) implementó esta remediación | `feature/php-transaction-schema` local; sin push | No creado | Implementado local; suite y recorridos ejecutados |
-| HU-A01–A02 / #7/#13 | Administración global de oportunidades y postulaciones | Titular estudiante define y valida alcance; Codex/Moon (IA) implementó esta remediación | `feature/php-transaction-schema` local; sin push | No creado | Implementado local; suite y recorrido ejecutados |
-| HU-I01 | Indicador SQLite de cierres próximos dentro de siete días | Codex/Moon (IA) implementó; titular de proyecto autorizó el enriquecimiento | `feature/php-transaction-schema` local; sin push | No creado | Implementado y probado en instalación limpia |
+3. Abrir http://127.0.0.1:8001. La primera solicitud crea SQLite y aplica database/schema.sql y database/seed.sql si no hay datos.
+4. Usar las seis cuentas ficticias descritas en README.md.
+5. Para una ruta de base separada, definir JOBSTART_DB=/ruta/local/jobstart.sqlite.
+6. Ejecutar la suite: env TZ=UTC php tests/integration.php. Para lint: find app public tests -name '*.php' -print0 | xargs -0 -n1 php -l.
 
-Los Issues #7, #8 y #13 existen en el repositorio original, pero no fueron modificados en esta ejecución. Consulta el [plan de integración](github-integration-plan.md).
+La instalación no elimina una base existente. La guía de demostración con pasos por rol está en [demo-guide.md](demo-guide.md).
 
-## 3. Instrucciones para ejecutar (paso a paso)
+## 4. Datos, esquema y relaciones
 
-1. **Requisitos y versiones.** PHP 8.x con `PDO`, `pdo_sqlite`, `mbstring` y sesiones; SQLite 3.35 o posterior para la migración v1→v2. La verificación ejecutada fue PHP 8.6.0 de Homebrew y SQLite 3.54.1; PHP 8.3 no está instalado. Internet solo es necesario para cargar Tailwind Browser CDN y Google Fonts.
-2. **Clonar repositorio.** En esta remediación, usa el checkout local `JobStart-PHP`; el árbol PHP no está publicado. Si se autoriza la integración, el destino histórico que conserva la revisión 1 es [Amsket/JobStart](https://github.com/Amsket/JobStart), con ramas feature desde `develop`.
-3. **Configurar dependencias/variables (sin secretos reales).** No hay dependencias Composer/npm. Opcional: establece `JOBSTART_DB=/ruta/local/jobstart.sqlite`; sin variable, usa `storage/jobstart.sqlite`. No se requieren secretos.
-4. **Inicializar SQLite.** Abre la app una vez: se ejecutan `database/schema.sql` y, si la base está vacía, `database/seed.sql`. No se borran bases preexistentes. Consulta [README](../README.md) para la semilla y contraseñas ficticias.
-5. **Ejecutar servidor.** Desde la raíz del checkout PHP: `php -S 127.0.0.1:8001 -t public public/router.php`.
-6. **Abrir URL y credenciales demo.** Visita <http://127.0.0.1:8001> y utiliza solo las cuentas `@jobstart.local` descritas en el README.
+El esquema versionado 2 usa claves foráneas y restricciones de roles, modalidad, tipo y estados. Las tablas principales son users, student_profiles, student_skills, professional_links, publisher_profiles, portfolio_projects, opportunities y applications. Una clave única impide solicitudes duplicadas. El borrado lógico de oportunidades conserva el historial. La migración elimina el campo salario heredado; no se ofrecen contratación, nómina ni pagos.
 
-## 4. Modelo de datos y cambios en esta revisión
-
-El modelo y las relaciones están en [architecture.md](architecture.md) y el SQL canónico en `database/schema.sql`. Esta revisión agrega tipo de oportunidad, etiquetas de tecnología/habilidad, perfil de organización y reglas para los estados de interés; elimina el campo de compensación de la base nueva y su migración; y añade la semilla sintética independiente `database/seed.sql`. Las postulaciones son únicas por estudiante/oportunidad, utilizan claves foráneas y preservan el historial al cerrar/eliminar lógicamente publicaciones.
+La relación se muestra en [architecture.md](architecture.md); el SQL canónico y los fixtures sintéticos están en database/schema.sql y database/seed.sql.
 
 ## 5. Evidencia de pruebas
 
-Se registran 12 pruebas manuales con los seis campos de la plantilla: 12 aprobadas, cuatro negativas y mediciones responsive sin desbordamiento a 1280×900, 768×900 y 390×844. La integración automatizada actual reporta 155 aprobadas y 0 fallidas; el lint de nueve archivos PHP no mostró errores. Resultados y límites en [test-results.md](test-results.md), [manual-tests-revision-2.md](manual-tests-revision-2.md) y `docs/evidence/`.
+La suite de integración registró cinco corridas consecutivas de 208 aprobadas y 0 fallidas en la rama feature y otras cinco corridas de 208/0 en la clonación PHP independiente. El lint cubrió nueve archivos PHP sin errores. La prueba de mutación quitó temporalmente el mínimo de contraseña y ocasionó los dos fallos esperados: mensaje y ausencia de fila; después se restauró el código.
 
-| ID | Acción | Resultado esperado | Resultado obtenido | Evidencia | Estado |
-| --- | --- | --- | --- | --- | --- |
-| T-01 | Instalación vacía, esquema, seed, `integrity_check`, transacción y rollback. | Inicializa versión 2, persiste las seis cuentas demo y revierte filas parciales conservando la excepción. | Suite: todos estos checks aprobaron; fila parcial ausente y `integrity_check=ok`. | [`test-run-2026-11-25-remediation.txt`](evidence/test-run-2026-11-25-remediation.txt) | Aprobado |
-| T-02 | Intentar registrar una contraseña corta; comparar mensaje y base. **Negativa.** | Mostrar mínimo de 12 caracteres y no crear cuenta. | Mensaje exacto contrastado; no hay fila del correo. | Suite automatizada + caso M-09 | Aprobado |
-| T-03 | Como publicador secundario, intentar modificar una oportunidad ajena. **Negativa.** | Denegar la mutación y preservar título, estado y relaciones. | Ruta de edición denegada y POST cruzado sin cambio en SQLite. | Suite automatizada + caso M-11 | Aprobado |
-| T-04 | Convertir un timestamp UTC cercano a medianoche a fecha local. | Presentar 03:05 UTC como el día anterior en Ciudad de México. | La UI muestra 25/11/2026 para 26/11/2026 03:05 UTC. | Suite automatizada, check de zona horaria | Aprobado |
+Después de integrar PR #28, se clonó develop en una carpeta limpia al commit b3c21e398dba96260bd90371e442f192165cc54e y la suite dio 208/0. El clone inició sin base existente, contenía schema.sql y seed.sql, no tenía manifests ni servidor Node activo y quedó limpio tras la ejecución. Detalles: [test-results.md](test-results.md) e [inventario de evidencia](evidence/README.md).
 
-## 6. GitHub: enlaces de commits, PR, issues y release
+Hay doce recorridos manuales registrados con el formato ID / Acción / Resultado esperado / Resultado obtenido / Evidencia / Estado, incluidos cuatro negativos. Se documentan filtros, persistencia, roles, operaciones y permisos. Responsive se comprobó en 1280×900, 768×900 y 390×844 sin desbordamiento. Las capturas auténticas se mostraron durante la inspección, pero no quedaron archivadas como imágenes; no se inventan.
 
-- Estado real a 25/11/2026: `develop` del original en `f82da5efa95020dc79a91759ed4d1dfdcfc1321b`; `master` y tag histórico `v1.0.0` en `e11bd1f4187244fa0fed46d1450b4caec9fa03d2`.
-- No hay commits remotos de esta remediación, PR nuevos, Issues actualizados ni release nueva. El código vive en la rama local `feature/php-transaction-schema` del repositorio independiente `JobStart-PHP`.
-- El plan propuesto usa dos PR feature integrados en `develop` y actualiza Issues existentes con evidencia. Revisión 2 no requiere una release. Para la evaluación final, se debe resolver la colisión histórica de `v1.0.0` descrita en el plan; no se mueve esa etiqueta ni se reescribe historia.
-- Enlaces y secuencia propuestos: [github-integration-plan.md](github-integration-plan.md). Requiere autorización para operaciones remotas.
+## 6. GitHub: PR, Issues y release
 
-## 7. Problemas conocidos, pendientes y riesgos
+- PR #28, migración PHP + SQLite, integrado en develop mediante merge commit b3c21e398dba96260bd90371e442f192165cc54e: https://github.com/Amsket/JobStart/pull/28.
+- Segunda rama: feature/rev2-academic-evidence, creada desde el develop integrado en un worktree limpio. Su PR y estado final se añadirán después de abrirlo.
+- Issues #7, #8 y #13 permanecen abiertos hasta publicar los resultados finales con referencias reales.
+- El PR fue mergeable sin checks requeridos ni regla de protección de develop. No se registra revisión humana independiente.
+- master y el tag histórico v1.0.0 no se modifican. No se crea un release para Revisión 2.
 
-- No se ejecutó la aplicación en PHP 8.3 ni en PHP 8.1–8.5; solo se confirmó PHP 8.6.0.
-- Las pruebas responsive cubrieron 1280×900, 768×900 y 390×844 sin desbordamiento; las capturas fueron mostradas durante la sesión, pero no se exportaron al repositorio.
-- Tailwind CDN y Google Fonts necesitan conectividad. La justificación para no consumir una API de dominio está en README y architecture.
-- Las ramas, PR, Issues y participación de GitHub de esta remediación están pendientes de autorización y ejecución; no hay aprobación humana independiente registrada.
-- Antes de entregar, completar el nombre y matrícula del estudiante responsable y añadir los enlaces reales a commits/PR/Issues una vez publicados.
+## 7. Pendientes y límites de evidencia
 
-## 8. Participación por integrante (tarea, commit y evidencia)
+- El identificador de matrícula no fue proporcionado.
+- PHP 8.3.6 fue reportado por la reauditoría independiente; su log bruto no está en este repositorio. Las pruebas locales son PHP 8.6.0.
+- No hay capturas PNG/JPEG archivadas ni revisión humana independiente.
+- El repositorio es privado; el titular debe verificar que la persona evaluadora tenga acceso.
+- Los PR Firebase anteriores #25–#27 quedan como trabajo remoto histórico abierto y no forman parte de la implementación seleccionada. No se editaron ni cerraron.
+- La colisión del tag de release se consultará con el profesor para la evaluación final; no se mueve v1.0.0.
 
-La evidencia histórica visible describe un proyecto individual y no registra compañeros ni revisión por pares humana independiente. El titular estudiante Karlos Demian Flores Pineda definió el objetivo, decisiones y límites de la tarea; Codex/Moon aportó con IA en código, pruebas y documentación local. Esa asistencia no se atribuye a una persona estudiante ni se presenta como peer review. La matrícula debe completarla el titular.
+## 8. Responsabilidades registradas
 
-## 9. Guion de demostración (8–10 minutos en la revisión final)
+El proyecto se identifica como individual en el historial. El propietario del repositorio definió el objetivo y las restricciones, autorizó la integración y es responsable de revisar y presentar el resultado. Codex/Moon asistió en implementación, pruebas y documentación; los commits de la migración conservan la autoría de Codex donde correspondía. No se atribuye revisión, commit o participación a otra persona.
 
-Consulta [demo-guide.md](demo-guide.md): catálogo y cuatro filtros; editar perfil y portafolio como estudiante; expresar interés y revisar estado; administrar organización y publicación como publicador; inspeccionar un candidato y resolver una solicitud; mostrar permisos y decisión global de administración; y enseñar persistencia, validez de enlaces y registros de prueba. El guion debe mostrar una escritura real y recargar la página antes de presentar el resultado.
+## 9. Guion de demostración — 8 a 10 minutos
+
+1. Abrir catálogo y aplicar búsqueda, modalidad, tecnología, tipo y fecha.
+2. Iniciar como estudiante; editar perfil, enlaces y portafolio.
+3. Expresar interés en una oportunidad vigente y revisar su estado.
+4. Iniciar como publicador; editar organización, publicar y cerrar una oportunidad propia.
+5. Inspeccionar perfil/portafolio de una persona postulante y aceptar o rechazar una solicitud pendiente.
+6. Mostrar que un publicador no cambia oportunidades ajenas.
+7. Iniciar como administración; modificar una publicación global y resolver una postulación.
+8. Recargar, mostrar persistencia, el indicador de cierres próximos y la matriz de pruebas.
