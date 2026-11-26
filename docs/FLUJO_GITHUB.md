@@ -9,7 +9,7 @@ El cambio ya está publicado en tres PRs genuinos, cada uno desde una rama `feat
 ## PR 1 — Runtime Firebase
 
 - Issue: [#22 Migrar runtime de JobStart a Firebase](https://github.com/Amsket/JobStart/issues/22).
-- PR: [#27](https://github.com/Amsket/JobStart/pull/27), commit `90c2142bbada72ec9e1c7b9511e43dc2101b0d0f`.
+- PR: [#27](https://github.com/Amsket/JobStart/pull/27); commits y diff completos están en GitHub.
 - Rama: `feature/firebase-runtime` → `develop`.
 - Archivos: `public/` y configuración Firebase; `README.md`, `.gitignore`, `docs/FIREBASE_SETUP.md`; retiro de `server.js`, Node/package manifests, SQLite/schema/seed, pruebas y scripts Node, y CSS Tailwind compilado.
 - Descripción: migrar la app a HTML5, módulos JavaScript nativos, Firebase Authentication/Firestore y CDN oficial; mantener Tailwind Browser CDN y Google Fonts requeridos por la guía. Python sirve archivos estáticos localmente. Se elimina el runtime Node/SQLite activo sin reescribir la historia Git.
@@ -19,7 +19,7 @@ El cambio ya está publicado en tres PRs genuinos, cada uno desde una rama `feat
 ## PR 2 — Reglas e índices Firestore
 
 - Issue: [#24 Revisar Firestore Rules e índices](https://github.com/Amsket/JobStart/issues/24).
-- PR: [#26](https://github.com/Amsket/JobStart/pull/26), commit `1a99084ef9b42f7ad5af80c43de635881f181c64`.
+- PR: [#26](https://github.com/Amsket/JobStart/pull/26); commits y diff completos están en GitHub.
 - Rama: `feature/firestore-security` → `develop`.
 - Archivos: `firestore.rules` y `firestore.indexes.json`.
 - Descripción: definir permisos por rol/propiedad y validar esquema de perfil, proyecto, oportunidad y snapshots de postulación; impedir duplicados y escrituras aisladas del contador; validar vencimiento con `request.time`.
@@ -29,7 +29,7 @@ El cambio ya está publicado en tres PRs genuinos, cada uno desde una rama `feat
 ## PR 3 — Entrega, QA y guía de demostración
 
 - Issue: [#23 Cerrar entrega Firebase con matriz y evidencia](https://github.com/Amsket/JobStart/issues/23), relacionado con los Issues existentes [#7](https://github.com/Amsket/JobStart/issues/7), [#10](https://github.com/Amsket/JobStart/issues/10) y [#13](https://github.com/Amsket/JobStart/issues/13).
-- PR: [#25](https://github.com/Amsket/JobStart/pull/25), commits `bfcf70d` (entrega) y `470f3cd` (enlace al PR y estado final); head actual `470f3cd`.
+- PR: [#25](https://github.com/Amsket/JobStart/pull/25); commits y diff completos están en GitHub.
 - Rama: `feature/academic-delivery` → `develop`.
 - Archivos: plantillas oficiales, matriz `docs/PRUEBAS.md`, compatibilidad, modelo de datos, guía de demostración, flujo GitHub, nota histórica del release y evidencia QA/reglas. Solo se conserva una captura Firebase del formulario de publicador sin identidades; las imágenes locales que podían exponer los nombres del juego de cuentas anterior se excluyeron.
 - Descripción: documentar resultados reproducibles y límites, explicar el API opcional, modelo de fecha/contador/duplicados, pasos Firebase, y secuencia de demo. La plantilla no inventa nombre, matrícula, calificación, participación ni revisión docente.

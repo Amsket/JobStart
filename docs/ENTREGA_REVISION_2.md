@@ -59,7 +59,7 @@ La matriz completa de 23 casos está en [PRUEBAS.md](PRUEBAS.md): 20 aprobados, 
 
 ## 6. GitHub: commits, PR, issues y release
 
-Hay tres PRs abiertos distintos hacia `develop`: [#27](https://github.com/Amsket/JobStart/pull/27) runtime (commit `90c2142`), [#26](https://github.com/Amsket/JobStart/pull/26) Rules/índices (commit `1a99084`) y [#25](https://github.com/Amsket/JobStart/pull/25) documentación/evidencia (commit `bfcf70d`). No hay revisiones humanas registradas. La guía pide dos PRs nuevos integrados para Review 2; mientras sigan abiertos, ese criterio está pendiente.
+Hay tres PRs abiertos distintos hacia `develop`: [#27](https://github.com/Amsket/JobStart/pull/27) runtime, [#26](https://github.com/Amsket/JobStart/pull/26) Rules/índices y [#25](https://github.com/Amsket/JobStart/pull/25) documentación/evidencia. Los commits y diffs se consultan en cada PR. No hay revisiones humanas registradas. La guía pide dos PRs nuevos integrados para Review 2; mientras sigan abiertos, ese criterio está pendiente.
 
 El tag histórico `v1.0.0` no se mueve. La guía final pide release en `master`, reintegración a `develop` y tag, pero la versión existente debe aclararse con el profesor antes de publicar ese hito.
 
