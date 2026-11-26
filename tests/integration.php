@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 const PHP_BIN = PHP_BINARY;
+putenv('TZ=UTC');
 date_default_timezone_set('America/Mexico_City');
 
 $portProbe = stream_socket_server('tcp://127.0.0.1:0', $portErrno, $portError);
@@ -109,6 +110,13 @@ function expect_status(array $response, int $status, string $description): void
     check($response['status'] === $status, $description . ' (HTTP ' . $response['status'] . ', esperado ' . $status . $detail . ')');
 }
 
+function expect_flash(BrowserSession $browser, array $response, string $message, string $description): array
+{
+    $page = $browser->get($response['location'] ?: '/?r=inicio');
+    check(str_contains($page['body'], $message), $description);
+    return $page;
+}
+
 function login_as(BrowserSession $browser, string $email, string $password): array
 {
     $browser->get('/?r=login');
@@ -128,11 +136,12 @@ function opportunity_fields(string $title, string $organization, string $closesO
         'title' => $title,
         'organization' => $organization,
         'category' => 'Tecnología',
+        'opportunity_type' => 'proyecto',
+        'technologies' => 'PHP, SQL',
         'location' => 'Guanajuato, Gto.',
         'modality' => 'hibrido',
         'description' => 'Participa en un proyecto de aprendizaje acompañado por profesionales del equipo.',
         'requirements' => 'Interés en aprender y disponibilidad de medio tiempo.',
-        'salary_range' => 'Apoyo mensual de $5,000 MXN',
         'closes_on' => $closesOn,
     ], $extra);
 }
@@ -195,7 +204,38 @@ try {
     $anonymous = new BrowserSession();
     $home = $anonymous->get('/');
     expect_status($home, 200, 'Inicio público carga desde una base vacía');
-    check(str_contains($home['body'], 'Tu carrera empieza aquí') && str_contains($home['body'], 'Practicante de desarrollo PHP'), 'La base de demostración contiene publicaciones ficticias visibles');
+    check(str_contains($home['body'], 'Tu carrera empieza aquí') && str_contains($home['body'], 'Práctica de desarrollo web'), 'La base de demostración contiene publicaciones ficticias visibles');
+    check(str_contains($home['body'], 'Cierres en los próximos 7 días') && preg_match('/data-stat="closing-soon">1</', $home['body']) === 1, 'El indicador de próximos cierres refleja la regla de siete días');
+    $pdo = database($dbPath);
+    check($pdo->query('SELECT closes_on FROM opportunities WHERE id = 4')->fetchColumn() === date('Y-m-d', strtotime('+6 days')), 'La semilla usa el día de Ciudad de México aunque el host inicie en UTC');
+    check((int)$pdo->query('PRAGMA user_version')->fetchColumn() === 2, 'La instalación limpia aplica el esquema versión 2');
+    check((int)$pdo->query("SELECT COUNT(*) FROM users WHERE role IN ('student', 'publisher', 'admin')")->fetchColumn() === 6, 'La semilla crea seis cuentas ficticias con roles válidos');
+    check($pdo->query('PRAGMA integrity_check')->fetchColumn() === 'ok', 'La base recién creada supera integrity_check');
+    $opportunityColumns = array_column($pdo->query('PRAGMA table_info(opportunities)')->fetchAll(), 'name');
+    check(in_array('opportunity_type', $opportunityColumns, true) && in_array('technologies', $opportunityColumns, true) && !in_array('salary_range', $opportunityColumns, true), 'El esquema incluye filtros y no almacena compensación');
+    putenv('JOBSTART_DB=' . $dbPath);
+    require_once $root . '/app/database.php';
+    $rollbackTitle = 'Fila que debe revertirse';
+    try {
+        transaction(function (PDO $connection) use ($rollbackTitle): void {
+            $connection->prepare('INSERT INTO portfolio_projects (user_id, title, summary) VALUES (1, ?, ?)')->execute([$rollbackTitle, 'Registro temporal para comprobar rollback.']);
+            throw new RuntimeException('rollback-probe');
+        });
+        check(false, 'La excepción de prueba no interrumpe la transacción');
+    } catch (RuntimeException $error) {
+        check($error->getMessage() === 'rollback-probe', 'La transacción vuelve a propagar la excepción original');
+    }
+    check((int)$pdo->query('SELECT COUNT(*) FROM portfolio_projects WHERE title = ' . $pdo->quote($rollbackTitle))->fetchColumn() === 0, 'Rollback elimina el cambio parcial');
+    $legacyPath = sys_get_temp_dir() . '/jobstart-legacy-' . bin2hex(random_bytes(4)) . '.sqlite';
+    $legacy = database($legacyPath);
+    $legacy->exec("CREATE TABLE opportunities (id INTEGER PRIMARY KEY, title TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'open', closes_on TEXT NOT NULL, category TEXT NOT NULL, salary_range TEXT NOT NULL DEFAULT ''); INSERT INTO opportunities (title, closes_on, category) VALUES ('Practicante de desarrollo PHP', '2099-01-01', 'Tecnología'); PRAGMA user_version = 1");
+    create_schema($legacy);
+    $legacyColumns = array_column($legacy->query('PRAGMA table_info(opportunities)')->fetchAll(), 'name');
+    check((int)$legacy->query('PRAGMA user_version')->fetchColumn() === 2 && in_array('technologies', $legacyColumns, true) && !in_array('salary_range', $legacyColumns, true), 'La migración 1 a 2 agrega filtros y quita compensación');
+    check($legacy->query('SELECT opportunity_type FROM opportunities WHERE id = 1')->fetchColumn() === 'practica' && $legacy->query('SELECT technologies FROM opportunities WHERE id = 1')->fetchColumn() === 'PHP, SQL, SQLite', 'La migración conserva y enriquece la oportunidad ficticia conocida');
+    unset($legacy);
+    @unlink($legacyPath);
+    putenv('JOBSTART_DB');
     $homeHeaders = implode("\n", $home['headers']);
     check(str_contains(strtolower($homeHeaders), 'httponly') && str_contains(strtolower($homeHeaders), 'samesite=lax'), 'La cookie de sesión incluye HttpOnly y SameSite');
 
@@ -203,7 +243,7 @@ try {
     expect_status($anonymous->get('/?r=registro'), 200, 'Formulario de registro carga');
     $detail = $anonymous->get('/?r=detalle&id=1');
     expect_status($detail, 200, 'Detalle de oportunidad abierta carga');
-    check(str_contains($detail['body'], 'Lo que buscamos'), 'Detalle presenta descripción y requisitos');
+    check(str_contains($detail['body'], 'Requisitos y experiencia'), 'Detalle presenta descripción y requisitos');
     expect_status($anonymous->get('/?r=detalle&id=7'), 404, 'Detalle de oportunidad cerrada no es público');
 
     $badCsrf = new BrowserSession();
@@ -211,10 +251,18 @@ try {
 
     $inject = $anonymous->get('/?r=inicio&q=' . rawurlencode("' OR 1=1 --"));
     expect_status($inject, 200, 'Búsqueda con cadena de SQL injection responde sin error');
-    check(!str_contains($inject['body'], 'Practicante de desarrollo PHP'), 'La búsqueda maliciosa se trata como texto y no amplía resultados');
+    check(!str_contains($inject['body'], 'Práctica de desarrollo web'), 'La búsqueda maliciosa se trata como texto y no amplía resultados');
     $filter = $anonymous->get('/?r=inicio&modality=remoto');
     expect_status($filter, 200, 'Filtro de modalidad carga');
-    check(str_contains($filter['body'], 'Asistente de investigación de datos') && !str_contains($filter['body'], 'Diseñador de producto junior'), 'Filtro remoto limita los resultados');
+    check(str_contains($filter['body'], 'Proyecto de investigación de datos') && !str_contains($filter['body'], 'Proyecto de diseño de producto'), 'Filtro remoto limita los resultados');
+    $technologyFilter = $anonymous->get('/?r=inicio&technology=SQLite');
+    check(str_contains($technologyFilter['body'], 'Práctica de desarrollo web') && !str_contains($technologyFilter['body'], 'Proyecto de investigación de datos'), 'Filtro de tecnología encuentra etiquetas completas');
+    $typeFilter = $anonymous->get('/?r=inicio&type=servicio_social');
+    check(str_contains($typeFilter['body'], 'Servicio social en comunicación digital') && !str_contains($typeFilter['body'], 'Práctica de desarrollo web'), 'Filtro de tipo limita las oportunidades');
+    $closingFilter = $anonymous->get('/?r=inicio&closes_before=' . rawurlencode(date('Y-m-d', strtotime('+15 days'))));
+    check(str_contains($closingFilter['body'], 'Servicio social en comunicación digital') && !str_contains($closingFilter['body'], 'Práctica de desarrollo web'), 'Filtro de fecha límite muestra cierres hasta la fecha elegida');
+    $badClosingFilter = $anonymous->get('/?r=inicio&closes_before=2026-02-30');
+    check(str_contains($badClosingFilter['body'], 'El filtro de fecha debe ser una fecha válida.') && !str_contains($badClosingFilter['body'], 'Práctica de desarrollo web'), 'Fecha de filtro imposible muestra validación y no resultados');
 
     $student = new BrowserSession();
     $oldSession = '';
@@ -224,7 +272,8 @@ try {
     }
     $badLogin = $student->post(['action' => 'login', 'email' => 'ana@jobstart.local', 'password' => 'incorrecta']);
     expect_status($badLogin, 303, 'Contraseña incorrecta redirige sin iniciar sesión');
-    expect_status($student->get($badLogin['location']), 200, 'Mensaje de error de acceso es legible');
+    $badLoginPage = expect_flash($student, $badLogin, 'El correo o la contraseña no son correctos.', 'El error de acceso informa el motivo esperado');
+    expect_status($badLoginPage, 200, 'La página de error de acceso carga');
     check(str_contains($student->get('/?r=login')['body'], 'Iniciar sesión'), 'Formulario de sesión vuelve a estar disponible');
     $studentLogin = login_as($student, 'ana@jobstart.local', 'Estudiante2026!');
     expect_status($studentLogin, 303, 'Estudiante inicia sesión');
@@ -234,18 +283,21 @@ try {
     expect_status($student->get('/?r=mis-postulaciones'), 200, 'Estudiante accede a sus postulaciones');
     expect_status($student->get('/?r=publicador'), 403, 'Estudiante no entra al panel de empresa');
     expect_status($student->get('/?r=admin'), 403, 'Estudiante no entra a administración');
+    expect_status($student->get('/?r=organizacion'), 403, 'Estudiante no edita el perfil de organización');
 
     $xssBio = "<script>window.bad=1</script>";
     $student->get('/?r=perfil');
     $badLink = $student->post(['action' => 'update_profile', 'name' => 'Ana Lucía Ramírez', 'bio' => 'Texto seguro', 'skills' => 'PHP', 'linkedin' => 'javascript:alert(1)', 'portfolio' => '', 'github' => '']);
     expect_status($badLink, 303, 'Enlace javascript se rechaza en el servidor');
-    $student->get($badLink['location']);
+    expect_flash($student, $badLink, 'Los enlaces deben ser direcciones web que comiencen con http:// o https://.', 'Enlace inválido muestra la validación específica');
+    check($pdo->query("SELECT bio FROM student_profiles WHERE user_id = 1")->fetchColumn() === 'Estudiante con interés en aprender y aportar en proyectos reales.', 'Enlace inválido no guarda parcialmente otros cambios del perfil');
     check(!str_contains($student->get('/?r=perfil')['body'], 'javascript:alert'), 'El enlace con esquema peligroso no se conserva');
     $student->get('/?r=perfil');
     expect_status($student->post(['action' => 'update_profile', 'name' => 'Ana Lucía Ramírez', 'bio' => $xssBio, 'skills' => 'PHP, SQL, Accesibilidad', 'linkedin' => 'https://www.linkedin.com/in/ana', 'portfolio' => 'https://ana.example', 'github' => 'https://github.com/ana']), 303, 'Perfil guarda datos profesionales válidos');
     $profile = $student->get('/?r=perfil');
     check(str_contains($profile['body'], '&lt;script&gt;window.bad=1&lt;/script&gt;') && !str_contains($profile['body'], '<script>window.bad=1'), 'Biografía se escapa frente a XSS almacenado');
     check(str_contains($profile['body'], 'Accesibilidad') && str_contains($profile['body'], 'linkedin.com/in/ana'), 'Habilidades y enlaces se guardan y presentan');
+    check($pdo->query('SELECT name FROM users WHERE id = 1')->fetchColumn() === 'Ana Lucía Ramírez' && $pdo->query('SELECT bio FROM student_profiles WHERE user_id = 1')->fetchColumn() === $xssBio && $pdo->query("SELECT COUNT(*) FROM student_skills WHERE user_id = 1 AND name = 'Accesibilidad'")->fetchColumn() == 1, 'Perfil, habilidades y enlaces quedan guardados en sus tablas');
 
     $student->get('/?r=proyectos');
     expect_status($student->post(['action' => 'save_project', 'title' => '<img src=x onerror=alert(1)>', 'summary' => 'Proyecto de prueba para validar el escape de contenido HTML.']), 303, 'Proyecto se crea');
@@ -269,6 +321,7 @@ try {
     $student->get('/?r=detalle&id=1');
     $duplicate = $student->post(['action' => 'apply', 'opportunity_id' => 1, 'cover_letter' => 'Envío duplicado.']);
     expect_status($duplicate, 303, 'Postulación duplicada se rechaza con mensaje y redirección');
+    expect_flash($student, $duplicate, 'Ya enviaste una postulación a esta oportunidad.', 'Postulación duplicada muestra el motivo esperado');
     check((int)$pdo->query("SELECT COUNT(*) FROM applications WHERE student_id = (SELECT id FROM users WHERE email = 'ana@jobstart.local') AND opportunity_id = 1")->fetchColumn() === 1, 'La restricción UNIQUE conserva una sola postulación');
 
     $publisher = new BrowserSession();
@@ -276,24 +329,41 @@ try {
     expect_status($publisher->get('/?r=publicador'), 200, 'Empresa abre su panel');
     expect_status($publisher->get('/?r=oportunidad-form'), 200, 'Formulario de nueva oportunidad precarga la organización');
     check(str_contains($publisher->get('/?r=oportunidad-form')['body'], 'value="Nube Norte"'), 'La empresa se precarga en el formulario de publicación');
+    expect_status($publisher->get('/?r=organizacion'), 200, 'Publicador abre su perfil de organización');
+    $badOrg = $publisher->post(['action' => 'save_publisher_profile', 'organization' => 'Nube Norte', 'website' => 'javascript:alert(1)']);
+    expect_status($badOrg, 303, 'Sitio web inseguro de la organización se rechaza');
+    expect_flash($publisher, $badOrg, 'El sitio de la organización debe ser una dirección web válida.', 'El perfil de organización informa la validación del sitio web');
+    check($pdo->query('SELECT website FROM publisher_profiles WHERE user_id = 4')->fetchColumn() === 'https://nubenorte.example', 'Sitio web inválido no modifica el perfil guardado');
+    $goodOrg = $publisher->post(['action' => 'save_publisher_profile', 'organization' => 'Nube Norte', 'website' => 'https://nubenorte.example/equipo']);
+    expect_status($goodOrg, 303, 'Publicador actualiza su perfil de organización');
+    check($pdo->query('SELECT website FROM publisher_profiles WHERE user_id = 4')->fetchColumn() === 'https://nubenorte.example/equipo', 'El perfil de organización guarda el sitio válido');
+    $publisher->post(['action' => 'save_publisher_profile', 'organization' => 'Nube Norte', 'website' => 'https://nubenorte.example']);
     expect_status($publisher->get('/?r=admin'), 403, 'Empresa no entra a administración');
     $newOpportunityTitle = 'Práctica de producto digital';
+    $invalidOpportunity = $publisher->post(['action' => 'save_opportunity'] + opportunity_fields('Fecha fuera de formato', 'Nube Norte', '2026-02-30'));
+    expect_status($invalidOpportunity, 303, 'Fecha imposible de publicación se rechaza');
+    expect_flash($publisher, $invalidOpportunity, 'La fecha límite debe ser hoy o una fecha futura válida.', 'La fecha inválida muestra el mensaje de regla esperado');
+    check((int)$pdo->query("SELECT COUNT(*) FROM opportunities WHERE title = 'Fecha fuera de formato'")->fetchColumn() === 0, 'La fecha inválida no crea oportunidad');
     $publisher->get('/?r=oportunidad-form');
     expect_status($publisher->post(['action' => 'save_opportunity'] + opportunity_fields($newOpportunityTitle, 'Nube Norte', date('Y-m-d', strtotime('+25 days')))), 303, 'Empresa publica una oportunidad');
     $newOpportunity = (int)$pdo->query("SELECT id FROM opportunities WHERE title = 'Práctica de producto digital'")->fetchColumn();
     check($newOpportunity > 0, 'Publicación de empresa se persiste');
+    check($pdo->query('SELECT opportunity_type FROM opportunities WHERE id = ' . $newOpportunity)->fetchColumn() === 'proyecto' && $pdo->query('SELECT technologies FROM opportunities WHERE id = ' . $newOpportunity)->fetchColumn() === 'PHP, SQL', 'Tipo y tecnologías de oportunidad se persisten');
     $publisher->get('/?r=oportunidad-form&id=' . $newOpportunity);
-    expect_status($publisher->post(['action' => 'save_opportunity', 'opportunity_id' => $newOpportunity] + opportunity_fields('Práctica de producto digital editada', 'Nube Norte', date('Y-m-d', strtotime('+27 days')))), 303, 'Empresa edita su oportunidad');
+    expect_status($publisher->post(['action' => 'save_opportunity', 'opportunity_id' => $newOpportunity] + opportunity_fields('Práctica de producto digital editada', 'Nube Norte', date('Y-m-d', strtotime('+27 days')), ['opportunity_type' => 'practica', 'technologies' => 'PHP, SQLite'])), 303, 'Empresa edita su oportunidad');
     check($pdo->query('SELECT title FROM opportunities WHERE id = ' . $newOpportunity)->fetchColumn() === 'Práctica de producto digital editada', 'Edición propia queda en SQLite');
+    check($pdo->query('SELECT opportunity_type FROM opportunities WHERE id = ' . $newOpportunity)->fetchColumn() === 'practica' && $pdo->query('SELECT technologies FROM opportunities WHERE id = ' . $newOpportunity)->fetchColumn() === 'PHP, SQLite', 'Edición actualiza tipo y tecnologías reales');
 
     $student->get('/?r=detalle&id=' . $newOpportunity);
     expect_status($student->post(['action' => 'apply', 'opportunity_id' => $newOpportunity, 'cover_letter' => 'Me interesa colaborar en el producto y aportar con investigación de usuarios.']), 303, 'Estudiante envía postulación a una oportunidad propia de la empresa');
     expect_status($student->get('/?r=mis-postulaciones'), 200, 'Estado nuevo aparece en seguimiento');
     check(str_contains($student->get('/?r=mis-postulaciones')['body'], 'Práctica de producto digital editada'), 'Seguimiento muestra título y estado de la oportunidad');
     $newApplicationId = (int)$pdo->query('SELECT id FROM applications WHERE opportunity_id = ' . $newOpportunity)->fetchColumn();
+    $pdo->prepare('UPDATE applications SET created_at = ? WHERE id = ?')->execute(['2026-11-26 03:05:00', $newApplicationId]);
     $received = $publisher->get('/?r=postulaciones-recibidas&id=' . $newOpportunity);
     expect_status($received, 200, 'Empresa ve candidaturas de su oportunidad');
     check(str_contains($received['body'], 'Ana Lucía Ramírez'), 'Empresa puede identificar a la persona postulante');
+    check(str_contains($received['body'], 'Enviada 25/11/2026'), 'La fecha UTC se muestra en el día local de Ciudad de México');
     expect_status($publisher->get('/?r=postulante&id=' . $newApplicationId), 200, 'Empresa abre perfil y portafolio del postulante');
     check(str_contains($publisher->get('/?r=postulante&id=' . $newApplicationId)['body'], 'Mapa de experiencia'), 'Inspección muestra proyectos profesionales');
     $publisher->get('/?r=postulaciones-recibidas&id=' . $newOpportunity);
@@ -310,25 +380,30 @@ try {
     expect_status($otherPublisher->get('/?r=oportunidad-form&id=' . $newOpportunity), 404, 'Empresa no puede abrir el editor de otra empresa');
     $otherPublisher->get('/?r=oportunidad-form&id=1');
     expect_status($otherPublisher->post(['action' => 'save_opportunity', 'opportunity_id' => 1] + opportunity_fields('Intento de edición cruzada', 'Nube Norte', date('Y-m-d', strtotime('+20 days')))), 303, 'POST de edición de vacante ajena se rechaza');
-    check($pdo->query('SELECT title FROM opportunities WHERE id = 1')->fetchColumn() === 'Practicante de desarrollo PHP', 'Vacante de otra empresa permanece intacta');
+    check($pdo->query('SELECT title FROM opportunities WHERE id = 1')->fetchColumn() === 'Práctica de desarrollo web', 'Oportunidad de otra empresa permanece intacta');
     $otherPublisher->post(['action' => 'opportunity_state', 'opportunity_id' => $newOpportunity, 'state_action' => 'delete']);
     check($pdo->query('SELECT status FROM opportunities WHERE id = ' . $newOpportunity)->fetchColumn() === 'open', 'Empresa no puede cerrar o eliminar una vacante ajena');
     expect_status($otherPublisher->get('/?r=postulaciones-recibidas&id=' . $newOpportunity), 303, 'Empresa no recibe datos de candidaturas ajenas');
 
     $closedPost = $student->post(['action' => 'apply', 'opportunity_id' => 7, 'cover_letter' => 'Intento sobre oportunidad cerrada.']);
     expect_status($closedPost, 303, 'Solicitud a oportunidad cerrada se rechaza en el servidor');
+    expect_flash($student, $closedPost, 'Esta oportunidad ya no recibe postulaciones.', 'Oportunidad cerrada informa por qué no acepta interés');
     check((int)$pdo->query('SELECT COUNT(*) FROM applications WHERE student_id = (SELECT id FROM users WHERE email = \'ana@jobstart.local\') AND opportunity_id = 7')->fetchColumn() === 0, 'No se crea solicitud para vacante cerrada');
     $expiredDate = date('Y-m-d', strtotime('-1 day'));
     $pdo->prepare("INSERT INTO opportunities (owner_id, title, organization, category, location, modality, description, closes_on) VALUES (4, 'Muestra vencida', 'Nube Norte', 'Tecnología', 'León, Gto.', 'remoto', 'Oportunidad vencida para verificar fecha límite en el servidor.', ?)")->execute([$expiredDate]);
     $expiredId = (int)$pdo->lastInsertId();
     expect_status($student->get('/?r=detalle&id=' . $expiredId), 404, 'Oportunidad vencida desaparece del catálogo');
-    expect_status($student->post(['action' => 'apply', 'opportunity_id' => $expiredId, 'cover_letter' => 'Intento fuera de fecha.']), 303, 'Postulación directa a vacante vencida se rechaza');
+    $expiredPost = $student->post(['action' => 'apply', 'opportunity_id' => $expiredId, 'cover_letter' => 'Intento fuera de fecha.']);
+    expect_status($expiredPost, 303, 'Postulación directa a oportunidad vencida se rechaza');
+    expect_flash($student, $expiredPost, 'Esta oportunidad ya no recibe postulaciones.', 'Oportunidad vencida informa el rechazo esperado');
     check((int)$pdo->query('SELECT COUNT(*) FROM applications WHERE opportunity_id = ' . $expiredId)->fetchColumn() === 0, 'No se crea solicitud vencida');
 
     $publisher->get('/?r=postulaciones-recibidas&id=1');
-    expect_status($publisher->post(['action' => 'application_status', 'application_id' => 1, 'opportunity_id' => 1, 'status' => 'accepted']), 303, 'Empresa acepta candidatura de vacante propia');
+    expect_status($publisher->post(['action' => 'application_status', 'application_id' => 1, 'opportunity_id' => 1, 'status' => 'accepted']), 303, 'Empresa acepta candidatura de oportunidad propia');
     $publisher->get('/?r=postulaciones-recibidas&id=1');
-    expect_status($publisher->post(['action' => 'application_status', 'application_id' => 1, 'opportunity_id' => 1, 'status' => 'cancelled']), 303, 'Estado de aplicación inválido se rechaza');
+    $invalidStatus = $publisher->post(['action' => 'application_status', 'application_id' => 1, 'opportunity_id' => 1, 'status' => 'cancelled']);
+    expect_status($invalidStatus, 303, 'Estado de aplicación inválido se rechaza');
+    expect_flash($publisher, $invalidStatus, 'La acción solicitada no está permitida.', 'Estado inválido muestra el mensaje de regla de negocio');
     check($pdo->query('SELECT status FROM applications WHERE id = 1')->fetchColumn() === 'accepted', 'Estado inválido no modifica candidatura');
     check($pdo->query('SELECT status FROM applications WHERE id = 2')->fetchColumn() === 'accepted', 'Decisiones de candidaturas de otra organización no se ven afectadas');
     expect_status($student->get('/?r=postulante&id=1'), 403, 'Estudiante no inspecciona perfil de postulante');
@@ -377,14 +452,32 @@ try {
     check($pdo->query('SELECT role FROM users WHERE email = ' . $pdo->quote($forgedEmail))->fetchColumn() === 'student', 'El usuario no puede elevar su rol al registrarse');
     check(str_contains($forged->get('/?r=perfil')['body'], '&lt;script&gt;alert(1)&lt;/script&gt;'), 'Nombre de registro también se escapa al renderizar');
     $forged->get('/?r=perfil');
-    expect_status($forged->post(['action' => 'update_profile', 'name' => 'X', 'bio' => '', 'skills' => '', 'linkedin' => '', 'portfolio' => '', 'github' => '']), 303, 'Nombre demasiado corto se rechaza en el servidor');
+    $invalidProfile = $forged->post(['action' => 'update_profile', 'name' => 'X', 'bio' => '', 'skills' => '', 'linkedin' => '', 'portfolio' => '', 'github' => '']);
+    expect_status($invalidProfile, 303, 'Nombre demasiado corto se rechaza en el servidor');
+    expect_flash($forged, $invalidProfile, 'El nombre debe tener entre 2 y 100 caracteres.', 'Perfil inválido muestra el mensaje específico');
+    check($pdo->query('SELECT name FROM users WHERE email = ' . $pdo->quote($forgedEmail))->fetchColumn() === '<script>alert(1)</script>', 'Perfil inválido no cambia el nombre guardado');
 
     $duplicateRegistration = new BrowserSession();
     $duplicateRegistration->get('/?r=registro');
-    expect_status($duplicateRegistration->post(['action' => 'register', 'name' => 'Otra cuenta', 'email' => 'ana@jobstart.local', 'password' => 'RegistroSeguro2026!', 'password_confirmation' => 'RegistroSeguro2026!']), 303, 'Correo duplicado se rechaza');
+    $duplicateEmail = $duplicateRegistration->post(['action' => 'register', 'name' => 'Otra cuenta', 'email' => 'ana@jobstart.local', 'password' => 'RegistroSeguro2026!', 'password_confirmation' => 'RegistroSeguro2026!']);
+    expect_status($duplicateEmail, 303, 'Correo duplicado se rechaza');
+    expect_flash($duplicateRegistration, $duplicateEmail, 'Ya existe una cuenta con ese correo.', 'Correo duplicado muestra la validación específica');
+    check((int)$pdo->query("SELECT COUNT(*) FROM users WHERE email = 'ana@jobstart.local'")->fetchColumn() === 1, 'Registro duplicado no agrega otra cuenta');
     $shortPassword = new BrowserSession();
     $shortPassword->get('/?r=registro');
-    expect_status($shortPassword->post(['action' => 'register', 'name' => 'Cuenta temporal', 'email' => 'short-' . bin2hex(random_bytes(3)) . '@jobstart.local', 'password' => 'corta', 'password_confirmation' => 'corta']), 303, 'Contraseña corta se rechaza en el servidor');
+    $shortEmail = 'short-' . bin2hex(random_bytes(3)) . '@jobstart.local';
+    $shortPasswordResult = $shortPassword->post(['action' => 'register', 'name' => 'Cuenta temporal', 'email' => $shortEmail, 'password' => 'corta', 'password_confirmation' => 'corta']);
+    expect_status($shortPasswordResult, 303, 'Contraseña corta se rechaza en el servidor');
+    expect_flash($shortPassword, $shortPasswordResult, 'La contraseña debe tener al menos 12 caracteres.', 'Contraseña corta muestra la regla mínima esperada');
+    check((int)$pdo->query('SELECT COUNT(*) FROM users WHERE email = ' . $pdo->quote($shortEmail))->fetchColumn() === 0, 'Contraseña corta no crea cuenta en la base');
+
+    $mismatch = new BrowserSession();
+    $mismatch->get('/?r=registro');
+    $mismatchEmail = 'mismatch-' . bin2hex(random_bytes(3)) . '@jobstart.local';
+    $mismatchResult = $mismatch->post(['action' => 'register', 'name' => 'Contraseña distinta', 'email' => $mismatchEmail, 'password' => 'RegistroSeguro2026!', 'password_confirmation' => 'OtraClave2026!']);
+    expect_status($mismatchResult, 303, 'Confirmación de contraseña distinta se rechaza');
+    expect_flash($mismatch, $mismatchResult, 'Las contraseñas no coinciden.', 'La confirmación distinta muestra su motivo');
+    check((int)$pdo->query('SELECT COUNT(*) FROM users WHERE email = ' . $pdo->quote($mismatchEmail))->fetchColumn() === 0, 'Confirmación distinta no crea cuenta');
 
     $concurrentTitle = 'Práctica con envío concurrente';
     $publisher->get('/?r=oportunidad-form');
@@ -400,6 +493,16 @@ try {
     ]);
     check(count($simultaneous) === 2 && $simultaneous[0]['exit'] === 0 && $simultaneous[1]['exit'] === 0, 'Dos solicitudes HTTP concurrentes completan su respuesta');
     check((int)$pdo->query('SELECT COUNT(*) FROM applications WHERE opportunity_id = ' . $concurrentId)->fetchColumn() === 1, 'Dos solicitudes simultáneas producen una única fila de postulación');
+
+    $forged->get('/?r=perfil');
+    $forgedProject = $forged->post(['action' => 'save_project', 'title' => 'Proyecto para borrar cuenta', 'summary' => 'Proyecto temporal que debe eliminarse con la cuenta.']);
+    expect_status($forgedProject, 303, 'Cuenta temporal crea un proyecto para verificar borrado');
+    check((int)$pdo->query('SELECT COUNT(*) FROM portfolio_projects WHERE user_id = (SELECT id FROM users WHERE email = ' . $pdo->quote($forgedEmail) . ')')->fetchColumn() === 1, 'Proyecto temporal está persistido antes de borrar cuenta');
+    $deleteAccount = $forged->post(['action' => 'delete_account']);
+    expect_status($deleteAccount, 303, 'Estudiante elimina su perfil y cuenta');
+    $deletedNotice = $forged->get($deleteAccount['location']);
+    check(str_contains($deletedNotice['body'], 'Tu cuenta y perfil fueron eliminados.'), 'El borrado muestra confirmación de resultado');
+    check((int)$pdo->query('SELECT COUNT(*) FROM users WHERE email = ' . $pdo->quote($forgedEmail))->fetchColumn() === 0 && (int)$pdo->query('SELECT COUNT(*) FROM portfolio_projects WHERE title = ' . $pdo->quote('Proyecto para borrar cuenta'))->fetchColumn() === 0, 'Borrar perfil elimina la cuenta y sus proyectos vinculados');
 
     $beforeRestart = (int)$pdo->query('SELECT COUNT(*) FROM opportunities')->fetchColumn();
     proc_terminate($server);
