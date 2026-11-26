@@ -85,14 +85,66 @@ function render(string $view, array $data = []): void
     require dirname(__DIR__) . '/app/views.php';
 }
 
+function input_label(string $key): string
+{
+    return [
+        'name' => 'nombre completo',
+        'email' => 'correo electrónico',
+        'password' => 'contraseña',
+        'password_confirmation' => 'confirmación de contraseña',
+        'bio' => 'biografía',
+        'skills' => 'habilidades',
+        'linkedin' => 'enlace de LinkedIn',
+        'portfolio' => 'enlace de portafolio',
+        'github' => 'enlace de GitHub',
+        'organization' => 'organización',
+        'website' => 'sitio web de la organización',
+        'title' => 'título',
+        'summary' => 'resumen del proyecto',
+        'url' => 'enlace del proyecto',
+        'cover_letter' => 'carta de interés',
+        'category' => 'área',
+        'opportunity_type' => 'tipo de oportunidad',
+        'technologies' => 'tecnologías y habilidades',
+        'location' => 'ubicación',
+        'modality' => 'modalidad',
+        'description' => 'descripción de oportunidad',
+        'requirements' => 'requisitos',
+        'closes_on' => 'fecha de cierre',
+        'owner_id' => 'organización responsable',
+        'state_action' => 'acción',
+        'status' => 'estado',
+        'q' => 'búsqueda',
+        'technology' => 'tecnología',
+        'type' => 'tipo de oportunidad',
+        'closes_before' => 'fecha de cierre',
+    ][$key] ?? 'solicitud';
+}
+
 function post_string(string $key, int $max = 5000): string
 {
     $value = $_POST[$key] ?? '';
     if (!is_string($value)) {
-        return '';
+        throw new DomainError('El campo «' . input_label($key) . '» debe contener texto.');
     }
     $value = trim($value);
-    return mb_substr($value, 0, $max, 'UTF-8');
+    if (mb_strlen($value, 'UTF-8') > $max) {
+        throw new DomainError('El campo «' . input_label($key) . '» no puede superar ' . $max . ' caracteres.');
+    }
+    return $value;
+}
+
+function query_string(string $key, int $max): string
+{
+    $value = $_GET[$key] ?? '';
+    if (!is_string($value)) {
+        throw new DomainError('El filtro «' . input_label($key) . '» debe contener texto.');
+    }
+    $value = trim($value);
+    if (mb_strlen($value, 'UTF-8') > $max) {
+        throw new DomainError('El filtro «' . input_label($key) . '» no puede superar ' . $max . ' caracteres.');
+    }
+    return $value;
 }
 
 function valid_http_url(string $url): bool
@@ -100,10 +152,17 @@ function valid_http_url(string $url): bool
     if ($url === '') {
         return true;
     }
+    if (preg_match('/[\x00-\x20\x7f]/', $url) === 1) {
+        return false;
+    }
     if (!filter_var($url, FILTER_VALIDATE_URL)) {
         return false;
     }
-    $scheme = strtolower((string)parse_url($url, PHP_URL_SCHEME));
+    $parts = parse_url($url);
+    if (!is_array($parts) || empty($parts['host'])) {
+        return false;
+    }
+    $scheme = strtolower((string)($parts['scheme'] ?? ''));
     return in_array($scheme, ['http', 'https'], true);
 }
 

@@ -183,12 +183,17 @@ try {
     switch ($route) {
         case 'inicio':
         case 'oportunidades':
-            $query = trim(mb_substr((string)($_GET['q'] ?? ''), 0, 80, 'UTF-8'));
-            $modality = (string)($_GET['modality'] ?? '');
-            $technology = trim(mb_substr((string)($_GET['technology'] ?? ''), 0, 50, 'UTF-8'));
-            $type = (string)($_GET['type'] ?? '');
-            $closesBefore = (string)($_GET['closes_before'] ?? '');
+            $query = '';
+            $modality = '';
+            $technology = '';
+            $type = '';
+            $closesBefore = '';
             try {
+                $query = query_string('q', 80);
+                $modality = query_string('modality', 20);
+                $technology = query_string('technology', 50);
+                $type = query_string('type', 30);
+                $closesBefore = query_string('closes_before', 10);
                 $opportunities = search_opportunities($query, $modality, $technology, $type, $closesBefore);
                 $filterError = '';
             } catch (DomainError $error) {

@@ -216,8 +216,14 @@ function delete_project(int $userId, int $projectId): void
 
 function search_opportunities(string $query = '', string $modality = '', string $technology = '', string $type = '', string $closesBefore = ''): array
 {
-    $query = trim(mb_substr($query, 0, 80, 'UTF-8'));
-    $technology = trim(mb_substr($technology, 0, 50, 'UTF-8'));
+    $query = trim($query);
+    $technology = trim($technology);
+    if (mb_strlen($query, 'UTF-8') > 80) {
+        throw new DomainError('El filtro «búsqueda» no puede superar 80 caracteres.');
+    }
+    if (mb_strlen($technology, 'UTF-8') > 50) {
+        throw new DomainError('El filtro «tecnología» no puede superar 50 caracteres.');
+    }
     if ($modality !== '' && !in_array($modality, ['remoto', 'hibrido', 'presencial'], true)) {
         throw new DomainError('Selecciona una modalidad válida.');
     }
