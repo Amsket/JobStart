@@ -17,10 +17,10 @@ Conectar portafolios estudiantiles con microoportunidades académicas mediante c
 
 | Historia/Issue | Qué hace | Responsable | Rama feature | PR | Estado observado |
 | --- | --- | --- | --- | --- | --- |
-| HU-01 / Issues #3, #8 | Explorar, buscar y filtrar por texto, habilidad, tipo y fecha. | Individual; completar nombre/matrícula. | Se registrará en la integración. | En preparación. | F-06 ejecutado según matriz. |
-| HU-02 / Issues #2, #9 | Perfil propio y CRUD de proyectos, incluidos enlaces. | Individual; completar nombre/matrícula. | Se registrará en la integración. | En preparación. | F-03/F-04; borrar y recrear perfil fue confirmado en UI y Console. |
-| HU-03 / Issues #4, #12 | Publicador gestiona oportunidades propias; administrador gestiona globalmente. | Individual; completar nombre/matrícula. | Se registrará en la integración. | En preparación. | F-07–F-10/F-20; nuevas identidades dedicadas creadas y roles visibles en Console; no se probó su login en la app. |
-| HU-04 / Issues #5, #6, #11 | Enviar aplicación, impedir duplicados/vencidas, conservar snapshots y resolver estado. | Individual; completar nombre/matrícula. | Se registrará en la integración. | En preparación. | F-11–F-17 y F-13; F-12 fue dos pestañas de la misma identidad. |
+| HU-01 / Issues #3, #8 | Explorar, buscar y filtrar por texto, habilidad, tipo y fecha. | Individual; completar nombre/matrícula. | `feature/firebase-runtime` | [PR #27](https://github.com/Amsket/JobStart/pull/27) | F-06 ejecutado según matriz; PR abierto. |
+| HU-02 / Issues #2, #9 | Perfil propio y CRUD de proyectos, incluidos enlaces. | Individual; completar nombre/matrícula. | `feature/firebase-runtime` | [PR #27](https://github.com/Amsket/JobStart/pull/27) | F-03/F-04; borrar y recrear perfil fue confirmado en UI y Console; PR abierto. |
+| HU-03 / Issues #4, #12 | Publicador gestiona oportunidades propias; administrador gestiona globalmente. | Individual; completar nombre/matrícula. | `feature/firebase-runtime`, `feature/firestore-security` | [PR #27](https://github.com/Amsket/JobStart/pull/27), [PR #26](https://github.com/Amsket/JobStart/pull/26) | F-07–F-10/F-20; nuevas identidades dedicadas creadas y roles visibles en Console; no se probó su login en la app. |
+| HU-04 / Issues #5, #6, #11 | Enviar aplicación, impedir duplicados/vencidas, conservar snapshots y resolver estado. | Individual; completar nombre/matrícula. | `feature/firebase-runtime`, `feature/firestore-security` | [PR #27](https://github.com/Amsket/JobStart/pull/27), [PR #26](https://github.com/Amsket/JobStart/pull/26) | F-11–F-17 y F-13; F-12 fue dos pestañas de la misma identidad. |
 
 ## 3. Instrucciones para ejecutar
 
@@ -59,7 +59,7 @@ La matriz completa de 23 casos está en [PRUEBAS.md](PRUEBAS.md): 20 aprobados, 
 
 ## 6. GitHub: commits, PR, issues y release
 
-Se preparan tres PRs distintos con ramas `feature/*` hacia `develop`: (1) runtime Firebase/Tailwind y retiro del runtime activo anterior; (2) Security Rules e índices; (3) QA, guía de instalación y entrega académica. Al terminar la preparación se actualizarán los enlaces y SHAs reales. No se inventan revisores ni aprobaciones. La guía pide dos PRs nuevos integrados para Review 2; los PRs pendientes de integración aún no satisfacen ese criterio.
+Hay tres PRs abiertos distintos hacia `develop`: [#27](https://github.com/Amsket/JobStart/pull/27) runtime (commit `90c2142`), [#26](https://github.com/Amsket/JobStart/pull/26) Rules/índices (commit `1a99084`) y [#25](https://github.com/Amsket/JobStart/pull/25) documentación/evidencia (commit `bfcf70d`). No hay revisiones humanas registradas. La guía pide dos PRs nuevos integrados para Review 2; mientras sigan abiertos, ese criterio está pendiente.
 
 El tag histórico `v1.0.0` no se mueve. La guía final pide release en `master`, reintegración a `develop` y tag, pero la versión existente debe aclararse con el profesor antes de publicar ese hito.
 

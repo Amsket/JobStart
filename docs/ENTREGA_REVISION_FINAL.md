@@ -15,10 +15,10 @@ Entregar JobStart con HTML5, Tailwind, Google Fonts, JavaScript nativo, Firebase
 
 | Historia/Issue | Qué hace | Responsable | Rama feature | PR | Estado |
 | --- | --- | --- | --- | --- | --- |
-| HU-01 / #3, #8 | Catálogo, búsqueda y filtros. | Individual; completar identidad académica. | Por registrar en PR. | En preparación. | F-06 aprobado según matriz. |
-| HU-02 / #2, #9 | Perfil y proyectos propios. | Individual; completar identidad académica. | Por registrar en PR. | En preparación. | F-03/F-04 aprobado, incluido borrado/recreación de perfil. |
-| HU-03 / #4, #12 | Oportunidades de publicador y gestión admin. | Individual; completar identidad académica. | Por registrar en PR. | En preparación. | Flujos reportados; las nuevas credenciales de rol aún requieren login de verificación. |
-| HU-04 / #5, #6, #11 | Postulaciones, snapshots, estados, duplicados y vencimiento. | Individual; completar identidad académica. | Por registrar en PR. | En preparación. | 20 casos completos; matriz y límites en PRUEBAS.md. |
+| HU-01 / #3, #8 | Catálogo, búsqueda y filtros. | Individual; completar identidad académica. | `feature/firebase-runtime` | [PR #27](https://github.com/Amsket/JobStart/pull/27) | F-06 aprobado según matriz; PR abierto. |
+| HU-02 / #2, #9 | Perfil y proyectos propios. | Individual; completar identidad académica. | `feature/firebase-runtime` | [PR #27](https://github.com/Amsket/JobStart/pull/27) | F-03/F-04 aprobado, incluido borrado/recreación de perfil; PR abierto. |
+| HU-03 / #4, #12 | Oportunidades de publicador y gestión admin. | Individual; completar identidad académica. | `feature/firebase-runtime`, `feature/firestore-security` | [PR #27](https://github.com/Amsket/JobStart/pull/27), [PR #26](https://github.com/Amsket/JobStart/pull/26) | Flujos reportados; las nuevas credenciales de rol aún requieren login de verificación. |
+| HU-04 / #5, #6, #11 | Postulaciones, snapshots, estados, duplicados y vencimiento. | Individual; completar identidad académica. | `feature/firebase-runtime`, `feature/firestore-security` | [PR #27](https://github.com/Amsket/JobStart/pull/27), [PR #26](https://github.com/Amsket/JobStart/pull/26) | 20 casos completos; matriz y límites en PRUEBAS.md. |
 
 ## 3. Instrucciones para ejecutar
 
@@ -38,7 +38,7 @@ Consulta [PRUEBAS.md](PRUEBAS.md), [resultados](evidencias/qa-firebase-resultado
 
 ## 6. GitHub: commits, PR, issues y release
 
-Se preparan tres PRs `feature/*` hacia `develop`: runtime Firebase/UI, reglas/índices y documentación/QA. Enlaces, commits e Issues se registran en [FLUJO_GITHUB.md](FLUJO_GITHUB.md) al publicar. No se inventan revisores ni aprobaciones. La guía requiere al menos dos PRs nuevos integrados en Review 2; mantenerlos abiertos deja ese criterio pendiente.
+Hay tres PRs abiertos hacia `develop`: [#27](https://github.com/Amsket/JobStart/pull/27) runtime, [#26](https://github.com/Amsket/JobStart/pull/26) Rules/índices y [#25](https://github.com/Amsket/JobStart/pull/25) documentación/QA. No hay revisiones humanas registradas. La rúbrica de Review 2 requiere al menos dos PRs integrados; mientras estén abiertos, el criterio permanece pendiente. Detalle de ramas, commits e Issues: [FLUJO_GITHUB.md](FLUJO_GITHUB.md).
 
 La guía final menciona `release/1.0.0`, PR a `master`, reintegración a `develop` y tag `v1.0.0`. El tag existente conserva el runtime histórico; no se sustituirá hasta aclaración con el profesor.
 
