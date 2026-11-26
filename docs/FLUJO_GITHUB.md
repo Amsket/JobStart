@@ -29,7 +29,7 @@ El cambio ya está publicado en tres PRs genuinos, cada uno desde una rama `feat
 ## PR 3 — Entrega, QA y guía de demostración
 
 - Issue: [#23 Cerrar entrega Firebase con matriz y evidencia](https://github.com/Amsket/JobStart/issues/23), relacionado con los Issues existentes [#7](https://github.com/Amsket/JobStart/issues/7), [#10](https://github.com/Amsket/JobStart/issues/10) y [#13](https://github.com/Amsket/JobStart/issues/13).
-- PR: [#25](https://github.com/Amsket/JobStart/pull/25), commit `bfcf70dee045774003560373c672bc0808fe28ac`.
+- PR: [#25](https://github.com/Amsket/JobStart/pull/25), commits `bfcf70d` (entrega) y `470f3cd` (enlace al PR y estado final); head actual `470f3cd`.
 - Rama: `feature/academic-delivery` → `develop`.
 - Archivos: plantillas oficiales, matriz `docs/PRUEBAS.md`, compatibilidad, modelo de datos, guía de demostración, flujo GitHub, nota histórica del release y evidencia QA/reglas. Solo se conserva una captura Firebase del formulario de publicador sin identidades; las imágenes locales que podían exponer los nombres del juego de cuentas anterior se excluyeron.
 - Descripción: documentar resultados reproducibles y límites, explicar el API opcional, modelo de fecha/contador/duplicados, pasos Firebase, y secuencia de demo. La plantilla no inventa nombre, matrícula, calificación, participación ni revisión docente.
