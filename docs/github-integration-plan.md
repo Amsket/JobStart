@@ -14,13 +14,17 @@ El repositorio privado Amsket/JobStart conserva master y la etiqueta histórica 
 - Contenido: runtime PHP, PDO/SQLite, roles, SQL canónico, filtros, suite, documentación inicial y retiro del servidor/manifests Node del árbol activo.
 - Revisión: GitHub no reportó protección ni status checks requeridos. No se registró review humano; no se afirma una.
 
-## Segundo PR de Revisión 2
+## PR #29 — Evidencia académica
 
-La rama feature/rev2-academic-evidence se creó en un worktree nuevo desde el commit b3c21e398dba96260bd90371e442f192165cc54e de develop. Se prepara para integrar la evidencia de clonación limpia, cerrar la plantilla académica y actualizar Issue/PR trazabilidad. El enlace del PR y su merge se añadirán solo cuando existan.
+- URL: https://github.com/Amsket/JobStart/pull/29
+- Rama: feature/rev2-academic-evidence, creada en un worktree nuevo desde el commit b3c21e398dba96260bd90371e442f192165cc54e de develop.
+- Contenido: plantilla completa con faltantes identificados, matriz de trazabilidad, evidencia de clean clone y actualización de las guías.
+- No cambia el runtime PHP ni SQLite. La verificación de código se conserva en el test-run de la rama y en la clonación limpia documentada.
+- La revisión y el estado de integración se muestran en GitHub; no se afirma aprobación humana.
 
 ## Issues
 
-Issues #7, #8 y #13 están abiertos. Sus cuerpos mencionan el trabajo Firebase previo. La decisión del titular selecciona PHP como entrega oficial; los comentarios de actualización incluirán los PR reales y límites de evidencia. Los PR Firebase #25, #26 y #27 quedan sin modificar ni cerrar; no son parte de la versión activa.
+Issues #7, #8 y #13 están abiertos. Sus cuerpos mencionan el trabajo Firebase previo. La decisión del titular selecciona PHP como entrega oficial; los comentarios de actualización incluirán los PR #28 y #29 y límites de evidencia. Los PR Firebase #25, #26 y #27 quedan sin modificar ni cerrar; no son parte de la versión activa.
 
 - #7: https://github.com/Amsket/JobStart/issues/7
 - #8: https://github.com/Amsket/JobStart/issues/8

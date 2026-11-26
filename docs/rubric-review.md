@@ -40,7 +40,7 @@ La matriz se basa en Final Projects.pdf, 34 páginas. Se revisaron la tecnologí
 | p. 8: roles y autorización | Roles, CSRF, propiedad, privilegio fijo y transacción | Suite y negativas de acceso cruzado | Verificado localmente |
 | p. 8: API o justificación | No se integra una API de dominio; se justifica en README | Datos locales y no transmisión de perfiles | Cumplido mediante justificación |
 | p. 8: mínimo de pruebas manuales y casos negativos | 12 casos registrados; 4 negativos | Formato de página 32 | Registrados; evidencia visual no archivada |
-| p. 8: PR adicionales, Issues y colaboración | PR #28 está integrado; la segunda rama feature de evidencia está en preparación. Issues #7/#8/#13 aún requieren comentario de cierre | PR #28 y clon limpio; PR #29 se añadirá al abrirlo | Parcial hasta integrar PR #29 y comentar Issues |
+| p. 8: PR adicionales, Issues y colaboración | PR #28 se integró y PR #29 contiene la evidencia documental; Issues #7/#8/#13 conservan la discusión para revisión docente | https://github.com/Amsket/JobStart/pull/28, https://github.com/Amsket/JobStart/pull/29 y clon limpio | Estado de merge y comentarios visibles en GitHub; no se inventa review humana |
 | p. 9: estadística/enriquecimiento | Conteo interno de oportunidades abiertas que cierran hoy–7 días | Consulta SQLite, UI y check automatizado | Implementado y reproducible |
 
 ## Registro de prueba
@@ -61,7 +61,7 @@ En PHP 8.6.0 local se ejecutaron cinco corridas consecutivas con 208 aprobadas y
 - La independencia de una revisión humana y participación de otra persona no pueden declararse sin registros auténticos. No se inventarán revisores, matrícula o coautores.
 - La reauditoría PHP 8.3.6 se informa separada de la verificación local en PHP 8.6.0.
 - Capturas de escritorio y móvil genuinas no quedaron archivadas; se identifica la carencia.
-- PR #28 está integrado y el clean clone de develop fue verificado. Falta el segundo PR de evidencia y actualizar los Issues #7, #8 y #13 con los enlaces finales.
+- PR #28 está integrado y el clean clone de develop fue verificado. Los Issues #7, #8 y #13 recibirán comentarios con los enlaces finales y resultados después de la integración.
 - La resolución del tag para la revisión final queda pendiente con el profesor. El tag histórico v1.0.0 no se moverá ni sustituirá.
 
 ## Justificación de ausencia de API externa

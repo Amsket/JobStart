@@ -61,9 +61,9 @@ Hay doce recorridos manuales registrados con el formato ID / Acción / Resultado
 ## 6. GitHub: PR, Issues y release
 
 - PR #28, migración PHP + SQLite, integrado en develop mediante merge commit b3c21e398dba96260bd90371e442f192165cc54e: https://github.com/Amsket/JobStart/pull/28.
-- Segunda rama: feature/rev2-academic-evidence, creada desde el develop integrado en un worktree limpio. Su PR y estado final se añadirán después de abrirlo.
-- Issues #7, #8 y #13 permanecen abiertos hasta publicar los resultados finales con referencias reales.
-- El PR fue mergeable sin checks requeridos ni regla de protección de develop. No se registra revisión humana independiente.
+- PR #29, documentación y evidencia académica: https://github.com/Amsket/JobStart/pull/29. Rama feature/rev2-academic-evidence creada desde develop después del merge de PR #28.
+- Issues #7, #8 y #13 se mantienen abiertos para revisión académica; sus comentarios se actualizarán con las referencias de PR #28 y PR #29 y los resultados comprobados.
+- PR #28 se integró por PR y merge commit; PR #29 es el vehículo de esta documentación. No se registra revisión humana independiente.
 - master y el tag histórico v1.0.0 no se modifican. No se crea un release para Revisión 2.
 
 ## 7. Pendientes y límites de evidencia
