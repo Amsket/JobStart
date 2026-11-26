@@ -77,6 +77,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 flash('success', 'Perfil actualizado.');
                 redirect('perfil');
 
+            case 'delete_account':
+                $user = require_role('student');
+                delete_student_account((int)$user['id']);
+                $_SESSION = [];
+                session_regenerate_id(true);
+                flash('success', 'Tu cuenta y perfil fueron eliminados.');
+                redirect('inicio');
+
+            case 'save_publisher_profile':
+                $user = require_role('publisher');
+                update_publisher_profile((int)$user['id'], post_string('organization', 120), post_string('website', 300));
+                flash('success', 'Perfil de organización actualizado.');
+                redirect('organizacion');
+
             case 'save_project':
                 $user = require_role('student');
                 $projectId = posted_int('project_id');
@@ -111,11 +125,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'title' => post_string('title', 120),
                     'organization' => post_string('organization', 120),
                     'category' => post_string('category', 60),
+                    'opportunity_type' => post_string('opportunity_type', 30),
+                    'technologies' => post_string('technologies', 500),
                     'location' => post_string('location', 100),
                     'modality' => post_string('modality', 20),
                     'description' => post_string('description', 5000),
                     'requirements' => post_string('requirements', 3000),
-                    'salary_range' => post_string('salary_range', 80),
                     'closes_on' => post_string('closes_on', 10),
                     'owner_id' => post_string('owner_id', 10),
                 ]);
@@ -168,11 +183,28 @@ try {
     switch ($route) {
         case 'inicio':
         case 'oportunidades':
+            $query = trim(mb_substr((string)($_GET['q'] ?? ''), 0, 80, 'UTF-8'));
+            $modality = (string)($_GET['modality'] ?? '');
+            $technology = trim(mb_substr((string)($_GET['technology'] ?? ''), 0, 50, 'UTF-8'));
+            $type = (string)($_GET['type'] ?? '');
+            $closesBefore = (string)($_GET['closes_before'] ?? '');
+            try {
+                $opportunities = search_opportunities($query, $modality, $technology, $type, $closesBefore);
+                $filterError = '';
+            } catch (DomainError $error) {
+                $opportunities = [];
+                $filterError = $error->getMessage();
+            }
             render('home', [
                 'title' => 'Oportunidades para comenzar',
-                'opportunities' => search_opportunities((string)($_GET['q'] ?? ''), (string)($_GET['modality'] ?? '')),
-                'query' => trim(mb_substr((string)($_GET['q'] ?? ''), 0, 80, 'UTF-8')),
-                'modality' => (string)($_GET['modality'] ?? ''),
+                'opportunities' => $opportunities,
+                'query' => $query,
+                'modality' => $modality,
+                'technology' => $technology,
+                'type' => $type,
+                'closes_before' => $closesBefore,
+                'technologies' => available_opportunity_technologies(),
+                'filter_error' => $filterError,
                 'stats' => home_statistics(),
             ]);
             break;
@@ -238,6 +270,11 @@ try {
         case 'publicador':
             $user = require_role('publisher');
             render('publisher', ['title' => 'Panel de empresa', 'opportunities' => opportunities_owned_by((int)$user['id'])]);
+            break;
+
+        case 'organizacion':
+            $user = require_role('publisher');
+            render('publisher_profile', ['title' => 'Perfil de organización', 'profile' => publisher_profile_for((int)$user['id'])]);
             break;
 
         case 'oportunidad-form':

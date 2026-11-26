@@ -78,6 +78,36 @@ function publisher_organization_for(int $userId): string
     return (string)($statement->fetchColumn() ?: '');
 }
 
+function publisher_profile_for(int $userId): array
+{
+    $statement = db()->prepare('SELECT organization, website FROM publisher_profiles WHERE user_id = ?');
+    $statement->execute([$userId]);
+    $profile = $statement->fetch();
+    if (!$profile) {
+        throw new DomainError('No se encontró el perfil de la organización.');
+    }
+    return $profile;
+}
+
+function update_publisher_profile(int $userId, string $organization, string $website): void
+{
+    $organization = trim($organization);
+    $website = trim($website);
+    if (mb_strlen($organization, 'UTF-8') < 2 || mb_strlen($organization, 'UTF-8') > 120) {
+        throw new DomainError('El nombre de la organización debe tener entre 2 y 120 caracteres.');
+    }
+    if (!valid_http_url($website) || strlen($website) > 300) {
+        throw new DomainError('El sitio de la organización debe ser una dirección web válida.');
+    }
+    $statement = db()->prepare("SELECT id FROM users WHERE id = ? AND role = 'publisher'");
+    $statement->execute([$userId]);
+    if (!$statement->fetchColumn()) {
+        throw new DomainError('La cuenta no puede editar un perfil de organización.');
+    }
+    db()->prepare('UPDATE publisher_profiles SET organization = ?, website = ? WHERE user_id = ?')
+        ->execute([$organization, $website, $userId]);
+}
+
 function update_student_profile(int $userId, string $name, string $bio, string $skillsText, array $linkValues): void
 {
     $name = trim($name);
@@ -132,6 +162,17 @@ function update_student_profile(int $userId, string $name, string $bio, string $
     });
 }
 
+function delete_student_account(int $userId): void
+{
+    transaction(function (PDO $pdo) use ($userId): void {
+        $statement = $pdo->prepare("DELETE FROM users WHERE id = ? AND role = 'student'");
+        $statement->execute([$userId]);
+        if ($statement->rowCount() !== 1) {
+            throw new DomainError('La cuenta de estudiante no existe o no puede eliminarse.');
+        }
+    });
+}
+
 function projects_for(int $userId): array
 {
     $statement = db()->prepare('SELECT * FROM portfolio_projects WHERE user_id = ? ORDER BY created_at DESC, id DESC');
@@ -173,9 +214,22 @@ function delete_project(int $userId, int $projectId): void
     }
 }
 
-function search_opportunities(string $query = '', string $modality = ''): array
+function search_opportunities(string $query = '', string $modality = '', string $technology = '', string $type = '', string $closesBefore = ''): array
 {
     $query = trim(mb_substr($query, 0, 80, 'UTF-8'));
+    $technology = trim(mb_substr($technology, 0, 50, 'UTF-8'));
+    if ($modality !== '' && !in_array($modality, ['remoto', 'hibrido', 'presencial'], true)) {
+        throw new DomainError('Selecciona una modalidad válida.');
+    }
+    if ($type !== '' && !in_array($type, ['practica', 'proyecto', 'servicio_social', 'voluntariado'], true)) {
+        throw new DomainError('Selecciona un tipo de oportunidad válido.');
+    }
+    if ($closesBefore !== '') {
+        $date = DateTimeImmutable::createFromFormat('!Y-m-d', $closesBefore);
+        if (!$date || $date->format('Y-m-d') !== $closesBefore) {
+            throw new DomainError('El filtro de fecha debe ser una fecha válida.');
+        }
+    }
     $sql = <<<'SQL'
 SELECT o.*, u.name AS publisher_name, pp.organization AS publisher_organization,
        (SELECT COUNT(*) FROM applications a WHERE a.opportunity_id = o.id) AS applicant_count
@@ -186,19 +240,48 @@ WHERE o.status = 'open' AND o.closes_on >= date('now', 'localtime')
 SQL;
     $parameters = [];
     if ($query !== '') {
-        $sql .= ' AND (o.title LIKE ? ESCAPE \'\\\' OR o.organization LIKE ? ESCAPE \'\\\' OR o.category LIKE ? ESCAPE \'\\\' OR o.description LIKE ? ESCAPE \'\\\')';
+        $sql .= " AND (o.title LIKE ? ESCAPE '\\' OR o.organization LIKE ? ESCAPE '\\' OR o.category LIKE ? ESCAPE '\\' OR o.description LIKE ? ESCAPE '\\' OR o.technologies LIKE ? ESCAPE '\\')";
         $escaped = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $query);
         $like = '%' . $escaped . '%';
-        array_push($parameters, $like, $like, $like, $like);
+        array_push($parameters, $like, $like, $like, $like, $like);
     }
-    if (in_array($modality, ['remoto', 'hibrido', 'presencial'], true)) {
+    if ($modality !== '') {
         $sql .= ' AND o.modality = ?';
         $parameters[] = $modality;
+    }
+    if ($technology !== '') {
+        $normalized = mb_strtolower(str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $technology), 'UTF-8');
+        $sql .= " AND (',' || lower(replace(o.technologies, ', ', ',')) || ',') LIKE ? ESCAPE '\\'";
+        $parameters[] = '%,' . $normalized . ',%';
+    }
+    if ($type !== '') {
+        $sql .= ' AND o.opportunity_type = ?';
+        $parameters[] = $type;
+    }
+    if ($closesBefore !== '') {
+        $sql .= ' AND o.closes_on <= ?';
+        $parameters[] = $closesBefore;
     }
     $sql .= ' ORDER BY CASE o.modality WHEN \'remoto\' THEN 0 ELSE 1 END, o.closes_on ASC, o.created_at DESC';
     $statement = db()->prepare($sql);
     $statement->execute($parameters);
     return $statement->fetchAll();
+}
+
+function available_opportunity_technologies(): array
+{
+    $rows = db()->query("SELECT technologies FROM opportunities WHERE status = 'open' AND closes_on >= date('now', 'localtime')")->fetchAll();
+    $values = [];
+    foreach ($rows as $row) {
+        foreach (explode(',', (string)$row['technologies']) as $technology) {
+            $technology = trim($technology);
+            if ($technology !== '') {
+                $values[mb_strtolower($technology, 'UTF-8')] = $technology;
+            }
+        }
+    }
+    natcasesort($values);
+    return array_values($values);
 }
 
 function opportunity_for(int $id, bool $includeHidden = false): ?array
@@ -250,11 +333,26 @@ function save_opportunity(array $actor, ?int $id, array $input): int
     $title = trim((string)($input['title'] ?? ''));
     $organization = trim((string)($input['organization'] ?? ''));
     $category = trim((string)($input['category'] ?? ''));
+    $type = (string)($input['opportunity_type'] ?? '');
+    $technologiesText = trim((string)($input['technologies'] ?? ''));
+    $technologies = [];
+    foreach (explode(',', $technologiesText) as $technology) {
+        $technology = trim($technology);
+        if ($technology === '') {
+            continue;
+        }
+        if (mb_strlen($technology, 'UTF-8') > 50) {
+            throw new DomainError('Cada tecnología o habilidad puede tener hasta 50 caracteres.');
+        }
+        $technologies[mb_strtolower($technology, 'UTF-8')] = $technology;
+    }
+    if (count($technologies) > 10 || strlen(implode(', ', $technologies)) > 500) {
+        throw new DomainError('Agrega hasta 10 tecnologías, con un máximo total de 500 caracteres.');
+    }
     $location = trim((string)($input['location'] ?? ''));
     $modality = (string)($input['modality'] ?? '');
     $description = trim((string)($input['description'] ?? ''));
     $requirements = trim((string)($input['requirements'] ?? ''));
-    $salary = trim((string)($input['salary_range'] ?? ''));
     $closesOn = (string)($input['closes_on'] ?? '');
     $today = date('Y-m-d');
     if (mb_strlen($title, 'UTF-8') < 5 || mb_strlen($title, 'UTF-8') > 120
@@ -266,9 +364,12 @@ function save_opportunity(array $actor, ?int $id, array $input): int
     if (!in_array($modality, ['remoto', 'hibrido', 'presencial'], true)) {
         throw new DomainError('Selecciona una modalidad válida.');
     }
+    if (!in_array($type, ['practica', 'proyecto', 'servicio_social', 'voluntariado'], true)) {
+        throw new DomainError('Selecciona un tipo de oportunidad válido.');
+    }
     if (mb_strlen($description, 'UTF-8') < 30 || mb_strlen($description, 'UTF-8') > 5000
-        || mb_strlen($requirements, 'UTF-8') > 3000 || mb_strlen($salary, 'UTF-8') > 80) {
-        throw new DomainError('La descripción debe tener entre 30 y 5,000 caracteres; revisa también requisitos y compensación.');
+        || mb_strlen($requirements, 'UTF-8') > 3000) {
+        throw new DomainError('La descripción debe tener entre 30 y 5,000 caracteres; revisa también los requisitos.');
     }
     $date = DateTimeImmutable::createFromFormat('!Y-m-d', $closesOn);
     $existing = $id !== null ? opportunity_for_admin($id) : null;
@@ -282,11 +383,11 @@ function save_opportunity(array $actor, ?int $id, array $input): int
             throw new DomainError('La oportunidad no existe o no tienes permiso para editarla.');
         }
         $statement = db()->prepare(<<<'SQL'
-UPDATE opportunities SET title = ?, organization = ?, category = ?, location = ?, modality = ?,
-description = ?, requirements = ?, salary_range = ?, closes_on = ?, updated_at = CURRENT_TIMESTAMP
+UPDATE opportunities SET title = ?, organization = ?, category = ?, opportunity_type = ?, technologies = ?, location = ?, modality = ?,
+description = ?, requirements = ?, closes_on = ?, updated_at = CURRENT_TIMESTAMP
 WHERE id = ? AND status <> 'deleted'
 SQL);
-        $statement->execute([$title, $organization, $category, $location, $modality, $description, $requirements, $salary, $closesOn, $id]);
+        $statement->execute([$title, $organization, $category, $type, implode(', ', $technologies), $location, $modality, $description, $requirements, $closesOn, $id]);
         return $id;
     }
     $owner = (int)$actor['id'];
@@ -299,10 +400,10 @@ SQL);
         $owner = (int)$input['owner_id'];
     }
     $statement = db()->prepare(<<<'SQL'
-INSERT INTO opportunities (owner_id, title, organization, category, location, modality, description, requirements, salary_range, closes_on)
-VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+INSERT INTO opportunities (owner_id, title, organization, category, opportunity_type, technologies, location, modality, description, requirements, closes_on)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 SQL);
-    $statement->execute([$owner, $title, $organization, $category, $location, $modality, $description, $requirements, $salary, $closesOn]);
+    $statement->execute([$owner, $title, $organization, $category, $type, implode(', ', $technologies), $location, $modality, $description, $requirements, $closesOn]);
     return (int)db()->lastInsertId();
 }
 
@@ -458,6 +559,7 @@ function home_statistics(): array
 {
     return [
         'opportunities' => (int)db()->query("SELECT COUNT(*) FROM opportunities WHERE status = 'open' AND closes_on >= date('now', 'localtime')")->fetchColumn(),
+        'closing_soon' => (int)db()->query("SELECT COUNT(*) FROM opportunities WHERE status = 'open' AND closes_on BETWEEN date('now', 'localtime') AND date('now', 'localtime', '+7 days')")->fetchColumn(),
         'publishers' => (int)db()->query("SELECT COUNT(*) FROM users WHERE role = 'publisher'")->fetchColumn(),
         'students' => (int)db()->query("SELECT COUNT(*) FROM users WHERE role = 'student'")->fetchColumn(),
     ];
