@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+const JOBSTART_SCHEMA_VERSION = 2;
+
 function db(): PDO
 {
     static $pdo = null;
@@ -31,84 +33,68 @@ function db(): PDO
 
 function create_schema(PDO $pdo): void
 {
-    if ((int)$pdo->query('PRAGMA user_version')->fetchColumn() >= 1) {
+    $version = (int)$pdo->query('PRAGMA user_version')->fetchColumn();
+    if ($version > JOBSTART_SCHEMA_VERSION) {
+        throw new RuntimeException('La base de datos fue creada por una versión más reciente de JobStart.');
+    }
+    if ($version === JOBSTART_SCHEMA_VERSION) {
         return;
     }
 
-    $pdo->exec(<<<'SQL'
-CREATE TABLE users (
-    id INTEGER PRIMARY KEY,
-    name TEXT NOT NULL CHECK(length(trim(name)) BETWEEN 2 AND 100),
-    email TEXT NOT NULL COLLATE NOCASE UNIQUE,
-    password_hash TEXT NOT NULL,
-    role TEXT NOT NULL CHECK(role IN ('student', 'publisher', 'admin')),
-    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-CREATE TABLE student_profiles (
-    user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
-    bio TEXT NOT NULL DEFAULT '' CHECK(length(bio) <= 1200),
-    updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-CREATE TABLE student_skills (
-    id INTEGER PRIMARY KEY,
-    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-    name TEXT NOT NULL CHECK(length(trim(name)) BETWEEN 1 AND 50),
-    UNIQUE(user_id, name)
-);
-CREATE TABLE professional_links (
-    id INTEGER PRIMARY KEY,
-    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-    label TEXT NOT NULL CHECK(length(trim(label)) BETWEEN 1 AND 30),
-    url TEXT NOT NULL CHECK(length(url) <= 300),
-    UNIQUE(user_id, label)
-);
-CREATE TABLE publisher_profiles (
-    user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
-    organization TEXT NOT NULL CHECK(length(trim(organization)) BETWEEN 2 AND 120),
-    website TEXT NOT NULL DEFAULT '' CHECK(length(website) <= 300)
-);
-CREATE TABLE portfolio_projects (
-    id INTEGER PRIMARY KEY,
-    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-    title TEXT NOT NULL CHECK(length(trim(title)) BETWEEN 2 AND 100),
-    summary TEXT NOT NULL CHECK(length(trim(summary)) BETWEEN 2 AND 700),
-    url TEXT NOT NULL DEFAULT '' CHECK(length(url) <= 300),
-    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-CREATE INDEX portfolio_projects_user_idx ON portfolio_projects(user_id, created_at DESC);
-CREATE TABLE opportunities (
-    id INTEGER PRIMARY KEY,
-    owner_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-    title TEXT NOT NULL CHECK(length(trim(title)) BETWEEN 5 AND 120),
-    organization TEXT NOT NULL CHECK(length(trim(organization)) BETWEEN 2 AND 120),
-    category TEXT NOT NULL CHECK(length(trim(category)) BETWEEN 2 AND 60),
-    location TEXT NOT NULL CHECK(length(trim(location)) BETWEEN 2 AND 100),
-    modality TEXT NOT NULL CHECK(modality IN ('remoto', 'hibrido', 'presencial')),
-    description TEXT NOT NULL CHECK(length(trim(description)) BETWEEN 30 AND 5000),
-    requirements TEXT NOT NULL DEFAULT '' CHECK(length(requirements) <= 3000),
-    salary_range TEXT NOT NULL DEFAULT '' CHECK(length(salary_range) <= 80),
-    closes_on TEXT NOT NULL,
-    status TEXT NOT NULL DEFAULT 'open' CHECK(status IN ('open', 'closed', 'deleted')),
-    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-CREATE INDEX opportunities_catalog_idx ON opportunities(status, closes_on, category, modality);
-CREATE INDEX opportunities_owner_idx ON opportunities(owner_id, created_at DESC);
-CREATE TABLE applications (
-    id INTEGER PRIMARY KEY,
-    student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-    opportunity_id INTEGER NOT NULL REFERENCES opportunities(id) ON DELETE CASCADE,
-    cover_letter TEXT NOT NULL DEFAULT '' CHECK(length(cover_letter) <= 1500),
-    status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending', 'accepted', 'rejected')),
-    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    UNIQUE(student_id, opportunity_id)
-);
-CREATE INDEX applications_student_idx ON applications(student_id, created_at DESC);
-CREATE INDEX applications_opportunity_idx ON applications(opportunity_id, status, created_at DESC);
-PRAGMA user_version = 1;
-SQL);
+    // Use SQL transaction commands consistently; PDO::commit() cannot finish a
+    // transaction that was started with exec('BEGIN').
+    $pdo->exec('BEGIN IMMEDIATE');
+    try {
+        $version = (int)$pdo->query('PRAGMA user_version')->fetchColumn();
+        if ($version === 0) {
+            $schema = file_get_contents(dirname(__DIR__) . '/database/schema.sql');
+            if (!is_string($schema)) {
+                throw new RuntimeException('No se pudo leer database/schema.sql.');
+            }
+            $pdo->exec($schema);
+        } elseif ($version === 1) {
+            migrate_schema_v1_to_v2($pdo);
+        } elseif ($version !== JOBSTART_SCHEMA_VERSION) {
+            throw new RuntimeException('Versión de esquema no compatible.');
+        }
+        $pdo->exec('COMMIT');
+    } catch (Throwable $error) {
+        try {
+            $pdo->exec('ROLLBACK');
+        } catch (Throwable) {
+            // Keep the schema or migration error as the reported failure.
+        }
+        throw $error;
+    }
+}
+
+function migrate_schema_v1_to_v2(PDO $pdo): void
+{
+    $columns = $pdo->query('PRAGMA table_info(opportunities)')->fetchAll();
+    $has = array_column($columns, 'name');
+    if (!in_array('opportunity_type', $has, true)) {
+        $pdo->exec("ALTER TABLE opportunities ADD COLUMN opportunity_type TEXT NOT NULL DEFAULT 'proyecto' CHECK(opportunity_type IN ('practica', 'proyecto', 'servicio_social', 'voluntariado'))");
+    }
+    if (!in_array('technologies', $has, true)) {
+        $pdo->exec("ALTER TABLE opportunities ADD COLUMN technologies TEXT NOT NULL DEFAULT '' CHECK(length(technologies) <= 500)");
+    }
+    if (in_array('salary_range', $has, true)) {
+        $pdo->exec('ALTER TABLE opportunities DROP COLUMN salary_range');
+    }
+    $demoTags = $pdo->prepare('UPDATE opportunities SET opportunity_type = ?, technologies = ? WHERE title = ? AND technologies = \'\'');
+    foreach ([
+        ['practica', 'PHP, SQL, SQLite', 'Practicante de desarrollo PHP'],
+        ['proyecto', 'SQL, Excel, Investigación', 'Asistente de investigación de datos'],
+        ['proyecto', 'Figma, UX, Accesibilidad', 'Diseñador de producto junior'],
+        ['practica', 'Comunicación, Redacción, Redes sociales', 'Practicante de comunicación digital'],
+        ['proyecto', 'Excel, Documentación, Análisis', 'Analista de operaciones estudiantil'],
+        ['voluntariado', 'Sustentabilidad, Trabajo de campo, Investigación', 'Colaborador de proyectos ambientales'],
+        ['proyecto', 'Investigación, SQL', 'Vacante cerrada de muestra'],
+    ] as [$type, $technologies, $title]) {
+        $demoTags->execute([$type, $technologies, $title]);
+    }
+    $pdo->exec('CREATE INDEX IF NOT EXISTS opportunities_filters_idx ON opportunities(status, opportunity_type, closes_on)');
+    $pdo->exec('PRAGMA user_version = 2');
 }
 
 function transaction(callable $callback, bool $immediate = false): mixed
@@ -117,11 +103,13 @@ function transaction(callable $callback, bool $immediate = false): mixed
     $pdo->exec($immediate ? 'BEGIN IMMEDIATE' : 'BEGIN');
     try {
         $result = $callback($pdo);
-        $pdo->commit();
+        $pdo->exec('COMMIT');
         return $result;
     } catch (Throwable $error) {
-        if ($pdo->inTransaction()) {
-            $pdo->rollBack();
+        try {
+            $pdo->exec('ROLLBACK');
+        } catch (Throwable) {
+            // Preserve the original exception if SQLite already ended the transaction.
         }
         throw $error;
     }
