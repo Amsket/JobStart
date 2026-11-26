@@ -15,7 +15,7 @@ La matriz se basa en Final Projects.pdf, 34 páginas. Se revisaron la tecnologí
 | CSS propio mínimo | Reglas globales y navegación adaptable | public/assets/app.css | Cumplido |
 | Google Fonts | Plus Jakarta Sans | Enlace a Google Fonts en la vista | Cumplido cuando hay conexión |
 | JavaScript nativo | Menú adaptable, confirmaciones y contadores; sin framework | public/assets/app.js | Cumplido |
-| Dependencias prohibidas | Sin Node.js activo, npm, Composer, framework o build tool en PHP | Árbol de develop publicado en b3c21e3; clon limpio confirma ausencia de manifests/runtime Node | Verificado en la clonación publicada |
+| Dependencias prohibidas | Sin Node.js activo, npm, Composer, framework o build tool en PHP | Árbol de develop publicado en 26053c8; clon limpio confirma ausencia de manifests/runtime Node | Verificado en la clonación publicada |
 
 ## Requisitos funcionales — páginas 30–31
 
@@ -35,12 +35,12 @@ La matriz se basa en Final Projects.pdf, 34 páginas. Se revisaron la tecnologí
 
 | Página / criterio | Cobertura observada | Evidencia | Estado académico |
 | --- | --- | --- | --- |
-| p. 7: persistencia SQLite, lecturas y escrituras | Esquema, seed, CRUD, consultas PDO, reinicio y clonación | Suite de integración y SQL canónico | Verificado localmente y en clon limpio del develop publicado en b3c21e3 |
+| p. 7: persistencia SQLite, lecturas y escrituras | Esquema, seed, CRUD, consultas PDO, reinicio y clonación | Suite de integración y SQL canónico | Verificado localmente y en clon limpio del develop publicado en 26053c8 |
 | p. 7: flujo principal, errores y estados | Registro, perfil, oportunidad, postulación, decisión y seguimiento | Suite que compara mensajes y SQLite; manuales | Verificado localmente |
 | p. 8: roles y autorización | Roles, CSRF, propiedad, privilegio fijo y transacción | Suite y negativas de acceso cruzado | Verificado localmente |
 | p. 8: API o justificación | No se integra una API de dominio; se justifica en README | Datos locales y no transmisión de perfiles | Cumplido mediante justificación |
 | p. 8: mínimo de pruebas manuales y casos negativos | 12 casos registrados; 4 negativos | Formato de página 32 | Registrados; evidencia visual no archivada |
-| p. 8: PR adicionales, Issues y colaboración | PR #28 se integró y PR #29 contiene la evidencia documental; Issues #7/#8/#13 conservan la discusión para revisión docente | https://github.com/Amsket/JobStart/pull/28, https://github.com/Amsket/JobStart/pull/29 y clon limpio | Estado de merge y comentarios visibles en GitHub; no se inventa review humana |
+| p. 8: PR adicionales, Issues y colaboración | PR #28 integró la migración; PR #29 integró trazabilidad/evidencia; PR #30 integró cierre documental. Issues #7/#8/#13 enlazan implementación y PR reales | PR #28, #29, #30 y comentarios de Issues | PR integrados; Issues actualizados. No existe revisión humana independiente |
 | p. 9: estadística/enriquecimiento | Conteo interno de oportunidades abiertas que cierran hoy–7 días | Consulta SQLite, UI y check automatizado | Implementado y reproducible |
 
 ## Registro de prueba
@@ -61,7 +61,7 @@ En PHP 8.6.0 local se ejecutaron cinco corridas consecutivas con 208 aprobadas y
 - La independencia de una revisión humana y participación de otra persona no pueden declararse sin registros auténticos. No se inventarán revisores, matrícula o coautores.
 - La reauditoría PHP 8.3.6 se informa separada de la verificación local en PHP 8.6.0.
 - Capturas de escritorio y móvil genuinas no quedaron archivadas; se identifica la carencia.
-- PR #28 está integrado y el clean clone de develop fue verificado. Los Issues #7, #8 y #13 recibirán comentarios con los enlaces finales y resultados después de la integración.
+- PR #28, #29 y #30 están integrados en develop; el clean clone final se verificó después de la integración. Los Issues #7, #8 y #13 tienen comentarios con enlaces y resultados observados.
 - La resolución del tag para la revisión final queda pendiente con el profesor. El tag histórico v1.0.0 no se moverá ni sustituirá.
 
 ## Justificación de ausencia de API externa

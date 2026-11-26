@@ -22,9 +22,15 @@ El repositorio privado Amsket/JobStart conserva master y la etiqueta histórica 
 - No cambia el runtime PHP ni SQLite. La verificación de código se conserva en el test-run de la rama y en la clonación limpia documentada.
 - La revisión y el estado de integración se muestran en GitHub; no se afirma aprobación humana.
 
+## PR #30 — Cierre de trazabilidad y evidencia
+
+- URL: https://github.com/Amsket/JobStart/pull/30
+- Rama: feature/rev2-final-verification, creada desde develop 26053c87c4bbb26f9cea39c6326bc2afa5cc9f34.
+- Alcance: conciliación de compatibilidad, registro de defectos, inventario de pruebas repetidas y evidencias de clonación. No modifica el runtime.
+
 ## Issues
 
-Issues #7, #8 y #13 están abiertos. Sus cuerpos mencionan el trabajo Firebase previo. La decisión del titular selecciona PHP como entrega oficial; los comentarios de actualización incluirán los PR #28 y #29 y límites de evidencia. Los PR Firebase #25, #26 y #27 quedan sin modificar ni cerrar; no son parte de la versión activa.
+Los Issues #7, #8 y #13 se actualizan para enlazar los PR #28, #29 y #30 y reemplazar expresamente la selección previa de Firebase por la decisión vigente de PHP como entrega oficial. Permanecen abiertos para revisión académica. Los PR Firebase #25, #26 y #27 quedan sin modificar ni cerrar; no forman parte de la implementación seleccionada.
 
 - #7: https://github.com/Amsket/JobStart/issues/7
 - #8: https://github.com/Amsket/JobStart/issues/8
