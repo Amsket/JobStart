@@ -1,0 +1,324 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function autenticado() {
+      return request.auth != null;
+    }
+
+    function rutaUsuario(uid) {
+      return /databases/$(database)/documents/usuarios/$(uid);
+    }
+
+    function rutaPerfil(uid) {
+      return /databases/$(database)/documents/perfiles/$(uid);
+    }
+
+    function rutaOportunidad(id) {
+      return /databases/$(database)/documents/oportunidades/$(id);
+    }
+
+    function rutaPostulacion(oportunidadId, estudianteId) {
+      return /databases/$(database)/documents/oportunidades/$(oportunidadId)/postulaciones/$(estudianteId);
+    }
+
+    function rolActual(rol) {
+      return autenticado() && exists(rutaUsuario(request.auth.uid)) && get(rutaUsuario(request.auth.uid)).data.rol == rol;
+    }
+
+    function estudiante() {
+      return rolActual('estudiante');
+    }
+
+    function publicador() {
+      return rolActual('publicador');
+    }
+
+    function administrador() {
+      return rolActual('administrador');
+    }
+
+    function personal() {
+      return publicador() || administrador();
+    }
+
+    function nombreValido(valor) {
+      return valor is string && valor.size() >= 2 && valor.size() <= 80;
+    }
+
+    function enlaceValido(valor) {
+      return valor is string && valor.size() <= 2048 && (valor == '' || valor.matches('^https?://[^\\s]+$'));
+    }
+
+    function elementoListaValido(lista, indice) {
+      return lista.size() > indice ? (lista[indice] is string && lista[indice].size() <= 32) : true;
+    }
+
+    function listaTextoValida(lista, minimo, maximo) {
+      return lista is list
+        && lista.size() >= minimo && lista.size() <= maximo
+        && elementoListaValido(lista, 0)
+        && elementoListaValido(lista, 1)
+        && elementoListaValido(lista, 2)
+        && elementoListaValido(lista, 3)
+        && elementoListaValido(lista, 4)
+        && elementoListaValido(lista, 5)
+        && elementoListaValido(lista, 6)
+        && elementoListaValido(lista, 7)
+        && elementoListaValido(lista, 8)
+        && elementoListaValido(lista, 9)
+        && elementoListaValido(lista, 10)
+        && elementoListaValido(lista, 11);
+    }
+
+    function perfilValido(datos) {
+      return datos.keys().hasOnly(['biografia', 'habilidades', 'githubUrl', 'portafolioUrl', 'linkedinUrl', 'actualizadoEn'])
+        && datos.keys().hasAll(['biografia', 'habilidades', 'githubUrl', 'portafolioUrl', 'linkedinUrl', 'actualizadoEn'])
+        && datos.biografia is string && datos.biografia.size() <= 420
+        && (datos.biografia.size() == 0 || datos.biografia.size() >= 20)
+        && listaTextoValida(datos.habilidades, 0, 12)
+        && enlaceValido(datos.githubUrl)
+        && enlaceValido(datos.portafolioUrl)
+        && enlaceValido(datos.linkedinUrl)
+        && datos.actualizadoEn == request.time;
+    }
+
+    function proyectoValido(datos) {
+      return datos.keys().hasOnly(['usuarioId', 'titulo', 'descripcion', 'tecnologias', 'repositorioUrl', 'evidenciaUrl', 'creadoEn', 'actualizadoEn'])
+        && datos.keys().hasAll(['usuarioId', 'titulo', 'descripcion', 'tecnologias', 'repositorioUrl', 'evidenciaUrl', 'creadoEn', 'actualizadoEn'])
+        && datos.usuarioId == request.auth.uid
+        && datos.titulo is string && datos.titulo.size() >= 3 && datos.titulo.size() <= 90
+        && datos.descripcion is string && datos.descripcion.size() >= 20 && datos.descripcion.size() <= 700
+        && listaTextoValida(datos.tecnologias, 0, 8)
+        && enlaceValido(datos.repositorioUrl)
+        && enlaceValido(datos.evidenciaUrl)
+        && datos.creadoEn is timestamp && datos.actualizadoEn == request.time;
+    }
+
+    function oportunidadValida(datos) {
+      return datos.keys().hasOnly(['publicadorId', 'nombrePublicador', 'titulo', 'organizacion', 'tipo', 'modalidad', 'descripcion', 'fechaCierre', 'habilidades', 'estado', 'totalPostulaciones', 'creadoEn', 'actualizadoEn'])
+        && datos.keys().hasAll(['publicadorId', 'nombrePublicador', 'titulo', 'organizacion', 'tipo', 'modalidad', 'descripcion', 'fechaCierre', 'habilidades', 'estado', 'totalPostulaciones', 'creadoEn', 'actualizadoEn'])
+        && datos.publicadorId is string
+        && nombreValido(datos.nombrePublicador)
+        && datos.titulo is string && datos.titulo.size() >= 8 && datos.titulo.size() <= 100
+        && datos.organizacion is string && datos.organizacion.size() >= 2 && datos.organizacion.size() <= 100
+        && ['Reto corto', 'Práctica académica', 'Proyecto universitario', 'Voluntariado'].hasAny([datos.tipo])
+        && ['Presencial', 'Híbrido', 'Remoto'].hasAny([datos.modalidad])
+        && datos.descripcion is string && datos.descripcion.size() >= 30 && datos.descripcion.size() <= 2200
+        && datos.fechaCierre is timestamp
+        && listaTextoValida(datos.habilidades, 1, 8)
+        && datos.estado in ['publicada', 'cerrada']
+        && datos.totalPostulaciones is int && datos.totalPostulaciones >= 0
+        && datos.creadoEn is timestamp
+        && datos.actualizadoEn is timestamp;
+    }
+
+    function postulanteValido(datos, uid) {
+      let cuenta = get(rutaUsuario(uid)).data;
+      let perfil = get(rutaPerfil(uid)).data;
+      return datos.keys().hasOnly(['nombre', 'correo', 'biografia', 'habilidades', 'githubUrl', 'portafolioUrl', 'linkedinUrl', 'proyectos'])
+        && datos.keys().hasAll(['nombre', 'correo', 'biografia', 'habilidades', 'githubUrl', 'portafolioUrl', 'linkedinUrl', 'proyectos'])
+        && datos.nombre == cuenta.nombre
+        && datos.correo == request.auth.token.email
+        && datos.biografia == perfil.biografia
+        && datos.habilidades == perfil.habilidades
+        && datos.githubUrl == perfil.githubUrl
+        && datos.portafolioUrl == perfil.portafolioUrl
+        && datos.linkedinUrl == perfil.linkedinUrl
+        && proyectosSnapshotValidos(datos.proyectos)
+        && enlaceValido(datos.githubUrl)
+        && enlaceValido(datos.portafolioUrl)
+        && enlaceValido(datos.linkedinUrl);
+    }
+
+    function proyectoSnapshotValido(proyecto) {
+      return proyecto is map
+        && proyecto.keys().hasOnly(['titulo', 'tecnologias', 'repositorioUrl', 'evidenciaUrl'])
+        && proyecto.keys().hasAll(['titulo', 'tecnologias', 'repositorioUrl', 'evidenciaUrl'])
+        && proyecto.titulo is string && proyecto.titulo.size() >= 3 && proyecto.titulo.size() <= 90
+        && listaTextoValida(proyecto.tecnologias, 0, 8)
+        && enlaceValido(proyecto.repositorioUrl)
+        && enlaceValido(proyecto.evidenciaUrl);
+    }
+
+    function proyectoSnapshotEnIndiceValido(proyectos, indice) {
+      return proyectos.size() > indice ? proyectoSnapshotValido(proyectos[indice]) : true;
+    }
+
+    function proyectosSnapshotValidos(proyectos) {
+      return proyectos is list
+        && proyectos.size() <= 8
+        && proyectoSnapshotEnIndiceValido(proyectos, 0)
+        && proyectoSnapshotEnIndiceValido(proyectos, 1)
+        && proyectoSnapshotEnIndiceValido(proyectos, 2)
+        && proyectoSnapshotEnIndiceValido(proyectos, 3)
+        && proyectoSnapshotEnIndiceValido(proyectos, 4)
+        && proyectoSnapshotEnIndiceValido(proyectos, 5)
+        && proyectoSnapshotEnIndiceValido(proyectos, 6)
+        && proyectoSnapshotEnIndiceValido(proyectos, 7);
+    }
+
+    function oportunidadEnPostulacionValida(datos, oportunidad) {
+      return datos.keys().hasOnly(['titulo', 'organizacion', 'tipo', 'modalidad', 'fechaCierre'])
+        && datos.keys().hasAll(['titulo', 'organizacion', 'tipo', 'modalidad', 'fechaCierre'])
+        && datos.titulo == oportunidad.titulo
+        && datos.organizacion == oportunidad.organizacion
+        && datos.tipo == oportunidad.tipo
+        && datos.modalidad == oportunidad.modalidad
+        && datos.fechaCierre == oportunidad.fechaCierre;
+    }
+
+    function puedeCrearPostulacion(oportunidadId, estudianteId) {
+      let oportunidad = get(rutaOportunidad(oportunidadId)).data;
+      let despues = getAfter(rutaOportunidad(oportunidadId)).data;
+      return estudiante()
+        && estudianteId == request.auth.uid
+        && exists(rutaOportunidad(oportunidadId))
+        && exists(rutaPerfil(estudianteId))
+        && request.resource.data.keys().hasOnly(['estudianteId', 'oportunidadId', 'publicadorId', 'mensaje', 'estado', 'postulante', 'oportunidad', 'creadaEn', 'actualizadaEn'])
+        && request.resource.data.keys().hasAll(['estudianteId', 'oportunidadId', 'publicadorId', 'mensaje', 'estado', 'postulante', 'oportunidad', 'creadaEn', 'actualizadaEn'])
+        && request.resource.data.estudianteId == estudianteId
+        && request.resource.data.oportunidadId == oportunidadId
+        && request.resource.data.publicadorId == oportunidad.publicadorId
+        && request.resource.data.mensaje is string
+        && request.resource.data.mensaje.size() >= 25
+        && request.resource.data.mensaje.size() <= 700
+        && request.resource.data.estado == 'pendiente'
+        && request.resource.data.creadaEn == request.time
+        && request.resource.data.actualizadaEn == request.time
+        && postulanteValido(request.resource.data.postulante, estudianteId)
+        && oportunidadEnPostulacionValida(request.resource.data.oportunidad, oportunidad)
+        && oportunidad.estado == 'publicada'
+        && oportunidad.fechaCierre > request.time
+        && !exists(rutaPostulacion(oportunidadId, estudianteId))
+        && existsAfter(rutaPostulacion(oportunidadId, estudianteId))
+        && despues.totalPostulaciones == oportunidad.totalPostulaciones + 1;
+    }
+
+    function contadorAumentadoConPostulacion(oportunidadId) {
+      return estudiante()
+        && request.resource.data.totalPostulaciones == resource.data.totalPostulaciones + 1
+        && request.resource.data.actualizadoEn == request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['totalPostulaciones', 'actualizadoEn'])
+        && !exists(rutaPostulacion(oportunidadId, request.auth.uid))
+        && existsAfter(rutaPostulacion(oportunidadId, request.auth.uid))
+        && getAfter(rutaPostulacion(oportunidadId, request.auth.uid)).data.estudianteId == request.auth.uid
+        && getAfter(rutaPostulacion(oportunidadId, request.auth.uid)).data.oportunidadId == oportunidadId
+        && getAfter(rutaPostulacion(oportunidadId, request.auth.uid)).data.estado == 'pendiente'
+        && getAfter(rutaPostulacion(oportunidadId, request.auth.uid)).data.publicadorId == resource.data.publicadorId;
+    }
+
+    function edicionDeOportunidad() {
+      return personal()
+        && (administrador() || resource.data.publicadorId == request.auth.uid)
+        && oportunidadValida(request.resource.data)
+        && request.resource.data.publicadorId == resource.data.publicadorId
+        && request.resource.data.nombrePublicador == resource.data.nombrePublicador
+        && request.resource.data.creadoEn == resource.data.creadoEn
+        && request.resource.data.totalPostulaciones == resource.data.totalPostulaciones
+        && request.resource.data.estado == resource.data.estado
+        && request.resource.data.actualizadoEn == request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['titulo', 'organizacion', 'tipo', 'modalidad', 'descripcion', 'fechaCierre', 'habilidades', 'actualizadoEn'])
+        && (request.resource.data.estado != 'publicada' || request.resource.data.fechaCierre > request.time);
+    }
+
+    function cierreDeOportunidad() {
+      return personal()
+        && (administrador() || resource.data.publicadorId == request.auth.uid)
+        && resource.data.estado == 'publicada'
+        && request.resource.data.estado == 'cerrada'
+        && request.resource.data.actualizadoEn == request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'actualizadoEn']);
+    }
+
+    match /usuarios/{uid} {
+      allow get: if autenticado() && request.auth.uid == uid;
+      allow list: if false;
+      allow create: if autenticado()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['nombre', 'rol', 'creadoEn'])
+        && request.resource.data.keys().hasAll(['nombre', 'rol', 'creadoEn'])
+        && nombreValido(request.resource.data.nombre)
+        && request.resource.data.rol == 'estudiante'
+        && request.resource.data.creadoEn == request.time
+        && existsAfter(rutaPerfil(uid));
+      allow update: if estudiante()
+        && request.auth.uid == uid
+        && resource.data.rol == 'estudiante'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nombre'])
+        && nombreValido(request.resource.data.nombre);
+      allow delete: if false;
+    }
+
+    match /perfiles/{uid} {
+      allow get: if autenticado() && request.auth.uid == uid;
+      allow list: if false;
+      allow create: if autenticado()
+        && request.auth.uid == uid
+        && getAfter(rutaUsuario(uid)).data.rol == 'estudiante'
+        && perfilValido(request.resource.data);
+      allow update: if estudiante()
+        && request.auth.uid == uid
+        && perfilValido(request.resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['biografia', 'habilidades', 'githubUrl', 'portafolioUrl', 'linkedinUrl', 'actualizadoEn']);
+      allow delete: if estudiante() && request.auth.uid == uid;
+    }
+
+    match /proyectos/{proyectoId} {
+      allow get, list: if autenticado() && resource.data.usuarioId == request.auth.uid && estudiante();
+      allow create: if estudiante() && proyectoValido(request.resource.data);
+      allow update: if estudiante()
+        && resource.data.usuarioId == request.auth.uid
+        && proyectoValido(request.resource.data)
+        && request.resource.data.creadoEn == resource.data.creadoEn
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['titulo', 'descripcion', 'tecnologias', 'repositorioUrl', 'evidenciaUrl', 'actualizadoEn']);
+      allow delete: if estudiante() && resource.data.usuarioId == request.auth.uid;
+    }
+
+    match /oportunidades/{oportunidadId} {
+      allow get: if resource.data.estado == 'publicada'
+        || (personal() && (administrador() || resource.data.publicadorId == request.auth.uid));
+      allow list: if resource.data.estado == 'publicada'
+        || (personal() && (administrador() || resource.data.publicadorId == request.auth.uid));
+      allow create: if personal()
+        && oportunidadValida(request.resource.data)
+        && request.resource.data.publicadorId == request.auth.uid
+        && request.resource.data.nombrePublicador == get(rutaUsuario(request.auth.uid)).data.nombre
+        && request.resource.data.estado == 'publicada'
+        && request.resource.data.fechaCierre > request.time
+        && request.resource.data.totalPostulaciones == 0
+        && request.resource.data.creadoEn == request.time
+        && request.resource.data.actualizadoEn == request.time;
+      allow update: if edicionDeOportunidad() || cierreDeOportunidad() || contadorAumentadoConPostulacion(oportunidadId);
+      allow delete: if personal()
+        && (administrador() || resource.data.publicadorId == request.auth.uid)
+        && resource.data.totalPostulaciones == 0;
+
+      match /postulaciones/{estudianteId} {
+        allow get: if (estudiante() && request.auth.uid == estudianteId)
+          || administrador()
+          || (publicador() && get(rutaOportunidad(oportunidadId)).data.publicadorId == request.auth.uid);
+        allow list: if administrador()
+          || (estudiante() && resource.data.estudianteId == request.auth.uid)
+          || (publicador() && resource.data.publicadorId == request.auth.uid);
+        allow create: if puedeCrearPostulacion(oportunidadId, estudianteId);
+        allow update: if personal()
+          && (administrador() || resource.data.publicadorId == request.auth.uid)
+          && resource.data.estado == 'pendiente'
+          && request.resource.data.estado in ['aceptada', 'rechazada']
+          && request.resource.data.actualizadaEn == request.time
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'actualizadaEn']);
+        allow delete: if false;
+      }
+    }
+
+    match /{ruta=**}/postulaciones/{estudianteId} {
+      allow list: if administrador()
+        || (estudiante() && resource.data.estudianteId == request.auth.uid)
+        || (publicador() && resource.data.publicadorId == request.auth.uid);
+    }
+
+    match /{documento=**} {
+      allow read, write: if false;
+    }
+  }
+}
