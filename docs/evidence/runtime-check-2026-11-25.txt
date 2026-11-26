@@ -1,0 +1,15 @@
+PHP 8.6.0 (cli) (built: Nov 17 2026 14:21:54) (NTS)
+Copyright © The PHP Group and Contributors
+PHP timezone: UTC
+SQLite: 3.54.1
+PDO SQLite: enabled
+mbstring
+openssl
+pcntl
+PDO
+pdo_sqlite
+session
+sqlite3
+Application timezone after bootstrap: America/Mexico_City
+PHP app date: 2026-11-25
+SQLite local date: 2026-11-25
