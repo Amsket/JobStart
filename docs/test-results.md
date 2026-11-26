@@ -1,31 +1,42 @@
 # Resultados de pruebas
 
-## Entorno verificado
+## Entornos y compatibilidad
 
-- PHP CLI Homebrew 8.6.0; `PDO`, `pdo_sqlite`, SQLite 3.54.1, `mbstring`, `openssl`, `session` y `pcntl` disponibles.
-- Zona de negocio y presentación: `America/Mexico_City`.
-- La suite fuerza `TZ=UTC` en el proceso host; `app/bootstrap.php` fija Mexico City antes de conectar SQLite. La fecha SQL local, la semilla y la fecha PHP coinciden en la prueba.
-- Aplicación de demostración aislada en `127.0.0.1:8001`, con `JOBSTART_DB=/tmp/jobstart-manual-revision2.sqlite`; la suite integrada inicia su propio servidor/archivo temporal.
-- La suite se ejecutó desde este checkout PHP. No se ejecutó en PHP 8.3 ni en otros intérpretes PHP 8.x.
+- Ejecución local reproducida: PHP 8.6.0 de Homebrew, PDO SQLite, mbstring, sesiones y SQLite 3.54.1.
+- Reauditoría independiente reportada por el usuario: ejecución exitosa en PHP 8.3.6. Su registro bruto no está disponible aquí; no se presenta como una reproducción local.
+- Zona de negocio y presentación: America/Mexico_City. La suite inicia con TZ=UTC y confirma las reglas de fecha locales.
+- La aplicación manual usa una base aislada; la suite HTTP crea servidor y base de prueba propios.
 
-## Ejecución automatizada final — 25/11/2026
+## Suite automatizada — 25/11/2026
 
-- PHP lint: nueve archivos (`app`, `public`, `tests`), cero errores. Salida íntegra en [`evidence/php-lint-2026-11-25-remediation.txt`](evidence/php-lint-2026-11-25-remediation.txt).
-- Suite HTTP/SQLite: **155 aprobadas, 0 fallidas**. Salida íntegra en [`evidence/test-run-2026-11-25-remediation.txt`](evidence/test-run-2026-11-25-remediation.txt).
-- `git diff --check`: sin errores en la revisión que precedió la actualización de documentos.
-- Los escenarios comprobaron inicialización/seed limpia, versión de esquema, `PRAGMA integrity_check`, transacción, rollback, migración v1→v2, filtros, autenticación y sesión, CSRF, validaciones y mensajes exactos, valores almacenados, permisos, estados, duplicados, fechas, concurrencia, persistencia tras reiniciar PHP y conversión de timestamp UTC a fecha local.
-- La concurrencia lanzó solicitudes simultáneas desde sesiones separadas; la clave única conservó una solicitud. Los tests comparan filas o valores persistidos para validaciones negativas y fronteras de propiedad.
+Cinco corridas consecutivas en la versión final del código verificado localmente completaron **208 aprobadas, 0 fallidas** cada una. Los registros íntegros están en evidence/test-run-2026-11-25-repeat-1.txt hasta repeat-5.txt.
 
-## Recorridos manuales y vista
+La suite verifica instalación vacía, schema.sql y seed.sql, integridad, transacciones y rollback, migración, autenticación, sesión, CSRF, validaciones y mensajes, valores SQLite, roles, filtros, seguridad, operaciones de portafolio y oportunidades, estados y transiciones, rechazo de oportunidades cerradas o vencidas, aplicaciones duplicadas, concurrencia y persistencia tras reiniciar el servidor.
 
-- Se ejecutaron 12 casos de navegador por la interfaz CUA: 12 aprobados. M-09 a M-12 cubren cuatro negativos. El registro con la plantilla de página 32 está en [`manual-tests-revision-2.md`](manual-tests-revision-2.md).
-- El filtro combinado entregó una sola coincidencia para modalidad híbrida + PHP + práctica + fecha. Se ejecutaron flujos de estudiante, publicador y administrador, incluidos CRUD, decisión y rechazo de acceso cruzado.
-- Después de mover la navegación al breakpoint `lg`, se revisó el catálogo a 1280×900, 768×900 y 390×844 mediante viewport explícito del navegador. `documentElement.scrollWidth` fue 1265, 753 y 375 respectivamente: sin desbordamiento horizontal. La navegación de escritorio apareció a 1280/768; el botón “Menú” y los enlaces en columna aparecieron a 390.
-- Capturas auténticas de 1280×900 y 390×844 se mostraron en la sesión CUA; la de 768 px se obtuvo en el recorrido previo. La herramienta no las exportó al repositorio; no se afirma que existan archivos PNG/JPEG.
+La disponibilidad se comprueba mediante solicitudes HTTP reales. Al iniciar y después de reiniciar el servidor, la suite consulta hasta obtener HTTP 2xx o vencer el límite explícito de diez segundos; en caso de agotar el límite, reporta los intentos, último estado y archivo de registro del servidor. No se usa una espera fija como sustituto de disponibilidad.
 
-## Alcance y límites
+### Pruebas de regresión añadidas
 
-- Los tests son una suite de integración propia; no sustituyen revisión por pares humana, auditoría formal de accesibilidad ni prueba de carga.
-- La auditoría externa nombró PHP 8.3; esa versión no está instalada. La solución de transacción y rollback se ejecutó solo en PHP 8.6.0.
-- El CDN de Tailwind Browser y Google Fonts son necesarios para renderizar la capa visual conectada; dominio, perfiles y postulaciones operan con PHP/PDO/SQLite locales.
-- La verificación de instalación limpia y SQL se ejecutó desde el checkout local; esta copia aún no se publicó en GitHub.
+- Una oportunidad cerrada con fecha futura rechaza una postulación; el mensaje esperado se compara y la fila permanece ausente.
+- El enlace javascript://x/%0aalert(1) se rechaza en perfil de organización; el sitio persistido no cambia.
+- Un estudiante no elimina un proyecto ajeno; se comparan mensaje, propietario, título, resumen y enlace antes/después.
+- Entradas demasiado largas para búsqueda, biografía, habilidades, enlaces, proyectos, organización, publicaciones y carta de interés se rechazan con límites explícitos y sin escrituras parciales.
+- Las validaciones de registro comparan el texto mostrado y la ausencia de la cuenta en SQLite.
+
+### Sensibilidad de la prueba de contraseña
+
+Como prueba controlada, se quitó temporalmente el límite mínimo de contraseña y se ejecutó la suite: **206 aprobadas, 2 fallidas**. Fallaron la comparación del mensaje requerido y la comprobación de que no se creara la cuenta. La regla original se restauró antes de guardar este resultado. El registro de esa ejecución deliberadamente fallida está en evidence/test-run-password-mutation-2026-11-25.txt. No forma parte de las corridas aprobadas.
+
+## Verificación de código y clonación
+
+El lint PHP final se registra en evidence/php-lint-2026-11-25-final.txt. La instalación limpia y la suite ejecutada desde una clonación del branch publicado se documentarán tras la integración; los registros anteriores de 155 checks corresponden a una revisión previa y no sustituyen esa verificación.
+
+## Pruebas manuales y diseño responsive
+
+Se documentan doce recorridos manuales con ID, acción, resultado esperado, resultado obtenido, evidencia y estado; cuatro son casos negativos. Los recorridos incluyen las tres funciones de usuario y sus permisos. La página se midió a 1280×900, 768×900 y 390×844; la anchura de documento fue 1265, 753 y 375 px, respectivamente, sin desbordamiento horizontal.
+
+Las capturas del navegador fueron auténticas y se mostraron durante la revisión visual, pero no se exportaron como archivos de imagen. Por ello, no se afirman archivos PNG/JPEG dentro del repositorio. Tampoco se incluye un registro bruto de PHP 8.3.6; ese resultado se distingue como reporte independiente.
+
+## Límites
+
+La suite es de integración funcional, no prueba de carga ni auditoría formal de accesibilidad. La concurrencia comprueba que una carrera sobre la misma oportunidad mantiene una sola postulación. Tailwind Browser CDN 4.3.5 y Google Fonts necesitan conexión para renderizar la capa visual; la lógica de dominio y persistencia corre localmente.

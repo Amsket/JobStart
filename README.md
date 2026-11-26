@@ -1,97 +1,86 @@
-# JobStart-PHP
+# JobStart
 
-Plataforma universitaria en español para que estudiantes conozcan prácticas, proyectos, servicio social y voluntariado, y para que organizaciones publiquen oportunidades formativas. La aplicación se implementa con PHP nativo, SQLite mediante PDO, HTML5, clases de utilidad Tailwind, CSS propio mínimo y JavaScript nativo.
+Plataforma universitaria en español para conectar estudiantes con prácticas, proyectos, servicio social y voluntariado. La aplicación usa PHP nativo, SQLite mediante PDO, HTML5, clases de utilidad Tailwind CSS, CSS propio mínimo y JavaScript nativo.
 
-## Requisitos verificados
+## Requisitos y versiones verificadas
 
-- PHP 8.x con `PDO`, `pdo_sqlite`, `mbstring` y sesiones.
-- SQLite 3.35 o posterior para que la migración local de esquema pueda quitar la antigua columna de compensación.
-- Navegador con conexión a Internet para cargar Tailwind CSS Browser CDN v4 y la familia Google Font Plus Jakarta Sans, requeridos por la guía académica.
+- PHP 8.3.6: la reauditoría académica independiente reportó una ejecución exitosa. No se recibió su registro de consola y esa versión no está instalada en esta máquina.
+- PHP 8.6.0: verificación local reproducida; PDO SQLite, mbstring, sesiones y demás extensiones requeridas disponibles.
+- SQLite 3.35 o posterior para migrar el esquema histórico, y un navegador con conexión a Internet para los estilos Tailwind y Google Fonts.
+- Tailwind CSS Browser CDN fijado a la versión 4.3.5 y fuente Google Plus Jakarta Sans.
 
-La instalación disponible y ejecutada en esta máquina fue PHP 8.6.0 de Homebrew con PDO SQLite y SQLite 3.54.1. No se encontraron binarios de PHP 8.3, 8.4 o 8.5. Por eso, las pruebas de ejecución descritas en este repositorio confirman PHP 8.6.0; no se afirma que se haya ejecutado la suite en PHP 8.1–8.5 ni en PHP 8.3. El código usa sintaxis disponible desde PHP 8.1, pero esa compatibilidad no se ha verificado ejecutando esos intérpretes.
+La compatibilidad observada se limita a esas dos verificaciones: PHP 8.3.6 está reportado independientemente y PHP 8.6.0 se ejecutó localmente. No se afirma haber probado otras versiones. El código no necesita Node.js, npm, Composer, frameworks, compilación ni dependencias de servidor.
 
-No requiere Node.js, npm, Composer, framework, compilación ni instalación de dependencias de servidor.
+## Instalación e inicio
 
-## Iniciar en el puerto 8001
+Desde la raíz de una clonación limpia, ejecuta:
 
-Desde la raíz del repositorio:
-
-```sh
+\`\`\`sh
 php -S 127.0.0.1:8001 -t public public/router.php
-```
+\`\`\`
 
-Abre <http://127.0.0.1:8001>. En la primera solicitud se crea `storage/jobstart.sqlite`, se aplica [`database/schema.sql`](database/schema.sql) y se cargan los datos ficticios desde [`database/seed.sql`](database/seed.sql). Las bases locales no se versionan.
+Abre http://127.0.0.1:8001. La primera solicitud crea la base SQLite, aplica database/schema.sql y carga database/seed.sql únicamente si la base está vacía. La aplicación no elimina ni reinicia bases con datos existentes.
 
-Si `php` no está en el `PATH` de macOS con Homebrew, utiliza:
+Para aislar la base:
 
-```sh
-/opt/homebrew/bin/php -S 127.0.0.1:8001 -t public public/router.php
-```
+\`\`\`sh
+JOBSTART_DB=/ruta/local/jobstart.sqlite php -S 127.0.0.1:8001 -t public public/router.php
+\`\`\`
 
-Para iniciar con una base independiente:
+Para ejecutar la verificación automatizada:
 
-```sh
-JOBSTART_DB=/tmp/jobstart-clean.sqlite php -S 127.0.0.1:8001 -t public public/router.php
-```
+\`\`\`sh
+env TZ=UTC php tests/integration.php
+find app public tests -name '*.php' -print0 | xargs -0 -n1 php -l
+\`\`\`
 
-Las bases locales con esquema versión 1 se migran automáticamente a versión 2 en la primera solicitud. La migración conserva las oportunidades, agrega tipo y etiquetas tecnológicas, y elimina la columna de compensación.
+La suite crea su propio servidor HTTP y archivos temporales, verifica una respuesta HTTP 2xx al iniciar y tras reiniciar el proceso, y falla explícitamente si el servidor no está listo dentro del límite configurado. No utiliza la base de demostración del puerto 8001.
 
-## Cuentas ficticias de demostración
+## Cuentas ficticias
 
 | Rol | Correo | Contraseña |
 | --- | --- | --- |
-| Estudiante | `ana@jobstart.local` | `Estudiante2026!` |
-| Estudiante | `mateo@jobstart.local` | `Estudiante2026!` |
-| Estudiante | `sofia@jobstart.local` | `Estudiante2026!` |
-| Publicador | `mariana@jobstart.local` | `Empresa2026!` |
-| Publicador | `diego@jobstart.local` | `Empresa2026!` |
-| Administración | `admin@jobstart.local` | `Admin2026Seguro!` |
+| Estudiante | ana@jobstart.local | Estudiante2026! |
+| Estudiante | mateo@jobstart.local | Estudiante2026! |
+| Estudiante | sofia@jobstart.local | Estudiante2026! |
+| Publicador | mariana@jobstart.local | Empresa2026! |
+| Publicador | diego@jobstart.local | Empresa2026! |
+| Administración | admin@jobstart.local | Admin2026Seguro! |
 
-Son cuentas y oportunidades locales ficticias. El registro público solo permite crear cuentas de estudiante; los roles de publicador y administración no se asignan desde formularios públicos.
+Los datos de demostración son sintéticos. El registro público solo crea cuentas estudiantiles; los roles de publicador y administración no pueden elegirse desde el navegador.
 
-## Funcionalidad
+## Funcionalidades
 
-- Estudiantes: registro, inicio y cierre de sesión; edición y eliminación autorizada del perfil; biografía, habilidades, enlaces y proyectos; búsqueda y filtros por modalidad, tecnología, tipo y fecha; envío de interés y seguimiento de estados pendiente, aceptada y rechazada.
-- Publicadores: perfil de organización; creación, edición, cierre y eliminación lógica de oportunidades propias; revisión de perfiles y portafolios; decisión de aceptar o rechazar postulaciones pendientes.
-- Administración: gestión global de oportunidades y postulaciones, conservando su historial.
-- Reglas de dominio: no admite aplicaciones duplicadas ni nuevas solicitudes para oportunidades cerradas o vencidas; las decisiones finales de una postulación no se revierten.
-- Indicador interno: el catálogo muestra cuántas oportunidades abiertas cierran dentro de los próximos siete días. El cálculo se hace sobre SQLite y ayuda a ordenar la atención de fechas próximas.
+- Estudiantes: registro, autenticación, cierre de sesión, perfil editable, biografía, habilidades, enlaces, portafolio con operaciones completas, catálogo y filtros, postulación única y seguimiento de estados pendiente, aceptada y rechazada.
+- Publicadores: perfil de organización, gestión de sus publicaciones, inspección de perfiles y portafolios y decisión sobre postulaciones propias.
+- Administración: gestión global de oportunidades y postulaciones.
+- Reglas: enlaces HTTP/HTTPS validados, fecha y campos validados en el servidor, entradas excesivas rechazadas con mensaje explícito, propiedad comprobada, protección CSRF, transacciones, sin solicitudes duplicadas ni postulaciones para oportunidades cerradas o vencidas.
+- Enriquecimiento propio: una estadística cuenta oportunidades abiertas que cierran hoy o durante los siguientes siete días; se calcula con SQLite.
 
-El producto no incluye contratación, nómina, pagos ni procesamiento de compensaciones.
+No incluye contratación, nómina, salarios ni pagos.
 
-## Persistencia e instalación limpia
+## Presentación y ausencia de API externa
 
-`app/database.php` aplica el archivo de esquema con una transacción SQLite consistente. `app/seed.php` carga el SQL ficticio solo cuando la base no contiene cuentas. Las restricciones de `database/schema.sql` incluyen claves foráneas, roles, estados y una clave única por estudiante y oportunidad.
+La guía académica requiere Tailwind y Google Fonts. La interfaz solicita Tailwind CSS Browser CDN 4.3.5 y Plus Jakarta Sans. El CDN y la fuente solo apoyan la presentación y requieren Internet; cuentas, perfiles, publicaciones y postulaciones se procesan localmente.
 
-Para probar una instalación limpia sin modificar la demostración habitual, define una ruta temporal nueva en `JOBSTART_DB` como en el ejemplo anterior. Para reiniciar una base local existente, primero conserva una copia y después elimina el archivo de SQLite junto con sus archivos `-wal` y `-shm`; al siguiente acceso se aplica el esquema y se cargan los datos demo. No hagas ese reinicio si quieres conservar datos locales.
+No se consume una API externa porque las operaciones centrales no la necesitan. Los enlaces profesionales se capturan manualmente; enviar perfiles o postulaciones a un tercero no aporta una función esencial y expondría datos personales. La estadística calculada desde SQLite satisface el criterio de enriquecimiento sin simular una API.
 
-## Verificación automatizada
+## Resultados y límites de evidencia
 
-```sh
-php tests/integration.php
-find app public tests -name '*.php' -print0 | xargs -0 -n1 php -l
-```
+En PHP 8.6.0 se ejecutaron cinco corridas consecutivas de la suite: 208 aprobadas y cero fallidas en cada corrida. La prueba de sensibilidad a la validación de contraseña quitó temporalmente la regla, produjo dos fallos esperados y se restauró la implementación; después se comprobará nuevamente en una clonación limpia del branch publicado. La reauditoría independiente reportó PHP 8.3.6 exitoso, sin registro bruto disponible en este repositorio.
 
-La suite inicia un servidor PHP temporal en un puerto libre y usa una base SQLite temporal. Comprueba inicialización limpia, esquema, migración, rollback, validaciones y mensajes, persistencia de valores, permisos, filtros, seguridad y concurrencia. No usa la base de demostración del puerto 8001. El resultado más reciente se registra en [`docs/test-results.md`](docs/test-results.md), y las salidas originales están en [`docs/evidence/`](docs/evidence/).
-
-## Uso de Tailwind y ausencia de API
-
-La guía oficial requiere Tailwind y Google Fonts; esta implementación carga Tailwind CSS Browser CDN v4 y Plus Jakarta Sans directamente desde sus fuentes oficiales. No se usa una API externa: el flujo central consiste en cuentas locales, oportunidades, perfiles y postulaciones persistidas en SQLite. Una integración externa no es necesaria para esas operaciones y añadiría credenciales, disponibilidad y transmisión de datos fuera del alcance del MVP. Como enriquecimiento funcional interno, el catálogo calcula las oportunidades que cierran en siete días. El CDN y la fuente son recursos de presentación; no procesan las cuentas ni los datos de postulaciones.
+Se registraron 12 recorridos manuales en el formato de la página 32, incluidos casos negativos. La inspección responsive midió 1280×900, 768×900 y 390×844 sin desbordamiento horizontal. Las capturas de navegador fueron auténticas, pero no están archivadas como archivos de imagen en el repositorio; no se presentan imágenes sustitutas como evidencia.
 
 ## Documentación académica
 
-- [Arquitectura técnica y modelo relacional](docs/architecture.md)
-- [Historias de usuario con criterios de aceptación](docs/user-stories.md)
-- [Matriz de pruebas automatizadas](docs/test-matrix.md)
-- [Pruebas manuales con formato de la página 32](docs/manual-tests-revision-2.md)
-- [Revisión y trazabilidad de la rúbrica oficial](docs/rubric-review.md)
-- [Plantilla de entrega de revisión 2](docs/ENTREGA_REVISION_2.md)
-- [Guion de demostración](docs/demo-guide.md)
-- [Registro real de resolución de defectos](docs/defect-resolution-log.md)
-- [Estado y plan de integración en GitHub](docs/github-integration-plan.md)
-- [Inventario de evidencia de pruebas](docs/evidence/README.md)
-- [Flujo de ramas y PR propuesto](docs/development-workflow.md)
-
-## Limitaciones de evidencia
-
-La aplicación se verificó en PHP 8.6.0 únicamente. Las pruebas visuales se describen en la matriz manual. No se afirma que haya capturas PNG/JPEG archivadas: la interfaz de navegador de esta sesión no permitió exportar las capturas al repositorio. No se publicaron ramas, PR, Issues ni releases de GitHub durante esta remediación.
+- Arquitectura y modelo relacional: docs/architecture.md
+- Historias y criterios de aceptación: docs/user-stories.md
+- Matriz automatizada: docs/test-matrix.md
+- Casos manuales: docs/manual-tests-revision-2.md
+- Trazabilidad oficial: docs/rubric-review.md
+- Plantilla de entrega: docs/ENTREGA_REVISION_2.md
+- Guion de demostración: docs/demo-guide.md
+- Resolución de defectos: docs/defect-resolution-log.md
+- Integración GitHub: docs/github-integration-plan.md
+- Evidencia de pruebas: docs/evidence/README.md
+- Flujo de ramas y PR: docs/development-workflow.md

@@ -2,7 +2,7 @@
 
 ## Resumen
 
-JobStart es una aplicación monolítica renderizada en servidor, implementada con PHP nativo y SQLite mediante PDO. `public/index.php` valida solicitudes y roles, `app/domain.php` concentra validaciones y reglas de negocio, `app/database.php` inicializa y migra el esquema, `app/security.php` gestiona sesión/CSRF/escape/permisos y `app/views.php` genera HTML en español. Las vistas usan clases Tailwind CSS Browser CDN v4, Google Font Plus Jakarta Sans, una hoja CSS pequeña y JavaScript nativo.
+JobStart es una aplicación monolítica renderizada en servidor, implementada con PHP nativo y SQLite mediante PDO. `public/index.php` valida solicitudes y roles, `app/domain.php` concentra validaciones y reglas de negocio, `app/database.php` inicializa y migra el esquema, `app/security.php` gestiona sesión/CSRF/escape/permisos y `app/views.php` genera HTML en español. Las vistas usan clases Tailwind CSS Browser CDN 4.3.5, Google Font Plus Jakarta Sans, una hoja CSS pequeña y JavaScript nativo.
 
 El servidor de desarrollo escucha en `127.0.0.1:8001`. `public/router.php` entrega activos estáticos y envía las demás rutas a `public/index.php`. El código de servidor y los datos SQLite viven fuera de la carpeta pública.
 
@@ -124,8 +124,8 @@ La administración puede gestionar globalmente publicaciones y aplicaciones. Una
 
 ## Dependencias de presentación y API
 
-La guía oficial pide Tailwind y Google Fonts, por lo que el navegador solicita los estilos Tailwind CSS Browser CDN v4 y la fuente Plus Jakarta Sans. Son recursos de presentación. No se llama a una API externa ni se envían perfiles o postulaciones a terceros: el MVP se cubre con reglas locales y SQLite. La justificación y el enriquecimiento funcional interno están en el [README](../README.md) y la [trazabilidad de rúbrica](rubric-review.md).
+La guía oficial pide Tailwind y Google Fonts, por lo que el navegador solicita los estilos Tailwind CSS Browser CDN 4.3.5 y la fuente Plus Jakarta Sans. Son recursos de presentación. No se llama a una API externa ni se envían perfiles o postulaciones a terceros: el MVP se cubre con reglas locales y SQLite. La justificación y el enriquecimiento funcional interno están en el [README](../README.md) y la [trazabilidad de rúbrica](rubric-review.md).
 
 ## Runtime verificado
 
-La app configura `America/Mexico_City` para PHP y `TZ` antes de abrir PDO; SQLite usa `localtime` para las mismas reglas de fecha de negocio. La suite fuerza un host UTC y comprueba que seed, filtro, elegibilidad y estadística siguen usando la fecha local. La suite y la instalación limpia se ejecutaron con PHP 8.6.0 (Homebrew), `pdo_sqlite` y SQLite 3.54.1. No hay resultado de ejecución disponible para PHP 8.3 ni para otros runtimes en esta máquina. La migración requiere SQLite 3.35 o posterior por `ALTER TABLE ... DROP COLUMN`.
+La app configura `America/Mexico_City` para PHP y `TZ` antes de abrir PDO; SQLite usa `localtime` para las mismas reglas de fecha de negocio. La suite fuerza un host UTC y comprueba que seed, filtro, elegibilidad y estadística siguen usando la fecha local. La suite y la instalación limpia se ejecutaron con PHP 8.6.0 (Homebrew), `pdo_sqlite` y SQLite 3.54.1. Una reauditoría académica independiente reportó éxito con PHP 8.3.6, sin registro bruto disponible aquí; esa versión no está instalada localmente. No se afirma ejecución en otros runtimes. La migración requiere SQLite 3.35 o posterior por `ALTER TABLE ... DROP COLUMN`.

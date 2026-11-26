@@ -1,15 +1,21 @@
 # Inventario de evidencia
 
-Los archivos aquí son salidas reales de comandos y pruebas. Los resultados antiguos se conservan para mostrar la ampliación de la suite; la salida `remediation` es la ejecución final actual.
+Los registros de consola se conservan íntegros. Las salidas fallidas por mutación se identifican como tales y no se presentan como ejecuciones válidas de la aplicación.
 
-| Archivo | Qué contiene | Uso |
-| --- | --- | --- |
-| `runtime-check-2026-11-25.txt` | PHP CLI, zona horaria de CLI y app, SQLite y extensiones observadas al finalizar | Limita la afirmación de compatibilidad a los runtimes realmente observados |
-| `php-lint-2026-11-25-remediation.txt` | PHP lint de nueve archivos | Ejecución final posterior al cambio de fechas locales |
-| `test-run-2026-11-25-remediation.txt` | Suite integrada final: 155 aprobadas, 0 fallidas | Resultado autoritativo de pruebas automatizadas actual |
-| `php-lint-2026-11-25.txt` | Salida anterior de lint | Referencia histórica previa al último refuerzo de tests |
-| `test-run-2026-11-25.txt` | Suite anterior: 106 aprobadas, 0 fallidas | Referencia histórica; superada por ejecución final de 155 checks |
+| Archivo | Contenido |
+| --- | --- |
+| runtime-check-2026-11-25.txt | Runtime PHP 8.6.0 y extensiones observadas localmente. |
+| php-lint-2026-11-25-final.txt | Lint de todos los archivos PHP de aplicación y pruebas posterior a la remediación. |
+| test-run-2026-11-25-repeat-1.txt a repeat-5.txt | Cinco corridas consecutivas en PHP 8.6.0; 208 aprobadas y 0 fallidas en cada una. |
+| test-run-2026-11-25-final.txt | Copia del registro completo de la primera corrida aprobada de esta serie. |
+| test-run-password-mutation-2026-11-25.txt | Prueba de sensibilidad: al quitar temporalmente el mínimo de contraseña, fallan el mensaje y la ausencia de fila. El código fue restaurado. |
+| test-run-2026-11-25-remediation.txt | Ejecución histórica anterior de 155 checks; conservada como antecedente, no es el resultado actual. |
+| test-run-clean-checkout-2026-11-25.txt | Clonación limpia anterior con 155 checks; antecedente de una revisión previa. |
+| test-run-develop-checkout-2026-11-25.txt | develop local anterior con 155 checks; antecedente de una revisión previa. |
+| test-run-2026-11-25.txt | Suite histórica con 106 checks, anterior a las remediaciones. |
 
-## Capturas visuales
+La reauditoría académica informó PHP 8.3.6 exitoso, pero no se recibió su registro bruto. Las capturas genuinas de escritorio/móvil se mostraron durante la revisión y no están guardadas como archivos de imagen aquí.
 
-Se capturaron pantallas auténticas del catálogo a 1280×900, 768×900 y 390×844, y del seguimiento de postulaciones después de corregir la fecha local, mediante la sesión de navegador CUA. A 1280/768 px se mostró navegación de escritorio; a 390 px el botón “Menú” y enlaces en columna. Las medidas de documento fueron 1265, 753 y 375 px, sin desbordamiento horizontal. Las capturas se mostraron en la sesión, pero la interfaz no permitió exportarlas al repositorio. No hay imágenes archivadas aquí ni se sustituyen con maquetas.
+## Evidencia manual
+
+El archivo manual-tests-revision-2.md conserva doce recorridos con resultados observados, incluyendo cuatro casos negativos y mediciones responsive. La evidencia de UI se describe mediante las acciones, direcciones locales y observaciones registradas; no se inventan capturas descargables.

@@ -1,67 +1,69 @@
-# Revisión de rúbrica y matriz de trazabilidad
+# Matriz de trazabilidad de la guía oficial
 
-## Fuente y alcance revisados
+## Fuente y alcance
 
-Se revisó la guía oficial de 34 páginas `Final Projects.pdf`: tecnologías y reglas generales en pp. 6–10, ficha de JobStart en pp. 30–31, plantilla de entrega y casos manuales en pp. 32–33. La fuente exige ejecución demostrable, persistencia real y GitHub trazable. La página 6 establece HTML5/Tailwind/Google Fonts con PHP puro 8.x y SQLite/PDO como variante permitida; una API no es obligatoria si el proyecto no la necesita.
+La matriz se basa en Final Projects.pdf, 34 páginas. Se revisaron la tecnología obligatoria (p. 6), criterios de la Revisión 2 (pp. 7–9), ficha de JobStart (pp. 30–31) y plantilla/test manual (pp. 32–33). Esta tabla registra cobertura y evidencia observada; la puntuación final corresponde al docente.
 
-## Requisitos de JobStart — páginas 30–31
+## Stack obligatorio — página 6
 
-| Página | Requisito oficial | Implementación | Evidencia | Estado |
-| --- | --- | --- | --- | --- |
-| 30 | Perfil estudiantil con biografía, tecnologías y enlaces | Perfil propio editable; habilidades y enlaces HTTP/HTTPS; salidas escapadas | Suite 155/0, historias US-E02, casos M-02 | Implementado y verificado localmente |
-| 30 | Proyectos y evidencias | CRUD de portafolio con comprobación de propietario | Suite 155/0, M-03, M-06 | Implementado y verificado |
-| 30 | Catálogo con fecha límite | Catálogo persistente, búsqueda y detalle de convocatoria | Suite 155/0, M-01 | Implementado y verificado |
-| 30 | Filtros por tecnología, tipo y fecha | Filtros combinables por tecnología/habilidad, tipo y cierre máximo; se conserva modalidad | Suite 155/0, URL y resultado de M-01 | Implementado y verificado |
-| 30 | Formulario de interés y estado | Postulación única, estado inicial pendiente y seguimiento; decisiones terminales aceptada/rechazada | Suite 155/0, M-04/M-06/M-07 | Implementado y verificado |
-| 30 | Rol estudiante y publicador/administrador | Registro crea únicamente estudiante; publicador limita gestión a lo propio; admin global | Suite 155/0, M-05–M-07/M-11 | Implementado y verificado |
-| 30 | Integración GitHub opcional; se permiten enlaces manuales | Se guardan enlaces HTTP/HTTPS; no se consulta API de GitHub | README, architecture, criterio API/enriquecimiento | Justificado; enriquecimiento funcional presente |
-| 31 | CRUD autorizado de perfiles y convocatorias; validaciones de enlaces, fechas y duplicados | Perfil y publicación validan; estados terminales; duplicado/cierre/vencimiento rechazados | Suite 155/0; M-09–M-12 | Implementado y probado localmente |
-| 31 | Seguimiento de estudiante; permisos; convocatoria vencida | Mis postulaciones y control de acceso en servidor; vencidas no son públicas ni aceptan interés | Suite 155/0, M-12 | Implementado y probado |
-| 31 | Fuera de alcance: contratos, nómina, scraping y pagos | Sin salario ni términos de contratación; campo de compensación quitado en v2 | Esquema/semilla/migración y revisión de interfaz | Implementado |
-
-## Requisitos comunes de revisión 2 — páginas 7–9
-
-| Página/criterio | Cobertura real | Evidencia | Estado |
+| Requisito | Implementación activa | Evidencia | Estado y límite |
 | --- | --- | --- | --- |
-| p. 7, persistencia SQLite y al menos dos escrituras/una lectura | CRUD, seed y consultas PDO; persistencia al refrescar/reiniciar | Suite, SQL, manual y resultados | Implementado; pendiente publicar el checkout para que el docente lo ejecute desde GitHub |
-| p. 7, flujo central, errores y estados | Recorrido estudiante→oportunidad→postulación→decisión; errores con mensajes y comprobación de datos | Suite y casos manuales | Implementado localmente |
-| p. 8, roles y autorización mutable | Roles, CSRF, propiedad, administrador, sesión y transacciones | Suite; M-06/M-07/M-11 | Implementado localmente |
-| p. 8, API externa o justificar por qué no aplica | No hay API de dominio; una consulta interna cuenta oportunidades que cierran en siete días | README, architecture, test de métrica | Implementado y medible |
-| p. 8, ≥5 pruebas manuales, ≥2 negativas | 12 registradas; cuatro negativas M-09–M-12 ejecutadas | `manual-tests-revision-2.md` | Cumplido localmente; capturas de sesión no archivadas |
-| p. 8, ≥2 PR adicionales integrados en develop, Issues actualizadas y evidencia demo | Ninguna operación remota se ha hecho. Existen PR históricos; los Issues #7/#8/#13 siguen sin actualizar por esta remediación | [Plan de integración](github-integration-plan.md) | Pendiente de autorización remota; no se atribuye crédito antes del merge |
-| p. 9, estadística/enriquecimiento funcional (3 puntos) | Conteo calculado desde SQLite: oportunidades abiertas con cierre entre hoy y siete días, inclusive | Suite con valor persistido en seed y UI; M-01 | Implementado localmente; la evaluación y puntuación corresponden al docente |
+| PHP puro 8.x | Aplicación en PHP nativo | Corrida local PHP 8.6.0; reauditoría independiente reportó PHP 8.3.6 | Cumplido según evidencia disponible; el registro PHP 8.3.6 no fue entregado y no se reproduce localmente |
+| SQLite mediante PDO | Persistencia SQLite con PDO, claves foráneas, constraints y transacciones | Instalación, integridad, rollback y suite | Verificado localmente |
+| HTML5 | Vistas semánticas renderizadas por servidor | Recorridos de páginas y código HTML | Verificado en navegador |
+| Tailwind utility classes | Clases Tailwind Browser CDN fijadas exactamente en 4.3.5 | URL versionada consultada y vistas observadas | Cumplido; el recurso necesita Internet |
+| CSS propio mínimo | Reglas globales y navegación adaptable | public/assets/app.css | Cumplido |
+| Google Fonts | Plus Jakarta Sans | Enlace a Google Fonts en la vista | Cumplido cuando hay conexión |
+| JavaScript nativo | Menú adaptable, confirmaciones y contadores; sin framework | public/assets/app.js | Cumplido |
+| Dependencias prohibidas | Sin Node.js activo, npm, Composer, framework o build tool en PHP | Árbol final del branch PHP tras publicación y prueba desde clon | Pendiente de confirmar en GitHub hasta finalizar PR/clonación limpia |
 
-## Revisión 2 — 35 puntos, estado de evidencia
+## Requisitos funcionales — páginas 30–31
 
-| Criterio oficial | Valor | Evidencia local | Estado académico |
-| --- | ---: | --- | --- |
-| Persistencia y operaciones de datos | 10 | Esquema, seed, migración, transacciones, integridad, suite | Implementado; no publicado para evaluación aún |
-| Flujo central de negocio | 10 | Cuenta, perfil, portafolio, filtros, interés, estados, publicador y admin | Implementado; suite y recorridos reales |
-| Validación, errores y permisos básicos | 6 | Mensajes exactos, datos posteriores, propiedad, fechas, transición y CSRF | Implementado; suite y cuatro negativos manuales |
-| API externa o enriquecimiento funcional propio | 3 | Conteo de cierres próximos de SQLite | Implementado; test reproducible |
-| Pruebas, Issues y documentación técnica | 3 | 155 checks automatizados, 12 casos manuales, plantilla y docs | Parcial: Issues aún no se actualizaron; capturas visuales mostradas pero no archivadas |
-| PR y participación colaborativa | 3 | Plan exacto; no hay PR remoto de esta remediación ni review humano independiente | Pendiente; registros no inventados |
+| Página | Requisito | Implementación | Evidencia | Estado |
+| --- | --- | --- | --- | --- |
+| 30 | Perfil estudiantil editable con biografía, habilidades y enlaces | Perfil propio, validación HTTP/HTTPS y escape de salida | Suite, US-E02 y manual M-02 | Implementado; base local comparada |
+| 30 | Portafolio con proyectos y evidencia | CRUD con propiedad verificada | Suite, US-E04, M-03 y M-06 | Implementado; se prueba intento de borrar proyecto ajeno |
+| 30 | Catálogo, búsqueda y fecha límite | Catálogo SQL con detalle | Suite y M-01 | Implementado |
+| 30 | Filtros por tecnología/habilidad, tipo y fecha | Filtros combinables con modalidad | Suite, URL y resultado M-01 | Implementado |
+| 30 | Solicitud y seguimiento de estado | Estado inicial pendiente, estados terminales aceptado/rechazado, sin duplicados | Suite, M-04, M-06 y M-07 | Implementado |
+| 30–31 | Perfiles y capacidades de estudiante, publicador y administración | Registro solo de estudiante; publicador limitado a lo propio; administración global | Suite y recorridos de los tres roles | Implementado |
+| 31 | Validación de URL, fecha y duplicado | Límites, URL HTTP/HTTPS, fecha y unicidad | Suite y casos negativos M-09–M-12 | Implementado |
+| 31 | Rechazo de oportunidad vencida o cerrada | No acepta solicitudes si la fecha ya venció o el estado está cerrado | Casos de vencida y cerrada con cierre futuro | Implementado |
+| 31 | Funciones fuera de alcance | No hay contratación, nómina, scraping, pagos ni salario | Modelo, formulario y validación de migración | Implementado |
 
-Esto es una matriz de cobertura, no una calificación. No se afirma cumplimiento total ni se infiere puntaje sin publicación/evaluación.
+## Criterios de evaluación — páginas 7–9
+
+| Página / criterio | Cobertura observada | Evidencia | Estado académico |
+| --- | --- | --- | --- |
+| p. 7: persistencia SQLite, lecturas y escrituras | Esquema, seed, CRUD, consultas PDO, reinicio y clonación | Suite de integración y SQL canónico | Verificado localmente; clon del branch publicado se reportará por separado |
+| p. 7: flujo principal, errores y estados | Registro, perfil, oportunidad, postulación, decisión y seguimiento | Suite que compara mensajes y SQLite; manuales | Verificado localmente |
+| p. 8: roles y autorización | Roles, CSRF, propiedad, privilegio fijo y transacción | Suite y negativas de acceso cruzado | Verificado localmente |
+| p. 8: API o justificación | No se integra una API de dominio; se justifica en README | Datos locales y no transmisión de perfiles | Cumplido mediante justificación |
+| p. 8: mínimo de pruebas manuales y casos negativos | 12 casos registrados; 4 negativos | Formato de página 32 | Registrados; evidencia visual no archivada |
+| p. 8: PR adicionales, Issues y colaboración | PR de PHP y estado de Issues se actualizarán en GitHub después de la verificación | Pull requests e Issues enlazados en la entrega final | Pendiente hasta que los PR y comentarios existan |
+| p. 9: estadística/enriquecimiento | Conteo interno de oportunidades abiertas que cierran hoy–7 días | Consulta SQLite, UI y check automatizado | Implementado y reproducible |
+
+## Registro de prueba
+
+En PHP 8.6.0 local se ejecutaron cinco corridas consecutivas con 208 aprobadas y 0 fallidas. Al quitar temporalmente la validación mínima de contraseña, dos checks fallaron como se esperaba; la regla fue restaurada. El usuario reportó que la reauditoría independiente logró PHP 8.3.6, sin registro bruto adjunto. Los detalles y archivos están en docs/test-results.md.
 
 ## Entregables académicos — páginas 32–33
 
-- Plantilla de entrega completada con los nueve apartados: [`ENTREGA_REVISION_2.md`](ENTREGA_REVISION_2.md).
-- Historias con criterios de aceptación: [`user-stories.md`](user-stories.md).
-- Matriz manual con las columnas ID / Acción / Resultado esperado / Resultado obtenido / Evidencia / Estado: [`manual-tests-revision-2.md`](manual-tests-revision-2.md).
-- Instalación, esquema, seed y demo: README, architecture y [`demo-guide.md`](demo-guide.md).
-- Registro de defectos: [`defect-resolution-log.md`](defect-resolution-log.md).
-- Evidencia no visual: `docs/evidence/`. Capturas visuales genuinas mostradas en sesión, no archivadas al repositorio.
+- Plantilla completada: docs/ENTREGA_REVISION_2.md.
+- Historias con criterios de aceptación: docs/user-stories.md.
+- Manual de doce casos con seis columnas: docs/manual-tests-revision-2.md.
+- Arquitectura, modelo SQL, guía de instalación y demostración: README.md, docs/architecture.md y docs/demo-guide.md.
+- Registro de defectos, Issue/PR y evidencia: docs/defect-resolution-log.md, docs/github-integration-plan.md y docs/evidence/.
+- Evidencia ausente declarada: las capturas de navegador desktop/móvil fueron vistas, pero no hay archivos de imagen en este checkout; no hay log bruto PHP 8.3.6; no hay registro de revisión humana de esta migración.
 
-## Requisitos no confirmados o incompletos
+## Requisitos sin evidencia confirmable
 
-- Runtime: solo se ejecutó PHP 8.6.0. El error original reportado en PHP 8.3 no se reprodujo en 8.3, porque ese binario no está instalado.
-- Responsive: viewport 1280×900, 768×900 y 390×844, sin desbordamiento medido; M-08 aprobado. Las capturas no se archivaron.
-- Screenshots: CUA capturó imágenes auténticas y las mostró, pero la exportación no estaba permitida; `docs/evidence/` no contiene imágenes.
-- GitHub: la nueva rama y los dos PR requeridos no se publicaron; Issues existentes no se actualizaron. Se requiere autorización.
-- Participación: GitHub refleja un proyecto individual; no hay revisión humana independiente de esta remediación. La matrícula del titular sigue por completar.
-- Tag final: el original ya tiene `v1.0.0` en su master histórico. No se mueve ni se sobrescribe. Si la migración se integra allí, release final requiere decidir una nueva versión (por ejemplo `v2.0.0`) o acordar con el curso otro repositorio/etiqueta; la guía final pide `release/1.0.0` y `v1.0.0`.
+- La independencia de una revisión humana y participación de otra persona no pueden declararse sin registros auténticos. No se inventarán revisores, matrícula o coautores.
+- La reauditoría PHP 8.3.6 se informa separada de la verificación local en PHP 8.6.0.
+- Capturas de escritorio y móvil genuinas no quedaron archivadas; se identifica la carencia.
+- Revisión de PR, integración remota, Issues y clean clone permanecen pendientes hasta que sus enlaces y resultados reales estén disponibles.
+- La resolución del tag para la revisión final queda pendiente con el profesor. El tag histórico v1.0.0 no se moverá ni sustituirá.
 
-## Justificación de ausencia de API
+## Justificación de ausencia de API externa
 
-La página 30 marca GitHub API como opcional, y pp. 6/8 permiten no consumir API si no aplica o justificarlo. Las operaciones centrales son locales; enviar perfiles, enlaces de estudiantes o postulaciones a un servicio externo no agrega una función necesaria y expondría datos personales. Las URLs se ingresan manualmente. Para el criterio de tres puntos de p. 9, se implementó un enriquecimiento propio real: conteo SQL de oportunidades abiertas con fecha de cierre entre hoy y los siguientes siete días, inclusive. No se simula una API.
+La guía hace opcional una API en la ficha del proyecto y permite justificar su ausencia en los criterios. El flujo principal necesita una base local, cuentas, convocatorias, perfiles y postulaciones. Las organizaciones y estudiantes proporcionan manualmente sus enlaces públicos. Una API externa no añadiría una función central y enviaría datos personales fuera del sistema. Como enriquecimiento real, un agregado SQL cuenta oportunidades abiertas que cierran durante los próximos siete días, inclusivo. No se simula una API.
