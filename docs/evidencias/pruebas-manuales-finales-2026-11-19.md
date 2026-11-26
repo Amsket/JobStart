@@ -1,5 +1,7 @@
 # Evidencia manual en navegador — 19 nov 2026
 
+> Evidencia histórica de la aplicación Node.js/SQLite antes de la migración. Estos resultados y capturas no verifican la rama Firebase. La matriz actual está en [../PRUEBAS.md](../PRUEBAS.md).
+
 Las comprobaciones de flujo se realizaron en Google Chrome contra servidores locales y bases SQLite aisladas en `/tmp`. Se usaron únicamente las cuentas semilla y contenido sintético. Las capturas son evidencia del estado observado, no de una evaluación del curso.
 
 | Caso | Resultado observado | Evidencia | Alcance |

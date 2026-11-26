@@ -1,125 +1,100 @@
 # Entrega de revisión 1
 
 **Proyecto:** JobStart<br>
-**Equipo e integrantes:** Proyecto individual (1 integrante); nombre y matrícula: —<br>
-**Revisión/fecha:** Semana 1 – 19 nov 2026<br>
+**Equipo e integrantes:** Proyecto individual, 1 integrante; nombre y matrícula: —<br>
+**Revisión/fecha:** Semana 1 – 19 nov 2026 (evaluación realizada; resultado informado: 0/25)<br>
 **Repositorio GitHub:** [Amsket/JobStart](https://github.com/Amsket/JobStart)<br>
-**Rama de integración:** develop
+**Rama de integración de esa entrega:** `develop`<br>
+**Demostración:** No se publicó una URL pública.
+
+> Este documento conserva el estado de la primera entrega y las notas de migración disponibles al prepararlo el 19 de noviembre de 2026. Para el estado Firebase actualizado, consulta [Entrega de revisión 2](ENTREGA_REVISION_2.md) y [PRUEBAS](PRUEBAS.md).
 
 ## 1. Proyecto, equipo, fecha y repositorio
 
-Proyecto individual; nombre y matrícula: —. La aplicación se ejecuta localmente; no hay demo pública.
+JobStart es un proyecto individual. El resultado de la primera evaluación fue 0/25; se informó que el uso de Node.js causó el incumplimiento tecnológico. El documento original de la rúbrica no está disponible en el repositorio ni en la ruta de Descargas revisada, así que falta verificar el criterio exacto con el instructor.
 
 ## 2. Objetivo de esta entrega
 
-Presentar el MVP local: catálogo de oportunidades académicas breves, perfiles y proyectos estudiantiles, junto con el modelo de datos, las pruebas y una guía de demostración.
+La primera entrega presentó el MVP de catálogo, perfiles, proyectos y postulaciones. El resultado no acreditó la evaluación. La rama actual `feature/firebase-migration` reemplaza la arquitectura Node.js/SQLite por el stack Firebase indicado, pero todavía no se ha ejecutado con un proyecto Firebase real.
 
 ## 3. Funcionalidades implementadas
 
-Las historias están en [HISTORIAS_USUARIO.md](HISTORIAS_USUARIO.md). Las funciones de la tabla ya estaban en el commit base; no se crearon ramas o PR retroactivos para ellas.
+La tabla distingue las funciones que tenía la versión evaluada de la migración que ahora está en curso. Los PR posteriores no se presentan como si hubieran desarrollado funcionalidades preexistentes.
 
 | Historia/Issue | Qué hace | Responsable | Rama feature | PR | Estado |
 | --- | --- | --- | --- | --- | --- |
-| HU-01 | Catálogo público de oportunidades abiertas con organización, tipo, modalidad y fecha de cierre. | — (responsable único) | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
-| HU-02 | Búsqueda por tecnología o habilidad y filtros por tipo y fecha. | — (responsable único) | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
-| HU-03 [#2](https://github.com/Amsket/JobStart/issues/2) | Perfil estudiantil con biografía, habilidades y enlaces, editable por su titular. | — (responsable único) | No separada; commit inicial local | [PR #1](https://github.com/Amsket/JobStart/pull/1) (test T-13 y evidencia; funcionalidad en commit base) | Implementada localmente; T-13 cubre aislamiento entre cuentas |
-| HU-04 | Alta, edición y eliminación de proyectos propios con enlaces validados. | — (responsable único) | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
-| HU-05 | Postulación con mensaje, estado pendiente y control de duplicados. | — (responsable único) | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
-| HU-06 | Consulta del estado de postulaciones del estudiante. | — (responsable único) | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
-| HU-07 | Creación y actualización de oportunidades por su publicador. | — (responsable único) | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
-| HU-08 | Cierre de convocatorias y aceptación o rechazo de postulaciones. | — (responsable único) | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
-| HU-09 | Administración de convocatorias por el rol administrador. | — (responsable único) | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
+| HU-01 [#3](https://github.com/Amsket/JobStart/issues/3) | Catálogo de oportunidades con fecha de cierre. | — | Código en versión inicial; migrado en `feature/firebase-migration` | PR #1 documentó evidencia, no implementó esta función | Histórica en v1.0.0; Firebase pendiente de prueba |
+| HU-02 [#8](https://github.com/Amsket/JobStart/issues/8) | Búsqueda por texto/habilidad y filtros. | — | Código en versión inicial; migrado en `feature/firebase-migration` | Sin PR histórico de implementación | Código migrado; consulta pendiente de validar |
+| HU-03 [#2](https://github.com/Amsket/JobStart/issues/2) | Perfil con biografía, habilidades y enlaces. | — | Código en versión inicial; migrado en `feature/firebase-migration` | PR #1 añadió prueba/evidencia | Código migrado; Firebase pendiente |
+| HU-04 [#9](https://github.com/Amsket/JobStart/issues/9) | Proyectos con enlaces y evidencia. | — | Código en versión inicial; migrado en `feature/firebase-migration` | Sin PR histórico de implementación | Código migrado; Firebase pendiente |
+| HU-05 [#11](https://github.com/Amsket/JobStart/issues/11) | Envío de interés y prevención de duplicados. | — | Código en versión inicial; migrado en `feature/firebase-migration` | Sin PR histórico de implementación | Regla y lote escritos; prueba pendiente |
+| HU-06 [#5](https://github.com/Amsket/JobStart/issues/5) | Seguimiento de estados. | — | Código en versión inicial; migrado en `feature/firebase-migration` | PR #15 reunió evidencia posterior | Firebase pendiente |
+| HU-07 [#4](https://github.com/Amsket/JobStart/issues/4) | Gestión de oportunidades del publicador. | — | Código en versión inicial; migrado en `feature/firebase-migration` | Sin PR histórico de implementación | Código migrado; Firebase pendiente |
+| HU-08 [#6](https://github.com/Amsket/JobStart/issues/6) | Cierre y resolución de postulaciones. | — | Código en versión inicial; migrado en `feature/firebase-migration` | PR #14 añadió cobertura posterior | Firebase pendiente |
+| HU-09 [#12](https://github.com/Amsket/JobStart/issues/12) | Gestión administrativa. | — | Código en versión inicial; migrado en `feature/firebase-migration` | PR #14 añadió cobertura posterior | Reglas escritas; permisos Firebase pendientes |
 
 ## 4. Instrucciones para ejecutar
 
-Se requiere Node.js 22.5 o posterior y npm 10 o posterior. Desde la carpeta del proyecto:
+Para la versión migrada:
 
-1. Instalar dependencias:
+1. Sigue los pasos de [FIREBASE_SETUP.md](FIREBASE_SETUP.md) para crear/configurar Authentication y Firestore.
+2. Copia la configuración pública de Web App a `public/assets/firebase-config.js`.
+3. Publica las reglas y crea los índices desde Firebase Console.
+4. Desde la raíz ejecuta `python3 -m http.server 8000 --bind 127.0.0.1 --directory public`.
+5. Abre `http://127.0.0.1:8000`.
 
-       npm install
-
-2. Compilar los estilos:
-
-       npm run css
-
-3. Iniciar el servidor:
-
-       npm start
-
-4. Abrir http://127.0.0.1:3000.
-
-La base local se crea en data/jobstart.sqlite usando database/schema.sql y database/seed.sql en la primera ejecución. Las cuentas de demostración están en [README.md](../README.md). La guía completa de ejecución está también en ese archivo.
+No hacen falta Node.js, npm ni compilación. La rama todavía no se ha probado con Firebase.
 
 ## 5. Modelo de datos y cambios en esta revisión
 
-El modelo relacional usa SQLite para usuarios, perfiles, habilidades, proyectos, oportunidades, habilidades requeridas y postulaciones. Incluye restricciones de unicidad, relaciones y reglas de borrado descritas en [MODELO_DATOS.md](MODELO_DATOS.md). La base local data/jobstart.sqlite se excluye de Git.
-
-En esta revisión se agregaron capturas de recorrido, una plantilla de entrega y un comando reproducible para capturar las pantallas. No se modificó el comportamiento de la aplicación.
+El modelo propuesto para la migración está en [MODELO_DATOS.md](MODELO_DATOS.md). Firestore usa Authentication UID, colecciones de usuarios, perfiles, proyectos y oportunidades, y postulaciones bajo la oportunidad. El modelo todavía no está publicado en un proyecto real. Los archivos SQLite locales de la versión anterior se archivaron intactos fuera del repositorio; su contenido no se consultó ni migró.
 
 ## 6. Evidencia de pruebas
 
-La matriz T-01 a T-16 está en [PRUEBAS.md](PRUEBAS.md). La salida actual está en [pruebas-16-2026-11-19.txt](evidencias/pruebas-16-2026-11-19.txt). Las acciones browser verificadas y sus límites están en [pruebas-manuales-finales-2026-11-19.md](evidencias/pruebas-manuales-finales-2026-11-19.md).
+La evaluación original y sus pruebas corresponden a la arquitectura anterior. Sus salidas y capturas se preservan como historial. La matriz Firebase actual está en [PRUEBAS.md](PRUEBAS.md); todas sus pruebas siguen pendientes de configuración.
 
-| ID | Acción | Resultado esperado | Resultado | Evidencia |
-| --- | --- | --- | --- | --- |
-| T-01 | Abrir el catálogo público. | Se muestran oportunidades abiertas de la semilla. | Aprobada | [Catálogo](evidencias/01-catalogo.png) · [salida de pruebas](evidencias/pruebas-16-2026-11-19.txt) |
-| T-02 | Registrar una cuenta y guardar el perfil. | El perfil conserva los cambios al volver a consultarlo. | Aprobada | [Vista de perfil](evidencias/04-perfil.png) · [salida de pruebas](evidencias/pruebas-16-2026-11-19.txt) |
-| T-03 | Crear, editar y eliminar un proyecto propio. | El proyecto refleja los cambios y desaparece al eliminarlo. | Aprobada | [Vista de proyectos](evidencias/04-perfil.png) · [salida de pruebas](evidencias/pruebas-16-2026-11-19.txt) |
-| T-04 | Intentar publicar una oportunidad con una cuenta de estudiante. | La operación se rechaza con permiso denegado. | Aprobada | [salida de pruebas](evidencias/pruebas-16-2026-11-19.txt); prueba automatizada de API |
-| T-05 | Postular dos veces a la misma oportunidad. | La primera queda pendiente y la segunda se rechaza. | Aprobada | [salida de pruebas](evidencias/pruebas-16-2026-11-19.txt); prueba automatizada y captura de interfaz |
-| T-06 | Postular a una oportunidad vencida. | La operación se rechaza y no crea una fila. | Aprobada en API | [salida de pruebas](evidencias/pruebas-16-2026-11-19.txt) |
-| T-07 | Crear y editar una oportunidad como su publicador. | Los cambios quedan guardados. | Aprobada | [salida de pruebas](evidencias/pruebas-16-2026-11-19.txt); prueba automatizada de API |
-| T-08 | Editar una oportunidad de otra persona. | La operación se rechaza con permiso denegado. | Aprobada en API | [salida de pruebas](evidencias/pruebas-16-2026-11-19.txt) |
-| T-09 | Cambiar una postulación pendiente a aceptada. | El estado actualizado se conserva en SQLite. | Aprobada en API y browser | [panel](evidencias/15-panel-estados-resueltos.png) · [estados](evidencias/16-seguimiento-tres-estados.png) · [salida de pruebas](evidencias/pruebas-16-2026-11-19.txt) |
-| T-10 | Crear una convocatoria con una fecha imposible. | La fecha se rechaza con un mensaje de validación. | Aprobada | [salida de pruebas](evidencias/pruebas-16-2026-11-19.txt) |
-| T-11 | Enviar un cambio sin token CSRF. | El servidor rechaza la petición. | Aprobada | [salida de pruebas](evidencias/pruebas-16-2026-11-19.txt) |
-| T-12 | Borrar los datos del perfil propio. | Se eliminan el perfil, las habilidades y los proyectos; la cuenta permanece. | Aprobada | [salida de pruebas](evidencias/pruebas-16-2026-11-19.txt) |
-| T-13 | Manipular el ID de destino en la edición de perfil desde una segunda sesión. | El perfil ajeno permanece intacto; la sesión edita solo el propio. | Aprobada en API | [Salida de 16 pruebas](evidencias/pruebas-16-2026-11-19.txt) |
-| T-14 | El publicador rechaza una postulación pendiente. | El estudiante consulta el estado rechazado. | Aprobada en API y flujo browser. | [Salida de 16 pruebas](evidencias/pruebas-16-2026-11-19.txt) · [Panel](evidencias/15-panel-estados-resueltos.png) · [seguimiento](evidencias/16-seguimiento-tres-estados.png) |
-| T-15 | Guardar una URL de perfil con esquema javascript:. | El servidor la rechaza con HTTP 400 y mensaje de validación. | Aprobada en API y browser. | [Salida de 16 pruebas](evidencias/pruebas-16-2026-11-19.txt) · [captura](evidencias/17-url-invalida-rechazada.png) |
-| T-16 | Administrador edita convocatoria de otro publicador. | El cambio se guarda con rol administrador. | Aprobada en API. | [Salida de 16 pruebas](evidencias/pruebas-16-2026-11-19.txt) |
+| ID | Acción | Resultado esperado | Resultado actual | Evidencia | Estado |
+| --- | --- | --- | --- | --- | --- |
+| H-01 | Abrir catálogo y detalle. | Ver oportunidades y fecha de cierre. | Capturado en la versión anterior. | [Catálogo](evidencias/01-catalogo.png), [detalle](evidencias/03-detalle.png) | Histórico v1.0.0 |
+| H-02 | Buscar por JavaScript. | Resultados coincidentes. | Capturado en la versión anterior. | [Búsqueda](evidencias/02-busqueda.png) | Histórico v1.0.0 |
+| H-03 | Abrir perfil de estudiante. | Ver biografía, habilidades y proyectos. | Capturado en la versión anterior. | [Perfil](evidencias/04-perfil.png) | Histórico v1.0.0 |
+| F-01 | Registrar en Authentication y leer/escribir Firestore. | Registro y persistencia reales. | No ejecutada. | [Matriz Firebase](PRUEBAS.md) | Pendiente |
+| F-10 | Intentar modificar una oportunidad ajena. | La regla bloquea la escritura directa. | No ejecutada. | [Matriz Firebase](PRUEBAS.md) | Pendiente |
+| F-13 | Intentar postular a oportunidad vencida. | La regla compara contra `request.time` y rechaza. | No ejecutada. | [Matriz Firebase](PRUEBAS.md) | Pendiente |
 
-### Capturas del recorrido
+### Capturas históricas del recorrido v1.0.0
 
-#### Catálogo
+![Catálogo anterior a la migración](evidencias/01-catalogo.png)
 
-![Catálogo de oportunidades](evidencias/01-catalogo.png)
+![Búsqueda anterior a la migración](evidencias/02-busqueda.png)
 
-#### Búsqueda por JavaScript
+![Detalle anterior a la migración](evidencias/03-detalle.png)
 
-![Catálogo filtrado por JavaScript](evidencias/02-busqueda.png)
-
-#### Detalle de oportunidad
-
-![Detalle de una oportunidad](evidencias/03-detalle.png)
-
-#### Perfil de estudiante
-
-![Perfil del estudiante de demostración](evidencias/04-perfil.png)
+![Perfil anterior a la migración](evidencias/04-perfil.png)
 
 ## 7. GitHub: commits, PR, issues y release
 
-- Commit base: [5160bb1](https://github.com/Amsket/JobStart/commit/5160bb1).
-- Automatización: [48e3733](https://github.com/Amsket/JobStart/commit/48e3733). Capturas: [1e7c093](https://github.com/Amsket/JobStart/commit/1e7c093).
-- Documento de entrega: [f93828f](https://github.com/Amsket/JobStart/commit/f93828f).
-- PR hacia develop: [#1](https://github.com/Amsket/JobStart/pull/1) (integrado); [#14](https://github.com/Amsket/JobStart/pull/14) agrega cobertura automatizada; [#15](https://github.com/Amsket/JobStart/pull/15) organiza evidencia final. No se atribuye aprobación humana.
-- Issues HU: [#2](https://github.com/Amsket/JobStart/issues/2), [#3](https://github.com/Amsket/JobStart/issues/3), [#4](https://github.com/Amsket/JobStart/issues/4), [#5](https://github.com/Amsket/JobStart/issues/5), [#6](https://github.com/Amsket/JobStart/issues/6), [#8](https://github.com/Amsket/JobStart/issues/8), [#9](https://github.com/Amsket/JobStart/issues/9), [#11](https://github.com/Amsket/JobStart/issues/11), [#12](https://github.com/Amsket/JobStart/issues/12).
-- [Release v1.0.0](https://github.com/Amsket/JobStart/releases/tag/v1.0.0) publicado después de verificaciones técnicas; no implica evaluación docente ni aprobación del stack por el instructor.
+- Repositorio: [Amsket/JobStart](https://github.com/Amsket/JobStart).
+- Commit base histórico: [5160bb1](https://github.com/Amsket/JobStart/commit/5160bb1).
+- PR histórico de evidencia: [#1](https://github.com/Amsket/JobStart/pull/1), integrado en `develop`.
+- PRs posteriores de pruebas/evidencia: [#14](https://github.com/Amsket/JobStart/pull/14) y [#15](https://github.com/Amsket/JobStart/pull/15), integrados en `develop`.
+- Release histórico [v1.0.0](https://github.com/Amsket/JobStart/releases/tag/v1.0.0), basado en Node.js/SQLite.
+- Las Issues HU están enlazadas en la sección 3. La rama `feature/firebase-migration` aún no tiene commit ni PR publicado.
 
 ## 8. Problemas conocidos, pendientes y riesgos
 
-- El release v1.0.0 está publicado; los PR #1, #14 y #15 están integrados en `develop`, y #16 y #17 completaron el release y su sincronización. No hubo aprobación humana de pares.
-- Las 16 pruebas automatizadas y las capturas tienen sus límites descritos en la matriz; una captura no sustituye una prueba de API.
-- La implementación usa JavaScript de navegador, Node.js HTTP integrado y SQLite; la guía solo enumera PHP + SQLite, JavaScript + Firebase o PHP + SQLite + API externa. No usa Express, pero el stack Node.js + SQLite no está entre las opciones indicadas.
-- Node.js puede mostrar un aviso ExperimentalWarning para node:sqlite. Las sesiones son en memoria y se pierden al reiniciar el servidor.
-- Antes de publicar en Internet hacen falta HTTPS, almacenamiento de sesiones compartido, recuperación de contraseña y una política de privacidad.
+- La primera evaluación recibió 0/25; el motivo informado fue Node.js.
+- La rúbrica PDF original no está disponible; hay que confirmar el criterio oficial con el instructor.
+- Firebase aún no está configurado. Las reglas e índices escritos no se han publicado ni probado.
+- Las capturas y resultados anteriores no son evidencia de esta migración.
+- El tag `v1.0.0` permanece en la versión anterior. La migración no se integró ni liberó.
 
 ## 9. Participación por integrante
 
-| Integrante | Actividades realizadas | Evidencia/commits |
+| Integrante | Participación | Evidencia |
 | --- | --- | --- |
-| — (responsable único; matrícula —) | Trabajo individual verificable en el historial disponible; no se atribuye retrospectivamente autoría de commits sin datos de autor confirmados. | [Commit base](https://github.com/Amsket/JobStart/commit/5160bb1) · [PR #1](https://github.com/Amsket/JobStart/pull/1) · [PR #14](https://github.com/Amsket/JobStart/pull/14) · [PR #15](https://github.com/Amsket/JobStart/pull/15) · [PR #16](https://github.com/Amsket/JobStart/pull/16) |
+| — (proyecto individual; matrícula —) | La migración se preparó con asistencia de IA. No se atribuyen contribuciones individuales a commits anteriores sin evidencia de autoría. | [Historial de `develop`](https://github.com/Amsket/JobStart/commits/develop); PR históricos listados arriba. |
 
 ## 10. Guion de demostración
 
-Seguir el [Guion de demostración](GUIA_DEMO.md), con una duración sugerida de 8 a 10 minutos. Incluye el catálogo, una búsqueda por JavaScript, el perfil estudiantil, postulaciones, el panel de publicación y las validaciones.
+El [guion](GUIA_DEMO.md) propone un recorrido de 8 a 10 minutos. Presenta como verificado solo lo que tenga un resultado real y evidencia en la matriz actual.

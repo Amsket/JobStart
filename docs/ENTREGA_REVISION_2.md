@@ -1,85 +1,84 @@
-# Entrega de revisión 2
+# Entrega de revisión 2 — plantilla de la guía oficial
 
-**Proyecto:** JobStart  
-**Equipo e integrantes:** Proyecto individual (1 integrante); nombre y matrícula: —  
-**Revisión/fecha:** Semana 2 – 26 nov 2026 (material preparado antes de la fecha; revisión no realizada)  
-**Repositorio GitHub:** [Amsket/JobStart](https://github.com/Amsket/JobStart)  
-**Rama de integración:** develop  
-**URL de demostración:** No disponible; aplicación local en http://127.0.0.1:3000
+**Proyecto:** JobStart
+**Equipo e integrantes:** Proyecto individual. Nombre y matrícula: completar por el estudiante; no se inventan datos.
+**Revisión/fecha:** Revisión 2, programada para el 26 de noviembre de 2026. Sin calificación docente registrada.
+**Repositorio GitHub:** [Amsket/JobStart](https://github.com/Amsket/JobStart)
+**Rama de integración:** `develop`
+**URL de demostración:** `http://localhost:8000` (solo local; sin hosting público).
 
-## 1. Proyecto, equipo, fecha y repositorio
+La implementación de entrega elegida es Firebase. La guía oficial de 34 páginas se revisó directamente; el proyecto cumple el stack de la variante Firebase y conserva Tailwind/Google Fonts. El tag histórico `v1.0.0` permanece sin cambios porque apunta a Node.js/SQLite. La rúbrica pide release/PR a `master`, reintegración a `develop` y tag `v1.0.0`; esa parte se deja pendiente de aclaración docente para evitar mover o reemplazar un tag existente.
 
-Proyecto individual; nombre y matrícula: —. La aplicación se ejecuta localmente; no hay demo pública.
+## 1. Objetivo de esta entrega
 
-## 2. Objetivo de esta entrega
+Conectar portafolios estudiantiles con microoportunidades académicas mediante catálogo, filtros, perfiles/proyectos y postulaciones persistidas. Firebase Authentication identifica cada cuenta; Cloud Firestore Rules valida roles, propiedad, fechas y transacciones de aplicación.
 
-Documentar persistencia, lecturas y escrituras, permisos, estados y validaciones. Preparé este material antes del 26 de noviembre; la evaluación docente aún no se ha realizado.
+## 2. Funcionalidades implementadas
 
-## 3. Funcionalidades implementadas
-
-| Historia/Issue | Qué hace | Responsable | Rama feature | PR | Estado |
+| Historia/Issue | Qué hace | Responsable | Rama feature | PR | Estado observado |
 | --- | --- | --- | --- | --- | --- |
-| HU-03 [#2](https://github.com/Amsket/JobStart/issues/2) | Perfil, habilidades y enlaces del estudiante. | — (responsable único) | — (perfil en commit base; evidencia en feature) | [PR #1](https://github.com/Amsket/JobStart/pull/1) (evidencia; funcionalidad en commit base) | Implementado; el control por sesión está probado en T-13 |
-| HU-04 [#9](https://github.com/Amsket/JobStart/issues/9) | CRUD de proyectos propios con URL de repositorio/evidencia. | — (responsable único) | Incluido en el commit base | — (sin PR histórico) | Implementado; prueba automatizada y browser |
-| HU-05 [#11](https://github.com/Amsket/JobStart/issues/11) | Envío de interés a una oportunidad vigente. | — (responsable único) | Incluido en el commit base | — (sin PR histórico) | Implementado; flujo browser documentado |
-| HU-06 [#5](https://github.com/Amsket/JobStart/issues/5) | Consulta de postulaciones y sus estados. | — (responsable único) | feature/evidencias-finales | [PR #15](https://github.com/Amsket/JobStart/pull/15) (capturas; funcionalidad en commit base) | Implementado; estados visibles en browser |
-| HU-07 [#4](https://github.com/Amsket/JobStart/issues/4) | CRUD de oportunidades para publicadores. | — (responsable único) | Incluido en el commit base | — (sin PR histórico) | Implementado; autorización cubierta por pruebas |
-| HU-08 [#6](https://github.com/Amsket/JobStart/issues/6) | Cierre y resolución de postulaciones. | — (responsable único) | Incluido en el commit base local | [PR #14](https://github.com/Amsket/JobStart/pull/14) (cobertura de rechazo) | Implementado; rechazo cubierto en T-14 y en browser |
-| HU-09 [#12](https://github.com/Amsket/JobStart/issues/12) | Administración de oportunidades. | — (responsable único) | Incluido en el commit base local | [PR #14](https://github.com/Amsket/JobStart/pull/14) (cobertura admin) | Implementado; permiso cubierto en T-16 |
+| HU-01 / Issues #3, #8 | Explorar, buscar y filtrar por texto, habilidad, tipo y fecha. | Individual; completar nombre/matrícula. | Se registrará en la integración. | En preparación. | F-06 ejecutado según matriz. |
+| HU-02 / Issues #2, #9 | Perfil propio y CRUD de proyectos, incluidos enlaces. | Individual; completar nombre/matrícula. | Se registrará en la integración. | En preparación. | F-03/F-04; borrar y recrear perfil fue confirmado en UI y Console. |
+| HU-03 / Issues #4, #12 | Publicador gestiona oportunidades propias; administrador gestiona globalmente. | Individual; completar nombre/matrícula. | Se registrará en la integración. | En preparación. | F-07–F-10/F-20; nuevas identidades dedicadas creadas y roles visibles en Console; no se probó su login en la app. |
+| HU-04 / Issues #5, #6, #11 | Enviar aplicación, impedir duplicados/vencidas, conservar snapshots y resolver estado. | Individual; completar nombre/matrícula. | Se registrará en la integración. | En preparación. | F-11–F-17 y F-13; F-12 fue dos pestañas de la misma identidad. |
 
-## 4. Instrucciones para ejecutar
+## 3. Instrucciones para ejecutar
 
-Desde la carpeta JobStart, con Node.js 22.5 o posterior y npm 10 o posterior:
+1. Se requiere un navegador moderno y un proyecto Firebase Spark. No se requiere Node.js, npm, bundler ni servidor de aplicación.
+2. Configura Firebase Authentication Email/Password, Cloud Firestore, `public/assets/firebase-config.js`, reglas e índices según [FIREBASE_SETUP.md](FIREBASE_SETUP.md).
+3. Autoriza `localhost` y `127.0.0.1` por separado si se usan ambos; abre `http://localhost:8000`.
+4. Sirve `public/` desde la raíz del repositorio: `python3 -m http.server 8000 --bind 127.0.0.1 --directory public`.
+5. Mantén las credenciales privadas fuera del repo y de la proyección. El archivo de este host se encuentra en un directorio privado con permisos `600`; la guía no copia sus valores.
 
-1. Ejecutar npm install.
-2. Ejecutar npm run css.
-3. Ejecutar npm start.
-4. Abrir http://127.0.0.1:3000.
+## 4. Modelo de datos y cambios
 
-El esquema se instala en SQLite al primer inicio. La base persistente queda en data/jobstart.sqlite; no la elimines al probar persistencia tras reiniciar.
-
-## 5. Modelo de datos y cambios en esta revisión
-
-SQLite almacena usuarios, perfiles, habilidades, proyectos, oportunidades, habilidades requeridas y postulaciones. Las claves foráneas y la unicidad de oportunidad/estudiante están en [MODELO_DATOS.md](MODELO_DATOS.md) y [schema.sql](../database/schema.sql). No se modificó el esquema en esta revisión.
-
-## 6. Matriz de pruebas
-
-Resultados automatizados actuales: T-01 a T-16 aprobadas. La matriz está en [PRUEBAS.md](PRUEBAS.md); resultados browser y límites están en [pruebas manuales](evidencias/pruebas-manuales-finales-2026-11-19.md).
-
-| ID | Acción | Resultado esperado | Resultado actual | Evidencia | Estado |
-| --- | --- | --- | --- | --- | --- |
-| R2-T01 | Editar perfil/proyecto y enviar postulación; detener y reiniciar el servidor con la misma ruta SQLite. | Los cambios y la postulación persisten. | Perfil, proyecto y postulación se conservaron tras restart real en la misma base aislada. | [Registro manual](evidencias/pruebas-manuales-finales-2026-11-19.md), [antes](evidencias/10-perfil-proyecto-antes-reinicio.png), [después](evidencias/13-perfil-proyecto-despues-reinicio.png), [postulación](evidencias/07-postulacion-pendiente-persistida.png) | Verificada |
-| R2-T02 | Crear y editar un proyecto propio. | Los cambios se conservan y el proyecto se puede consultar. | Aprobada en API y en flujo browser. | [T-03](evidencias/pruebas-16-2026-11-19.txt), [proyecto](evidencias/10-perfil-proyecto-antes-reinicio.png) | Verificada |
-| R2-T03 | Publicador crea/edita oportunidad propia. | Se conserva el cambio. | Aprobada en API. | [T-07](evidencias/pruebas-16-2026-11-19.txt) | Verificada en API |
-| R2-T04 | Publicador modifica oportunidad ajena. | Se rechaza por permiso. | Aprobada en API. | [T-08](evidencias/pruebas-16-2026-11-19.txt) | Verificada en API |
-| R2-T05 | Estudiante intenta publicar oportunidad. | Se rechaza por rol. | Aprobada en API. | [T-04](evidencias/pruebas-16-2026-11-19.txt) | Verificada en API |
-| R2-T06 | Usuario intenta cambiar el perfil de otra cuenta. | La sesión solo modifica su propio perfil. | Aprobada en T-13; el API deriva el dueño de la sesión y no acepta ID objetivo. | [Salida de 16 pruebas](evidencias/pruebas-16-2026-11-19.txt) | Verificada en API |
-| R2-T07 | Enviar postulación repetida y a oportunidad vencida. | Rechazar ambos casos sin duplicar filas. | Aprobadas en API; duplicado también se observó en la interfaz. | [T-05 y T-06](evidencias/pruebas-16-2026-11-19.txt), [duplicado](evidencias/06-postulacion-duplicada.png) | Verificada |
-| R2-T08 | Transitar una postulación por pendiente, aceptada y rechazada. | Mostrar y persistir los tres estados. | Los tres estados se mostraron simultáneamente; el publicador aceptó y rechazó desde la interfaz. | [Registro manual](evidencias/pruebas-manuales-finales-2026-11-19.md), [tres estados](evidencias/16-seguimiento-tres-estados.png), [panel](evidencias/15-panel-estados-resueltos.png), [T-14](evidencias/pruebas-16-2026-11-19.txt) | Verificada |
-| R2-T09 | Guardar enlaces inválidos y fechas imposibles. | Mostrar validación y no persistir entradas incorrectas. | Perfil rechazó esquema no permitido; campo de repositorio rechazó URL mal formada en browser; T-15 verifica HTTP 400; T-10 cubre fecha imposible. | [URL perfil](evidencias/17-url-invalida-rechazada.png), [URL repositorio](evidencias/20-repositorio-invalido-rechazado.png), [T-10/T-15](evidencias/pruebas-16-2026-11-19.txt) | Verificada |
-
-## 7. GitHub: commits, Issues, PR y release
-
-- Repositorio: [Amsket/JobStart](https://github.com/Amsket/JobStart).
-- PR #1, [#14](https://github.com/Amsket/JobStart/pull/14) y [#15](https://github.com/Amsket/JobStart/pull/15) están integrados en `develop`. La autoevaluación asistida no es aprobación humana independiente.
-- Issues de historias: [HU-01](https://github.com/Amsket/JobStart/issues/3), [HU-02](https://github.com/Amsket/JobStart/issues/8), [HU-03](https://github.com/Amsket/JobStart/issues/2), [HU-04](https://github.com/Amsket/JobStart/issues/9), [HU-05](https://github.com/Amsket/JobStart/issues/11), [HU-06](https://github.com/Amsket/JobStart/issues/5), [HU-07](https://github.com/Amsket/JobStart/issues/4), [HU-08](https://github.com/Amsket/JobStart/issues/6), [HU-09](https://github.com/Amsket/JobStart/issues/12).
-- Issues de revisiones: [Review 2](https://github.com/Amsket/JobStart/issues/7), [entrega final](https://github.com/Amsket/JobStart/issues/10).
-- PR [#16](https://github.com/Amsket/JobStart/pull/16) integró el paquete técnico v1.0.0 en `master`; la sincronización a `develop` quedó integrada por [PR #17](https://github.com/Amsket/JobStart/pull/17). La compatibilidad académica del stack sigue pendiente de decisión docente.
-
-## 8. Problemas conocidos, pendientes y riesgos
-
-- El curso permite PHP + SQLite, JavaScript + Firebase o PHP + SQLite + API externa. Esta implementación usa JavaScript de navegador, Node.js con servidor HTTP propio y SQLite. No usa PHP ni Firebase y, aunque no usa Express ni otro framework, la opción Node.js + SQLite no coincide literalmente con los stacks permitidos. Esto puede afectar la evaluación de cumplimiento tecnológico. Requiere decisión docente antes de una migración importante.
-- Se verificó persistencia tras reinicio para perfil, proyecto y postulación; también aceptación/rechazo, duplicado y estados vacíos. En Chrome emulado a 390×844 se abrió Mi perfil desde la navegación móvil.
-- El suite cubre vencimiento, duplicado, acceso de publicador, CSRF, aislamiento entre estudiantes, URL con esquema no permitido, rechazo y permiso admin (T-06, T-08, T-13 a T-16).
-- Proyecto individual: no existe otro integrante para hacer revisión de pares. La autoevaluación asistida se identifica como tal, no como aprobación humana.
-- Evaluación de semana 2 pendiente hasta el 26 nov 2026; estos materiales se prepararon el 19 nov.
-
-## 9. Participación por integrante
-
-| Integrante | Actividades realizadas | Evidencia |
+| Ruta | Datos principales | Regla de negocio |
 | --- | --- | --- |
-| — (responsable único; matrícula —) | Trabajo individual verificable en el historial; no se infieren aportaciones anteriores a los commits disponibles. | [Commit base](https://github.com/Amsket/JobStart/commit/5160bb1) · [PR #1](https://github.com/Amsket/JobStart/pull/1) · [PR #14](https://github.com/Amsket/JobStart/pull/14) · [PR #15](https://github.com/Amsket/JobStart/pull/15) · [PR #16](https://github.com/Amsket/JobStart/pull/16) · [PR #17](https://github.com/Amsket/JobStart/pull/17) |
+| `usuarios/{uid}` | nombre y rol; el registro añade `creadoEn` | El registro público solo asigna estudiante; el cliente no edita rol. |
+| `perfiles/{uid}` | biografía, habilidades y enlaces HTTP/HTTPS | El estudiante titular lee/edita/borra su documento. Borrarlo no elimina Auth, rol ni snapshots. Guardar lo recrea. |
+| `proyectos/{id}` | propietario, descripción, tecnologías y enlaces | CRUD privado del propietario; el snapshot conserva los datos al postular. |
+| `oportunidades/{id}` | publicador, organización, contenido, cierre, estado y contador | El propietario/admin gestiona; `request.time` define vencimiento; historial impide borrar. |
+| `oportunidades/{id}/postulaciones/{uid}` | estado, mensaje, snapshot y fechas | UID determinista impide duplicado. Crear postulación e incrementar el contador exactamente una vez ocurre en batch validado por Rules. |
 
-## 10. Guion de demostración
+Estados de oportunidad: publicada/cerrada. Estados de postulación: pendiente/aceptada/rechazada. La fecha vencida no se evita manipulando el reloj del navegador. Los snapshots admiten hasta ocho proyectos y validan campos, tipos, longitudes y URLs.
 
-Usa el [guion de demostración](GUIA_DEMO.md) como base. Para esta revisión, mostrar guardar/recargar el perfil, CRUD de proyecto y oportunidad, rechazo de permisos, envío de postulación y estados. Registrar la ejecución manual solo después de realizarla.
+La API GitHub REST es opcional en la ficha del proyecto; no se llama porque los enlaces se pueden introducir manualmente y el MVP no necesita metadatos. El enriquecimiento propio es un resumen del publicador (oportunidades publicadas, suma de postulaciones y promedio), calculado desde documentos Firestore, sin datos simulados.
+
+## 5. Evidencia de pruebas
+
+| ID | Acción | Resultado esperado | Resultado obtenido | Evidencia | Estado |
+| --- | --- | --- | --- | --- | --- |
+| F-03/F-04 | Borrar/recrear perfil y mantener CRUD de proyectos. | La regla conserva identidad/rol/snapshots; cambios propios persisten. | UI confirmó borrado; Console mostró el perfil ausente y luego recreado al guardar. | [Registro QA](evidencias/qa-firebase-resultados-2026-11-25.md#f-03-y-f-04-perfil-y-proyectos). | Aprobado |
+| F-12 | Dos pestañas postulan a la misma oportunidad desde la misma sesión. | Una postulación y un incremento. | Una aceptada, una duplicada; total 1. No equivale a dos cuentas concurrentes. | [Cierre QA](evidencias/cierre-qa-2026-11-25.md#f-12-carrera-de-aplicaciones-y-contador). | Aprobado |
+| F-13 | Postular a fixture vencida, también con intento directo. | UI cerrada y Rules deniega batch con contador. | `permission-denied`, sin documento nuevo, contador 0. | [Cierre QA](evidencias/cierre-qa-2026-11-25.md#f-13-oportunidad-vencida). | Aprobado |
+| F-18/F-19 | Intentar autoelevar rol y acceder a perfil ajeno. | Firestore Rules deniega. | Corrida histórica reporta denegación; respuestas individuales incompletas. | [Vectores Rules](evidencias/seguridad-firestore-2026-11-25.md). | Aprobado con evidencia agregada |
+| F-21 | Emular 1440×900 y 390×844. | Sin overflow horizontal. | Métricas documentadas no muestran overflow; no hubo dispositivo físico ni PNG portable. | [Registro](evidencias/cierre-qa-2026-11-25.md#f-21-responsive). | Aprobado en emulación |
+| F-23 | Recargar y revisar CSP/Console. | UI y SDK cargan sin errores de política. | Después de CSP específico, UI presente y Console en 0 mensajes; sin HAR ni auditoría total de red. | [Retest](evidencias/qa-firebase-resultados-2026-11-25.md#f-23-csp-y-recarga). | Parcial |
+
+La matriz completa de 23 casos está en [PRUEBAS.md](PRUEBAS.md): 20 aprobados, 2 parciales y 1 no verificado. F-01 queda parcial y F-02 no verificado debido a contradicción entre notas previas y a que no se repitió el ingreso de nuevas credenciales.
+
+## 6. GitHub: commits, PR, issues y release
+
+Se preparan tres PRs distintos con ramas `feature/*` hacia `develop`: (1) runtime Firebase/Tailwind y retiro del runtime activo anterior; (2) Security Rules e índices; (3) QA, guía de instalación y entrega académica. Al terminar la preparación se actualizarán los enlaces y SHAs reales. No se inventan revisores ni aprobaciones. La guía pide dos PRs nuevos integrados para Review 2; los PRs pendientes de integración aún no satisfacen ese criterio.
+
+El tag histórico `v1.0.0` no se mueve. La guía final pide release en `master`, reintegración a `develop` y tag, pero la versión existente debe aclararse con el profesor antes de publicar ese hito.
+
+## 7. Problemas conocidos, pendientes y riesgos
+
+- F-01 parcial y F-02 no verificado; requiere prueba manual de inicio/registro con una credencial de sandbox.
+- No se probó el login en app de los dos nuevos roles dedicados; solo se verificó sus documentos de rol en Firebase Console.
+- La corrida de 26 aserciones Firestore Rules conserva totales por grupo, no resultados individuales; se hizo un caso adicional de vencimiento. El flujo nuevo de borrar perfil se probó por separado, sin repetir las 26.
+- F-12 fue la misma cuenta en dos pestañas, no dos clientes independientes.
+- Responsive es emulación de Chrome; no hay captura PNG portable nueva ni prueba física. No se guardó HAR.
+- El Play CDN está autorizado por la guía para desarrollo; no se afirma optimización de producción.
+- El release/tag final y la integración a `master` quedan pendientes de aclaración docente; no se modificó `v1.0.0`.
+
+## 8. Participación por integrante
+
+| Integrante | Aportación | Evidencia |
+| --- | --- | --- |
+| Proyecto individual; nombre/matrícula por completar | Implementación, pruebas y documentación. Asistencia de IA declarada según los registros reales; no se atribuyen revisiones humanas no ocurridas. | Historial y PRs enlazados en la sección 6 cuando existan. |
+
+## 9. Guion de demostración (8–10 minutos)
+
+Consulta [GUIA_DEMO.md](GUIA_DEMO.md). El recorrido propuesto enseña la arquitectura Firebase, búsqueda/filtros, perfil y proyecto persistidos, postulación/estados, rechazo de vencidas, herramientas de publicador/admin, restricciones directas, responsive y limitaciones de QA. No se muestran credenciales, correos de cuentas personales ni UIDs.

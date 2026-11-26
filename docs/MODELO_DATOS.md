@@ -1,33 +1,25 @@
-# Modelo de datos
+# Modelo de datos Firebase
 
-## Entidades
+Cloud Firestore guarda los datos activos; Firebase Authentication provee el UID. Las colecciones del proyecto son:
 
-| Tabla | Campos principales | Relación |
+| Ruta | Datos | Acceso |
 | --- | --- | --- |
-| usuarios | id, nombre, correo, clave_hash, rol, creado_en | Una cuenta tiene un perfil; los roles son estudiante, publicador o administrador. |
-| perfiles | usuario_id, biografia, github_url, portafolio_url, linkedin_url, actualizado_en | Uno a uno con usuarios. |
-| habilidades | id, usuario_id, nombre | Muchas habilidades pertenecen a un estudiante. |
-| proyectos | id, usuario_id, titulo, descripcion, tecnologias, repositorio_url, evidencia_url | Un estudiante puede publicar varios proyectos. |
-| oportunidades | id, publicador_id, titulo, organizacion, tipo, modalidad, descripcion, fecha_cierre, estado | Un publicador puede crear varias oportunidades. |
-| oportunidad_habilidades | oportunidad_id, nombre | Relaciona cada oportunidad con sus tecnologías y habilidades. |
-| postulaciones | id, oportunidad_id, estudiante_id, mensaje, estado, creada_en, actualizada_en | Une estudiante y oportunidad; la pareja tiene una restricción única. |
+| usuarios/{uid} | nombre, rol, creadoEn | Usuario propio; rol no editable desde cliente. |
+| perfiles/{uid} | biografia, habilidades, githubUrl, portafolioUrl, linkedinUrl, actualizadoEn | Lectura y edición privada por el estudiante propietario. |
+| proyectos/{id} | usuarioId, título, descripción, tecnologías, enlaces, timestamps | CRUD del propietario estudiante. |
+| oportunidades/{id} | publicadorId, organización, título, tipo, modalidad, descripción, fechaCierre, habilidades, estado, totalPostulaciones | Público si publicada; escritura de propietario o admin. |
+| oportunidades/{id}/postulaciones/{uid} | estudianteId, publicadorId, mensaje, estado, snapshots de postulante/oportunidad y timestamps | Estudiante, dueño publicador o admin según reglas. |
 
-## Relaciones
+Los estados de oportunidad son publicada/cerrada. Los de postulación son pendiente/aceptada/rechazada. La fecha de cierre se compara con request.time de Firestore.
 
-    usuarios ||--|| perfiles : tiene
-    usuarios ||--o{ habilidades : registra
-    usuarios ||--o{ proyectos : publica
-    usuarios ||--o{ oportunidades : crea
-    oportunidades ||--o{ oportunidad_habilidades : requiere
-    usuarios ||--o{ postulaciones : envia
-    oportunidades ||--o{ postulaciones : recibe
+Al aplicar, un lote crea el documento de postulación identificado por el UID y aumenta el contador exactamente una vez. Las reglas exigen el lote y rechazan duplicados. Las oportunidades con historial no se eliminan. Los datos del perfil se copian como snapshot al postular.
 
-El archivo ejecutable del modelo es database/schema.sql. La semilla usa solo cuentas y ejemplos ficticios y está en database/seed.sql.
+El registro abierto asigna estudiante. Authentication y Firestore no forman una transacción única: si falla la inicialización de perfil/rol, el siguiente inicio intenta completar documentos ausentes sin reemplazar los existentes. El comportamiento de recuperación tras un lote incompleto no está verificado de nuevo en esta entrega (F-02).
 
-## Reglas de integridad
+## Datos de QA
 
-- El correo es único sin distinguir mayúsculas.
-- El rol solo puede ser estudiante, publicador o administrador.
-- Cada postulante puede interesarse una sola vez por oportunidad.
-- Una oportunidad no se puede borrar si tiene postulaciones; se puede cerrar y conservar el historial.
-- Las claves foráneas eliminan proyectos y perfiles cuando una cuenta se elimina.
+El contenido del sandbox cambia con las pruebas. Las identidades visibles de demostración y las oportunidades/perfiles están redactadas con nombres ficticios en español; no se importó el seed histórico SQLite. Dos cuentas de demostración adicionales (publicador y administrador) se crearon el 25 de noviembre; sus documentos de rol se verificaron en Console, pero no se probó su inicio de sesión desde la app. Véase [configuración y acceso seguro](FIREBASE_SETUP.md). No se mantiene un conteo fijo porque los fixtures de QA se crean y eliminan según el caso.
+
+## Índices
+
+firestore.indexes.json enumera los seis índices compuestos y la exención de postulaciones.creadaEn configurados en Firebase Console. El esquema activo depende de firestore.rules, publicado en el proyecto.

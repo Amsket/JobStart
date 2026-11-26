@@ -1,5 +1,7 @@
 # Pruebas manuales en navegador — 19 nov 2026
 
+> Evidencia histórica de la aplicación Node.js/SQLite antes de la migración. Estos resultados y capturas no verifican la rama Firebase. La matriz actual está en [../PRUEBAS.md](../PRUEBAS.md).
+
 Usé una base SQLite separada (`/tmp/jobstart-manual-qa-20261119.sqlite`) y el puerto local 3001. No usé `data/jobstart.sqlite`. Los datos de prueba son sintéticos.
 
 | ID | Acción | Resultado observado | Estado | Evidencia |
