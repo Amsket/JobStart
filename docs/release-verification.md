@@ -1,56 +1,59 @@
-# Repository and Release Verification
+# Release and Repository Verification
 
-## Local baseline — December 2, 2026
+## Canonical remote and history
 
-| Field | Observed |
-|---|---|
-| Checkout | `JobStart-PHP` |
-| Active branch | `feature/rev2-validation-reliability` |
-| Baseline commit | `9cc8dc47f517e17b494bf4b8170cb85c1fd0fd73` |
-| Initial working tree | Clean |
-| Configured remotes | None |
-| Local tags | None |
-| Existing development database | `storage/jobstart.sqlite`, ignored and preserved |
-| Verified code candidate | `fa0333ef9700c2089c90ed094c2c71af7b3d774a` |
-| Final local package HEAD before official-guide report update | `4e328d94a2bd1d7d12cd9db9331f9278969afd04` |
+- Repository: [Amsket/JobStart](https://github.com/Amsket/JobStart), private, owner has push/admin access.
+- `Amsket/Jobstart-PHP` returned 404; the owner confirmed `Amsket/JobStart` as canonical.
+- The PHP line was integrated through [PR #31](https://github.com/Amsket/JobStart/pull/31) into `develop`.
+- Existing release branch history was inspected: `release/1.0.0` was an ancestor of develop with common base `bf9fd36a5cf11ec7ae8aeb775221396b6f7097dd`; it was advanced by [PR #32](https://github.com/Amsket/JobStart/pull/32), a normal merge with no force update.
+- PHP release was merged into `master` through [PR #33](https://github.com/Amsket/JobStart/pull/33).
+- Original annotated Node `v1.0.0` object `ce20eae86a545607acaf94d108cfaa8c44160fe0` is preserved as `legacy-node-v1.0.0`, still peeling to `e11bd1f4187244fa0fed46d1450b4caec9fa03d2`.
+- Corrected `v1.0.0` is an annotated PHP tag on master. It was updated with a guarded expected-old-tag lease; no branch was force-pushed or deleted.
+- The prior GitHub release body and repository release notes are archived under `docs/archive/`; the prior release had no assets.
 
-## Remote repositories and refs
+## Verified release reference
 
-- `Amsket/Jobstart-PHP` returned 404 through the authenticated GitHub lookup. The requested destination is not currently available.
-- `Amsket/JobStart` is private and accessible to the authenticated owner account. GitHub permission information reports admin/push capability.
-- Remote `develop` points to `797da3a6bb689a22ed616e458c6822d4baeaf2e7`; it contains the PHP/SQLite implementation. PRs #28–#30 merged PHP migration, review evidence, and traceability work into this branch.
-- Remote `master` points to `e11bd1f4187244fa0fed46d1450b4caec9fa03d2`; its README and package files identify the Node.js/npm implementation.
-- Annotated `v1.0.0` peels to the same Node.js commit `e11bd1f4187244fa0fed46d1450b4caec9fa03d2`.
-- Remote `release/1.0.0` points to `bf9fd36a5cf11ec7ae8aeb775221396b6f7097dd` and is also from the old Node release line.
-- Historical PRs #16 and #17 created/synchronized the Node release; they do not represent a PHP release. No open PHP release PR was found.
-- The neighboring `../JobStart` working directory points to `Amsket/JobStart-Firebase`; it is not the intended PHP checkout.
+The clean-clone acceptance used the tag `v1.0.0`, which resolved to commit `154cad75b21fe87dc49fbfc557600fa1cb711aab` at the time of the run. This is the final PHP application merge from PR #33. GitHub release: https://github.com/Amsket/JobStart/releases/tag/v1.0.0.
 
-## Required academic release process
+| Ref | Verified SHA at release acceptance | State |
+|---|---|---|
+| `develop` | `9e91e6118ca02eb54ed7c1f0bed0d72bbd7e8ee4` | PHP source and evidence integrated through PR #31 |
+| `release/1.0.0` | `95eda907f20a0f08a6555f70f6cd50462adeaddc` | Updated from develop through PR #32 |
+| `master` | `154cad75b21fe87dc49fbfc557600fa1cb711aab` | PHP release merged through PR #33; target of corrected v1.0.0 |
+| `v1.0.0` | `154cad75b21fe87dc49fbfc557600fa1cb711aab` (peeled) | Annotated PHP release tag |
+| `legacy-node-v1.0.0` | original tag object `ce20eae86a545607acaf94d108cfaa8c44160fe0`; peeled Node commit `e11bd1f4187244fa0fed46d1450b4caec9fa03d2` | Exact original annotated tag object retained |
 
-The supplied official guide (pp. 7–8) requires feature branches to integrate through PRs into `develop`, then `release/1.0.0` to merge to `master`, with `v1.0.0` tagged on `master`; release corrections must sync back to develop. The existing published tag conflicts with the current PHP implementation. The guide’s exact tag requirement and the published Node tag make replacement a destructive operation. No tag movement or deletion has been performed. Owner approval is required before that operation.
+The documentation follow-up PRs may add later documentation-only merge commits to all three branches. The release code and tagged PHP tree remain identical; the exact tagged, tested release SHA is recorded above.
 
-The local candidate and remote `develop` have unrelated Git roots (`9c8dc47…` local versus `5160bb1…` remote) and no merge base. Their tree layouts differ. A whole-branch push or merge could overwrite remote documentation/evidence and is unsafe. No push, merge, or PR was made. A safe release must be constructed from the remote PHP baseline using a targeted, reviewed change set, followed by a fresh remote clone.
+## Remote clean-clone acceptance
+
+A new clone was created directly from GitHub at `v1.0.0` in a separate temporary directory. Commands followed the README:
+
+```sh
+git clone --branch v1.0.0 --single-branch https://github.com/Amsket/JobStart.git <fresh-directory>
+php scripts/reset-demo.php
+JOBSTART_DB="$PWD/storage/demo.sqlite" php -S 127.0.0.1:8001 -t public public/router.php
+env TZ=UTC php tests/integration.php
+find app public tests scripts -name '*.php' -print0 | xargs -0 -n1 php -l
+```
+
+Actual results: homepage HTTP 200; PHP 8.6.0, SQLite 3.54.1; demo initialization created 6 synthetic accounts, 7 opportunities and 3 applications; database integrity `ok`; integration 208/208; all 10 PHP files passed lint. Browser testing created opportunity #8, submitted an application, accepted it, verified the student-visible status after server restart, and opened the admin dashboard. The student’s admin request returned HTTP 403. With HTTPS blocked, the mobile catalog remained styled at 390×844 without horizontal overflow. Exact logs and screenshots are under `docs/evidence/final-tag/`.
+
+The browser emitted a console “resource 403” message for the deliberately unauthorized admin request; this was the expected rejection, not a JavaScript exception. No uncaught page errors were recorded.
 
 ## Release gates
 
-| Gate | Status | Evidence or reason |
+| Gate | Result | Evidence |
 |---|---|---|
-| Initial local user changes preserved | VERIFIED | Initial clean tree; ignored development DB preserved |
-| Local PHP candidate tests and syntax | VERIFIED | See `docs/test-results.md` and `docs/evidence/` |
-| Official guide and rubric reconciled | VERIFIED | Supplied 34-page PDF; `docs/requirements-traceability.md` |
-| Canonical URL resolved | BLOCKED | Named `Amsket/Jobstart-PHP` returned 404; owner must confirm alternate repository |
-| PHP on stable/default branch | FAILED | `Amsket/JobStart/master` is Node.js |
-| Correct PHP release tag | BLOCKED | Published `v1.0.0` is Node.js; explicit owner approval required to move it |
-| PHP release PR | BLOCKED | No remote-based release branch/PR exists; histories are unrelated |
-| Local clean-clone acceptance | VERIFIED | Code SHA `fa0333ef9700c2089c90ed094c2c71af7b3d774a`; lifecycle, offline, suite, lint, persistence |
-| Clean clone from final remote URL | BLOCKED | No PHP release URL/branch is published |
-| Instructor access | BLOCKED | Private repository; access for the instructor was not verified |
-| Final working tree | VERIFIED locally | Check `git status --short --branch` after documentation commit |
+| Canonical repo, branches and release PR | VERIFIED | PR #31, #32, #33; branch refs above |
+| Original tag and release notes preserved | VERIFIED | `legacy-node-v1.0.0`, `docs/archive/` |
+| PHP `v1.0.0` tag points to master | VERIFIED | Git tag object and peeled commit above |
+| Automated suite and PHP syntax | VERIFIED | 208 passed; 10 lint checks; `docs/evidence/final-tag/` |
+| All three roles and persistence | VERIFIED | Tag-clone browser evidence and SQLite checks |
+| Security negative cases | VERIFIED | 208 suite includes expiry, ownership, duplicate, CSRF and role rejection |
+| Responsive coverage | VERIFIED | 80 checks across 20 screens; `docs/responsive-verification.md` |
+| Offline essential styling | VERIFIED | Local Tailwind/JS/CSS under blocked HTTPS |
+| Instructor access | BLOCKED | Private repository; no instructor identity was supplied to verify access |
+| Live presentation | OWNER ACTION | Scheduled for December 3; perform the prepared 8–10 minute walkthrough |
 
-## Historical pull requests
-
-- [PR #28 — PHP migration](https://github.com/Amsket/JobStart/pull/28)
-- [PR #29 — review evidence](https://github.com/Amsket/JobStart/pull/29)
-- [PR #30 — traceability](https://github.com/Amsket/JobStart/pull/30)
-
-These are genuine historical PRs merged to develop. They do not establish a final PHP release, professor access, or peer review of this current candidate.
+No human reviews or team contribution are claimed. The project is individual.

@@ -1,17 +1,21 @@
-# Flujo de ramas y pull requests
+# Branch and Pull Request Workflow
 
-## Reglas de entrega
+## Required academic flow
 
-- `master` conserva la línea de producción y recibe entregas solo desde una rama `release/*` por pull request.
-- `develop` integra funciones terminadas.
-- Cada rama `feature/*` se crea desde `develop` y se integra mediante un PR con objetivo, archivos, pruebas y límites conocidos.
-- Una release usa una rama `release/*` creada desde `develop`; el PR de release apunta a `master`. La sincronización a `develop`, si se requieren cambios de release, también se hace mediante PR y no reescribiendo historia.
-- Los commits locales son normales, descriptivos y verificables. No se simulan revisiones ni participación humana.
+- `master` is the stable release branch.
+- `develop` integrates completed features.
+- Feature work branches from `develop` and merges through a PR.
+- `release/1.0.0` is advanced from `develop`, then merged into `master` by PR.
+- Corrections made during a release are synchronized to `develop` through PRs.
 
-## Estado de esta copia
+## Completed JobStart flow
 
-Este repositorio PHP no tiene remoto configurado. `develop` integra dos ramas locales de feature mediante merges no fast-forward (`8a959f9` y `19f4b00`); `master` quedó sin cambios (`25ac1d7`). El trabajo fuente también se conserva en `feature/php-transaction-schema`. Esas integraciones locales permiten revisar la secuencia de commits, pero no cuentan como PR ni participación de GitHub. No hay despliegue. Para el estado y el plan del repositorio original, consulta [github-integration-plan.md](github-integration-plan.md).
+The final PHP release used [PR #31](https://github.com/Amsket/JobStart/pull/31) to integrate the application and evidence into develop, [PR #32](https://github.com/Amsket/JobStart/pull/32) to advance the pre-existing release branch with a normal merge commit, and [PR #33](https://github.com/Amsket/JobStart/pull/33) to merge the PHP release to master. No branch history was force-pushed or deleted.
 
-## Revisión antes de integrar
+The original Node annotated tag was preserved as `legacy-node-v1.0.0`. The corrected annotated `v1.0.0` points to the PHP release commit on master. Exact refs and the tested clone are in `docs/release-verification.md`.
 
-Antes de fusionar un PR deben pasar PHP lint, la suite de integración, pruebas manuales aplicables, `git diff --check` y revisión de los documentos afectados. El autor registra los resultados reales. Una revisión técnica de IA se identifica como tal; no sustituye una aprobación de otra persona.
+## Verification expectations
+
+Before a release PR is merged, run PHP syntax validation, the full integration suite, applicable manual scenarios, and whitespace/diff review. Record actual commands and results. Label historical runs as historical and do not claim human review unless it happened.
+
+This is an individual project. Commits and PRs show the implementation and release work, but do not imply peer participation. The owner should verify instructor read access and explain the work during the live presentation.

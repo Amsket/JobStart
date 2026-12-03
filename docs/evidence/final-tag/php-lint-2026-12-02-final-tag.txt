@@ -1,0 +1,20 @@
+Tag clean-clone acceptance
+Date/time: 2026-12-02T21:20:12-06:00
+Tag: v1.0.0
+Commit: 154cad75b21fe87dc49fbfc557600fa1cb711aab
+PHP: PHP 8.6.0 (cli) (built: Nov 17 2026 14:21:54) (NTS)
+SQLite: 3.54.1
+Platform: macOS-27.0.1-arm64-arm-64bit
+Command: find app public tests scripts -name '*.php' -print0 | xargs -0 -n1 php -l
+Exit code: 0
+
+No syntax errors detected in app/domain.php
+No syntax errors detected in app/views.php
+No syntax errors detected in app/database.php
+No syntax errors detected in app/bootstrap.php
+No syntax errors detected in app/seed.php
+No syntax errors detected in app/security.php
+No syntax errors detected in public/index.php
+No syntax errors detected in public/router.php
+No syntax errors detected in tests/integration.php
+No syntax errors detected in scripts/reset-demo.php

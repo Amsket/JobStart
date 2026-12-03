@@ -1,37 +1,30 @@
-# Recuperación rápida para la demostración
+# Demo Recovery Guide
 
-## Inicio normal
+## Start
 
-Desde la raíz del clon:
-
-```sh
-JOBSTART_DB="$PWD/storage/demo.sqlite" php -S 127.0.0.1:8001 -t public public/router.php
-```
-
-Abre `http://127.0.0.1:8001`. La base de demostración es sintética y está separada de cualquier ruta de datos personal.
-
-## Reiniciar solo la demo
-
-Detén el servidor con Ctrl+C y ejecuta:
+From the repository root:
 
 ```sh
 php scripts/reset-demo.php
+JOBSTART_DB="$PWD/storage/demo.sqlite" php -S 127.0.0.1:8001 -t public public/router.php
 ```
 
-El script tiene una ruta fija: `storage/demo.sqlite`. No lee ni borra la variable `JOBSTART_DB`, la base habitual `storage/jobstart.sqlite` ni rutas externas. Rechaza enlaces simbólicos y otros tipos de archivo. Reinicia el servidor con el comando anterior.
+Open `http://127.0.0.1:8001`. The reset seeds synthetic accounts, opportunities and applications. It targets only `storage/demo.sqlite`, ignores inherited `JOBSTART_DB`, and rejects symlink paths. It does not delete the ordinary `storage/jobstart.sqlite` database.
 
-## Sin Internet
+## No Internet
 
-La hoja de estilo Tailwind se sirve desde `public/assets/tailwind-browser-4.3.5.js`; las vistas, formularios, base de datos y JavaScript local no requieren red. Google Fonts es opcional y la página usa una fuente de sistema como alternativa. La prueba específica de bloqueo de red queda pendiente de registro.
+Essential styling and JavaScript are local. Tailwind CSS Browser is served from `public/assets/tailwind-browser-4.3.5.js`; Google Fonts is optional with a system-font fallback. The offline check blocked HTTPS in the final clean clone and confirmed the catalog and mobile menu remained styled/usable at 390×844.
 
-## Puerto ocupado
+## Port conflict
 
-Usa, por ejemplo, el puerto 8012, tanto al iniciar como al abrir el navegador:
+Use an alternate port consistently for the server and browser:
 
 ```sh
 JOBSTART_DB="$PWD/storage/demo.sqlite" php -S 127.0.0.1:8012 -t public public/router.php
 ```
 
-## Si se interrumpe una acción
+Then open `http://127.0.0.1:8012`.
 
-Regresa al catálogo; la aplicación conserva cada operación confirmada en SQLite. Si la base muestra datos de una sesión anterior, detén el servidor y ejecuta el reinicio fijo de arriba. No borres carpetas completas ni archivos SQLite fuera de `storage/demo.sqlite`.
+## If a browser action is interrupted
+
+Return to the catalog and sign in again if necessary. Confirmed writes remain in SQLite. If the demo data is inconsistent, stop PHP with Ctrl+C and rerun the bounded reset command. Do not remove directories or SQLite files outside `storage/demo.sqlite`.
