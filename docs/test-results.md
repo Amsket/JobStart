@@ -1,42 +1,43 @@
-# Resultados de pruebas
+# Test Results
 
-## Entornos y compatibilidad
+## Environment
 
-- Ejecución local reproducida: PHP 8.6.0 de Homebrew, PDO SQLite, mbstring, sesiones y SQLite 3.54.1.
-- Reauditoría independiente reportada por el usuario: ejecución exitosa en PHP 8.3.6. Su registro bruto no está disponible aquí; no se presenta como una reproducción local.
-- Zona de negocio y presentación: America/Mexico_City. La suite inicia con TZ=UTC y confirma las reglas de fecha locales.
-- La aplicación manual usa una base aislada; la suite HTTP crea servidor y base de prueba propios.
+- Local runtime: PHP 8.6.0, PDO SQLite, mbstring, SQLite 3.54.1.
+- Independent PHP 8.3.6 success was previously reported, but its raw run log is unavailable and it was not reproduced here.
+- Local timezone: America/Mexico_City; automated integration suite runs with `TZ=UTC` and covers date rules.
+- The manual browser uses an isolated database; automated HTTP integration creates its own server and test database.
 
-## Suite automatizada — 25/11/2026
+## Automated integration checks
 
-Cinco corridas consecutivas en el checkout PHP independiente completaron **208 aprobadas, 0 fallidas** cada una. La misma versión se transfirió a la rama feature creada desde el develop remoto y volvió a completar cinco corridas con **208 aprobadas, 0 fallidas** cada una. Los registros de ambas series están en evidence/test-run-2026-11-25-repeat-1.txt a repeat-5.txt y evidence/test-run-target-branch-1-2026-11-25.txt a target-branch-5-2026-11-25.txt.
+The suite completed **208 passed, 0 failed** in five consecutive historical runs on November 25, 2026. Full logs: `docs/evidence/test-run-2026-11-25-repeat-1.txt` through `repeat-5.txt`.
 
-La suite verifica instalación vacía, schema.sql y seed.sql, integridad, transacciones y rollback, migración, autenticación, sesión, CSRF, validaciones y mensajes, valores SQLite, roles, filtros, seguridad, operaciones de portafolio y oportunidades, estados y transiciones, rechazo de oportunidades cerradas o vencidas, aplicaciones duplicadas, concurrencia y persistencia tras reiniciar el servidor.
+Coverage includes empty install, schema and seeds, SQLite integrity, transactions and rollback, migrations, authentication and sessions, CSRF, validation/messages, roles, filters, portfolio and opportunity operations, status transitions, closed/expired opportunities, duplicate and concurrent applications, and persistence after server restart. Availability is checked with bounded HTTP requests rather than a fixed startup delay.
 
-La disponibilidad se comprueba mediante solicitudes HTTP reales. Al iniciar y después de reiniciar el servidor, la suite consulta hasta obtener HTTP 2xx o vencer el límite explícito de diez segundos; en caso de agotar el límite, reporta los intentos, último estado y archivo de registro del servidor. No se usa una espera fija como sustituto de disponibilidad.
+### Fresh acceptance run — December 2, 2026
 
-### Pruebas de regresión añadidas
+From a separate local clone at code SHA `fa0333ef9700c2089c90ed094c2c71af7b3d774a`:
 
-- Una oportunidad cerrada con fecha futura rechaza una postulación; el mensaje esperado se compara y la fila permanece ausente.
-- El enlace javascript://x/%0aalert(1) se rechaza en perfil de organización; el sitio persistido no cambia.
-- Un estudiante no elimina un proyecto ajeno; se comparan mensaje, propietario, título, resumen y enlace antes/después.
-- Entradas demasiado largas para búsqueda, biografía, habilidades, enlaces, proyectos, organización, publicaciones y carta de interés se rechazan con límites explícitos y sin escrituras parciales.
-- Las validaciones de registro comparan el texto mostrado y la ausencia de la cuenta en SQLite.
+```sh
+env TZ=UTC php tests/integration.php
+find app public tests scripts -name '*.php' -print0 | xargs -0 -n1 php -l
+```
 
-### Sensibilidad de la prueba de contraseña
+Actual result: **208 passed, 0 failed**; all **10 PHP files** passed syntax validation. The exact timed records are in `docs/evidence/test-run-2026-12-02-final.txt`, `docs/evidence/php-lint-2026-12-02-final.txt`, and runtime details in `docs/evidence/runtime-check-2026-12-02.txt`.
 
-Como prueba controlada, se quitó temporalmente el límite mínimo de contraseña y se ejecutó la suite: **206 aprobadas, 2 fallidas**. Fallaron la comparación del mensaje requerido y la comprobación de que no se creara la cuenta. La regla original se restauró antes de guardar este resultado. El registro de esa ejecución deliberadamente fallida está en evidence/test-run-password-mutation-2026-11-25.txt. No forma parte de las corridas aprobadas.
+## Negative and regression cases
 
-## Verificación de código y clonación
+The suite verifies server-side rejection for an expired or closed opportunity, cross-account profile/project modification, duplicate and concurrent applications, missing CSRF tokens, unauthorized administration, invalid URLs, oversized fields, and invalid registration. It compares persisted database state, not just frontend messages.
 
-El lint PHP local está en evidence/php-lint-2026-11-25-final.txt y el de las ramas feature en evidence/php-lint-target-branch-2026-11-25.txt y evidence/php-lint-final-verification-branch-2026-11-25.txt. Después de integrar PR #29, se clonó develop en limpio al commit 26053c87c4bbb26f9cea39c6326bc2afa5cc9f34. La instalación/seed y la suite dieron 208 aprobadas, 0 fallidas. El log y comprobaciones de runtime, SQL, CDN, ausencia de Node y estado limpio están en evidence/test-run-clean-clone-final-develop-2026-11-25.txt y evidence/clean-clone-final-check-2026-11-25.txt. El PHP activo coincide con la versión integrada en PR #28; PR #29 y PR #30 cambian documentación y evidencia, no el runtime.
+A controlled mutation removed the password minimum rule; two checks failed as expected (206 passed, 2 failed). The rule was restored before the accepted run. This deliberate failed run is not counted as a passing result; its log is `docs/evidence/test-run-password-mutation-2026-11-25.txt`.
 
-## Pruebas manuales y diseño responsive
+## Browser acceptance and persistence
 
-Se documentan doce recorridos manuales con ID, acción, resultado esperado, resultado obtenido, evidencia y estado; cuatro son casos negativos. Los recorridos incluyen las tres funciones de usuario y sus permisos. La página se midió a 1280×900, 768×900 y 390×844; la anchura de documento fue 1265, 753 y 375 px, respectivamente, sin desbordamiento horizontal.
+The clean local clone ran the publisher → student → publisher → student → administrator flow. Publisher Mariana created opportunity #8; student Ana applied; the publisher accepted; Ana saw the updated status; the administrator opened the global dashboard. The accepted application persisted in SQLite after navigation/restart, and SQLite integrity was OK. Full evidence: `docs/evidence/clean-clone-2026-12-02.txt` and `docs/evidence/screenshot-index.md`.
 
-Las capturas del navegador fueron auténticas y se mostraron durante la revisión visual, pero no se exportaron como archivos de imagen. Por ello, no se afirman archivos PNG/JPEG dentro del repositorio. Tampoco se incluye un registro bruto de PHP 8.3.6; ese resultado se distingue como reporte independiente.
+The browser checked the catalog at 1440×900, 1280×800, 768×1024 and 390×844 without horizontal overflow. Other screens were inspected at desktop size only. With HTTPS blocked, local CSS, JavaScript, and Tailwind assets returned 200; Google Fonts returned 503 and the local font fallback worked. The mobile menu opened at 390×844.
 
-## Límites
+## Manual-case coverage and limitations
 
-La suite es de integración funcional, no prueba de carga ni auditoría formal de accesibilidad. La concurrencia comprueba que una carrera sobre la misma oportunidad mantiene una sola postulación. Tailwind Browser CDN 4.3.5 y Google Fonts necesitan conexión para renderizar la capa visual; la lógica de dominio y persistencia corre localmente.
+Twelve manual cases are recorded in `docs/manual-tests-revision-2.md`, including four negative cases. Authentic screenshots for major student, publisher, administrator, validation, and rejection screens are indexed in `docs/evidence/screenshot-index.md`. The latest fresh evidence is dated December 2.
+
+The integration branch based on the canonical remote `develop` was freshly tested on December 2: 208 passed, 0 failed, with all 10 PHP files passing syntax validation. Exact logs are `docs/evidence/test-run-2026-12-02-integration.txt` and `docs/evidence/php-lint-2026-12-02-integration.txt`. Browser verification covered 20 screens at each of four required viewport sizes with zero horizontal overflow and no console/page errors; see `docs/responsive-verification.md`. Remote final-release clean-clone acceptance will be recorded after the release PR is merged. No formal load test or full accessibility audit was run. Physical devices were not used.

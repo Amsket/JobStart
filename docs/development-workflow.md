@@ -1,14 +1,17 @@
-# Flujo de desarrollo
+# Flujo de ramas y pull requests
 
-## Ramas
+## Reglas de entrega
 
-- develop: integración de cambios de la revisión.
-- feature/*: trabajo acotado creado desde develop actualizado y propuesto mediante PR hacia develop.
-- release/*: preparación de una versión final mediante PR hacia master.
-- master: se conserva la línea histórica; no recibe commits directos.
+- `master` conserva la línea de producción y recibe entregas solo desde una rama `release/*` por pull request.
+- `develop` integra funciones terminadas.
+- Cada rama `feature/*` se crea desde `develop` y se integra mediante un PR con objetivo, archivos, pruebas y límites conocidos.
+- Una release usa una rama `release/*` creada desde `develop`; el PR de release apunta a `master`. La sincronización a `develop`, si se requieren cambios de release, también se hace mediante PR y no reescribiendo historia.
+- Los commits locales son normales, descriptivos y verificables. No se simulan revisiones ni participación humana.
 
-## Revisión 2 observada
+## Estado de esta copia
 
-PR #28 integró PHP + SQLite en develop con merge commit b3c21e398dba96260bd90371e442f192165cc54e. feature/rev2-academic-evidence se creó desde ese commit y PR #29 integró la matriz académica y la primera evidencia de clonación. Después, feature/rev2-final-verification nació desde develop 26053c87c4bbb26f9cea39c6326bc2afa5cc9f34 para actualizar registros de compatibilidad, Issues y verificación final; su PR #30 es documental y no altera el runtime.
+Este repositorio PHP no tiene remoto configurado. `develop` integra dos ramas locales de feature mediante merges no fast-forward (`8a959f9` y `19f4b00`); `master` quedó sin cambios (`25ac1d7`). El trabajo fuente también se conserva en `feature/php-transaction-schema`. Esas integraciones locales permiten revisar la secuencia de commits, pero no cuentan como PR ni participación de GitHub. No hay despliegue. Para el estado y el plan del repositorio original, consulta [github-integration-plan.md](github-integration-plan.md).
 
-El repositorio no exige checks ni review para develop al momento de esta inspección. La ausencia de revisión humana queda declarada; no se atribuyen aprobaciones a la asistencia automatizada. La autoría de los commits existentes se conserva.
+## Revisión antes de integrar
+
+Antes de fusionar un PR deben pasar PHP lint, la suite de integración, pruebas manuales aplicables, `git diff --check` y revisión de los documentos afectados. El autor registra los resultados reales. Una revisión técnica de IA se identifica como tal; no sustituye una aprobación de otra persona.
