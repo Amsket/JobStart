@@ -1,51 +1,37 @@
 # JobStart
 
-Plataforma universitaria en español para conectar estudiantes con prácticas, proyectos, servicio social y voluntariado. La aplicación usa PHP nativo, SQLite mediante PDO, HTML5, clases de utilidad Tailwind CSS, CSS propio mínimo y JavaScript nativo.
+Plataforma web en español para que estudiantes presenten su perfil y portafolio, encuentren oportunidades formativas y consulten el estado de sus postulaciones. Publicadores administran sus oportunidades y revisan candidaturas; administración gestiona el catálogo global.
 
-## Requisitos y versiones verificadas
+## Tecnología y requisitos
 
-- PHP 8.3.6: la reauditoría académica independiente reportó una ejecución exitosa. No se recibió su registro de consola y esa versión no está instalada en esta máquina.
-- PHP 8.6.0: verificación local reproducida; PDO SQLite, mbstring, sesiones y demás extensiones requeridas disponibles.
-- SQLite 3.35 o posterior para migrar el esquema histórico; navegador moderno.
-- Tailwind CSS Browser 4.3.5 está incluido localmente. Plus Jakarta Sans se solicita a Google Fonts si hay conexión; sin ella se usa la tipografía sans-serif del sistema.
+- PHP 8.x con PDO SQLite, `mbstring` y sesiones.
+- SQLite 3.35 o posterior para ejecutar la migración del esquema.
+- Navegador moderno.
+- PHP 8.6.0 y SQLite 3.54.1 se verificaron en la aceptación final. También existe un reporte independiente de PHP 8.3.6, sin registro bruto disponible.
+- Tailwind CSS Browser 4.3.5 se sirve desde los activos locales del proyecto. Google Fonts es opcional y tiene alternativa tipográfica local.
 
-La compatibilidad observada se limita a esas dos verificaciones: PHP 8.3.6 está reportado independientemente y PHP 8.6.0 se ejecutó localmente. No se afirma haber probado otras versiones. El código no necesita Node.js, npm, Composer, frameworks, compilación ni dependencias de servidor.
+## Instalación y ejecución
 
-## Instalación e inicio
-
-Desde la raíz de una clonación limpia, ejecuta:
+Clona la rama estable y entra al directorio:
 
 ```sh
+git clone --branch master --single-branch https://github.com/Amsket/JobStart.git
+cd JobStart
 php -S 127.0.0.1:8001 -t public public/router.php
 ```
 
-Abre http://127.0.0.1:8001. La primera solicitud crea la base SQLite, aplica database/schema.sql y carga database/seed.sql únicamente si la base está vacía. La aplicación no elimina ni reinicia bases con datos existentes. Tailwind y la aplicación funcionan sin Internet; la fuente web es opcional.
+Abre <http://127.0.0.1:8001>. En la primera solicitud se inicializa SQLite y se carga la semilla sintética solo si la base está vacía. Por defecto, la aplicación usa `storage/jobstart.sqlite`.
 
-Para aislar la base:
-
-```sh
-JOBSTART_DB=/ruta/local/jobstart.sqlite php -S 127.0.0.1:8001 -t public public/router.php
-```
-
-Para preparar la demostración sintética de forma repetible y mantenerla separada de la base habitual:
+Para iniciar la demo aislada con cuentas, publicaciones y postulaciones sintéticas:
 
 ```sh
 php scripts/reset-demo.php
 JOBSTART_DB="$PWD/storage/demo.sqlite" php -S 127.0.0.1:8001 -t public public/router.php
 ```
 
-Ese reinicio solo toca `storage/demo.sqlite`; consulta [`emergency-recovery.md`](docs/emergency-recovery.md) antes de restablecer datos.
+El restablecimiento solo modifica `storage/demo.sqlite`. No elimina la base de datos habitual.
 
-Para ejecutar la verificación automatizada:
-
-```sh
-env TZ=UTC php tests/integration.php
-find app public tests -name '*.php' -print0 | xargs -0 -n1 php -l
-```
-
-La suite crea su propio servidor HTTP y archivos temporales, verifica una respuesta HTTP 2xx al iniciar y tras reiniciar el proceso, y falla explícitamente si el servidor no está listo dentro del límite configurado. No utiliza la base de demostración del puerto 8001.
-
-## Cuentas ficticias
+## Cuentas de demostración
 
 | Rol | Correo | Contraseña |
 | --- | --- | --- |
@@ -56,56 +42,58 @@ La suite crea su propio servidor HTTP y archivos temporales, verifica una respue
 | Publicador | diego@jobstart.local | Empresa2026! |
 | Administración | admin@jobstart.local | Admin2026Seguro! |
 
-Los datos de demostración son sintéticos. El registro público solo crea cuentas estudiantiles; los roles de publicador y administración no pueden elegirse desde el navegador.
+Todas las cuentas y registros de ejemplo son ficticios. El registro abierto crea únicamente cuentas estudiantiles.
 
 ## Funcionalidades
 
-- Estudiantes: registro, autenticación, cierre de sesión, perfil editable, biografía, habilidades, enlaces, portafolio con operaciones completas, catálogo y filtros, postulación única y seguimiento de estados pendiente, aceptada y rechazada.
-- Publicadores: perfil de organización, gestión de sus publicaciones, inspección de perfiles y portafolios y decisión sobre postulaciones propias.
-- Administración: gestión global de oportunidades y postulaciones.
-- Reglas: enlaces HTTP/HTTPS validados, fecha y campos validados en el servidor, entradas excesivas rechazadas con mensaje explícito, propiedad comprobada, protección CSRF, transacciones, sin solicitudes duplicadas ni postulaciones para oportunidades cerradas o vencidas.
-- Enriquecimiento propio: una estadística cuenta oportunidades abiertas que cierran hoy o durante los siguientes siete días; se calcula con SQLite.
+- Registro, autenticación y edición del perfil estudiantil con biografía, habilidades y enlaces profesionales.
+- Portafolio con creación, edición, eliminación y enlaces de evidencia.
+- Catálogo con búsqueda y filtros de tecnología, tipo, modalidad y fecha.
+- Postulaciones únicas y seguimiento de estados pendiente, aceptada y rechazada.
+- Administración de oportunidades por publicadores con control de propiedad.
+- Gestión global de oportunidades y postulaciones por administración.
+- Validación en servidor, control de sesiones, CSRF, consultas PDO preparadas, escape HTML, transacciones y restricciones SQLite.
 
-No incluye contratación, nómina, salarios ni pagos.
+JobStart no realiza contratación, pagos, nómina ni gestión de salarios.
 
-## Presentación y ausencia de API externa
+## Pruebas
 
-La implementación usa Tailwind CSS Browser 4.3.5 desde `public/assets/tailwind-browser-4.3.5.js`, con licencia MIT incluida en `public/assets/TAILWIND-LICENSE.txt`. No necesita descargar el compilador al abrir la aplicación. La fuente Plus Jakarta Sans se solicita a Google Fonts como mejora visual; las fuentes de sistema sirven de alternativa local. Las cuentas, perfiles, publicaciones y postulaciones se procesan localmente.
+Ejecuta la suite de integración y la validación de sintaxis desde la raíz:
 
-No se consume una API externa porque las operaciones centrales no la necesitan. Los enlaces profesionales se capturan manualmente; enviar perfiles o postulaciones a un tercero no aporta una función esencial y expondría datos personales. La estadística calculada desde SQLite satisface el criterio de enriquecimiento sin simular una API.
+```sh
+env TZ=UTC php tests/integration.php
+find app public tests scripts -name '*.php' -print0 | xargs -0 -n1 php -l
+```
 
-## Resultados y límites de evidencia
+La suite crea su propia base y servidor temporal; no usa la base de demostración.
 
-En la verificación final del 2 de diciembre de 2026, el clon de GitHub `v1.0.0` pasó 208 pruebas y todos los PHP lint. Cinco corridas históricas previas también reportaron 208/208. Una prueba de sensibilidad quitó temporalmente la validación mínima de contraseña, produjo dos fallos esperados y restauró el código. La reauditoría PHP 8.3.6 fue reportada independientemente; su registro bruto no está disponible y no se afirma reproducida.
+## Organización del repositorio
 
-La entrega de Revisión 2 registró 12 recorridos manuales históricos. La comprobación final revisó 20 rutas de todas las áreas y roles en 1440×900, 1280×800, 768×1024 y 390×844 (80 mediciones); no se detectó desbordamiento horizontal. Capturas auténticas y métricas están en `docs/evidence/responsive/`.
+- `app/`: seguridad, acceso a datos, reglas de negocio y vistas.
+- `public/`: punto de entrada, enrutador y activos del navegador.
+- `database/`: esquema y semilla SQLite.
+- `scripts/`: restablecimiento acotado de la demo.
+- `tests/`: suite de integración.
+- `docs/`: arquitectura, manual, requisitos, pruebas, seguridad, entrega y guías de presentación.
+- `output/pdf/`: informe académico final.
 
-La suite se volvió a ejecutar el 2 de diciembre de 2026 después de los cambios de soporte offline; el registro actual, PHP lint y runtime están en `docs/evidence/`. Los recorridos de navegador nuevos y sus límites están en `docs/test-matrix.md`. Con solicitudes HTTPS bloqueadas, el catálogo y el menú siguieron funcionando; Google Fonts fue la única solicitud externa y recibió 503.
+## Documentación
+
+- [Arquitectura y modelo de datos](docs/architecture.md)
+- [Manual de usuario](docs/user-manual.md)
+- [Trazabilidad de requisitos](docs/requirements-traceability.md)
+- [Revisión de seguridad](docs/security-review.md)
+- [Matriz y resultados de pruebas](docs/test-matrix.md), [resultados](docs/test-results.md)
+- [Guion de demostración](docs/demo-guide.md), [defensa técnica](docs/technical-defense.md) y [recuperación](docs/emergency-recovery.md)
+- [Verificación de release](docs/release-verification.md)
+- [Índice de evidencia](docs/evidence/README.md)
+- [Informe técnico final](docs/ENTREGA_REVISION_FINAL.md)
+- [Informe académico PDF](output/pdf/ENTREGA_REVISION_FINAL.pdf)
 
 ## Release actual
 
-El repositorio canónico es [Amsket/JobStart](https://github.com/Amsket/JobStart). El release PHP 1.0.0 está integrado en `master` y publicado como [`v1.0.0`](https://github.com/Amsket/JobStart/releases/tag/v1.0.0). La etiqueta anterior se conserva como `legacy-node-v1.0.0`; la documentación y evidencia de esa implementación están preservadas en el [archivo histórico Node.js](docs/archive/legacy-node/INDEX.md). Ese contenido no es una guía para la aplicación PHP actual. La instalación desde un clon limpio del tag pasó 208 pruebas y PHP lint. Consulta [la verificación de release](docs/release-verification.md) y [el informe final](docs/ENTREGA_REVISION_FINAL.md).
+La rama estable es `master`; el release `v1.0.0` corresponde a la aplicación PHP verificada. Consulta [las notas de release](docs/RELEASE_1.0.0.md) y [la verificación del repositorio](docs/release-verification.md).
 
-## Documentación académica
+## Alcance y limitaciones
 
-- Arquitectura y modelo relacional: docs/architecture.md
-- Historias y criterios de aceptación: docs/user-stories.md
-- Matriz automatizada: docs/test-matrix.md
-- Casos manuales: docs/manual-tests-revision-2.md
-- Trazabilidad histórica de Revisión 2: docs/rubric-review.md
-- Trazabilidad de requisitos basada en la guía oficial: docs/requirements-traceability.md
-- Informe de entrega: docs/ENTREGA_REVISION_FINAL.md
-- Final technical delivery report (English, PDF): [output/pdf/ENTREGA_REVISION_FINAL.pdf](output/pdf/ENTREGA_REVISION_FINAL.pdf)
-- Revisión de seguridad: docs/security-review.md
-- Matriz de pruebas del lanzamiento: docs/test-matrix.md
-- Resultados: docs/test-results.md
-- Guion de demostración: docs/demo-guide.md
-- Resolución de defectos: docs/defect-resolution-log.md
-- Integración GitHub: docs/github-integration-plan.md
-- Evidencia de pruebas: docs/evidence/README.md
-- Flujo de ramas y PR: docs/development-workflow.md
-- Manual de usuario: docs/user-manual.md
-- Defensa técnica: docs/technical-defense.md
-- Recuperación de demostración: docs/emergency-recovery.md
-- Estado de publicación: docs/release-verification.md
-- Verificación responsive completa: docs/responsive-verification.md
+La aplicación está preparada para ejecución local y demostración académica. No se ha desplegado como servicio público ni se han realizado pruebas de carga o una auditoría formal de accesibilidad. Las oportunidades, perfiles y postulaciones de la semilla son sintéticos.

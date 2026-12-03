@@ -44,7 +44,7 @@ La suite `tests/integration.php` inicia un servidor PHP, hace peticiones HTTP co
 
 ## ¿Cómo se ramifica y libera?
 
-El flujo de release se completó en el repositorio canónico `Amsket/JobStart`: PR #31 integró la línea PHP a `develop`, PR #32 avanzó la rama existente `release/1.0.0` mediante un merge normal, y PR #33 integró esa rama a `master`. El `v1.0.0` Node original se conserva con el nombre `legacy-node-v1.0.0`; el nuevo tag anotado `v1.0.0` apunta al commit PHP probado en master. La corrección fue autorizada y se documenta en el release y en `docs/release-verification.md`.
+El flujo requerido se completó en `Amsket/JobStart`: PR #31 integró el trabajo en `develop`, PR #32 actualizó `release/1.0.0` mediante un merge normal y PR #33 llevó el release verificado a `master`. El tag anotado `v1.0.0` apunta al commit PHP probado. Los PR de documentación posteriores conservaron la misma aplicación y el tag.
 
 ## Límites y mejoras posibles
 
