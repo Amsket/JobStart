@@ -76,15 +76,15 @@ No se consume una API externa porque las operaciones centrales no la necesitan. 
 
 ## Resultados y límites de evidencia
 
-En la verificación histórica del 25 de noviembre de 2026, PHP 8.6.0 completó cinco corridas consecutivas: 208 aprobadas y cero fallidas en cada corrida. La prueba de sensibilidad a la validación de contraseña quitó temporalmente la regla, produjo dos fallos esperados y se restauró la implementación; la aceptación desde clonación local limpia se documenta en `docs/release-verification.md`; aún no se pudo clonar la URL remota de entrega. La reauditoría independiente reportó PHP 8.3.6 exitoso, sin registro bruto disponible en este repositorio.
+En la verificación final del 2 de diciembre de 2026, el clon de GitHub `v1.0.0` pasó 208 pruebas y todos los PHP lint. Cinco corridas históricas previas también reportaron 208/208. Una prueba de sensibilidad quitó temporalmente la validación mínima de contraseña, produjo dos fallos esperados y restauró el código. La reauditoría PHP 8.3.6 fue reportada independientemente; su registro bruto no está disponible y no se afirma reproducida.
 
-La entrega de Revisión 2 registró 12 recorridos manuales históricos. En esta comprobación se hicieron nuevos recorridos por navegador y se archivaron capturas auténticas en `docs/evidence/screenshots/`. El catálogo se revisó a 1440×900, 1280×800, 768×1024 y 390×844, sin desbordamiento horizontal. Las otras pantallas se capturaron en desktop; la inspección móvil de todas ellas sigue pendiente.
+La entrega de Revisión 2 registró 12 recorridos manuales históricos. La comprobación final revisó 20 rutas de todas las áreas y roles en 1440×900, 1280×800, 768×1024 y 390×844 (80 mediciones); no se detectó desbordamiento horizontal. Capturas auténticas y métricas están en `docs/evidence/responsive/`.
 
 La suite se volvió a ejecutar el 2 de diciembre de 2026 después de los cambios de soporte offline; el registro actual, PHP lint y runtime están en `docs/evidence/`. Los recorridos de navegador nuevos y sus límites están en `docs/test-matrix.md`. Con solicitudes HTTPS bloqueadas, el catálogo y el menú siguieron funcionando; Google Fonts fue la única solicitud externa y recibió 503.
 
 ## Release actual
 
-El repositorio canónico es [Amsket/JobStart](https://github.com/Amsket/JobStart). El PHP está en proceso de integración mediante ramas y PR; `master` y `v1.0.0` aún apuntan al release Node histórico hasta completar el flujo académico autorizado. El tag original se conserva como `legacy-node-v1.0.0`. El estado publicado se actualizará aquí después de la aceptación desde un clon remoto limpio; consulta [la verificación de release](docs/release-verification.md) y [el informe final](docs/ENTREGA_REVISION_FINAL.md).
+El repositorio canónico es [Amsket/JobStart](https://github.com/Amsket/JobStart). El release PHP 1.0.0 está integrado en `master` y publicado como [`v1.0.0`](https://github.com/Amsket/JobStart/releases/tag/v1.0.0). La etiqueta Node histórica se conserva como `legacy-node-v1.0.0`; el tag y las notas anteriores se archivaron. La instalación desde un clon limpio del tag pasó 208 pruebas y PHP lint. Consulta [la verificación de release](docs/release-verification.md) y [el informe final](docs/ENTREGA_REVISION_FINAL.md).
 
 ## Documentación académica
 
