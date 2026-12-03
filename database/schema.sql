@@ -1,76 +1,82 @@
-PRAGMA foreign_keys = ON;
-
-CREATE TABLE IF NOT EXISTS usuarios (
-  id TEXT PRIMARY KEY,
-  nombre TEXT NOT NULL,
-  correo TEXT NOT NULL UNIQUE COLLATE NOCASE,
-  clave_hash TEXT NOT NULL,
-  rol TEXT NOT NULL CHECK (rol IN ('estudiante', 'publicador', 'administrador')),
-  creado_en TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+CREATE TABLE users (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL CHECK(length(trim(name)) BETWEEN 2 AND 100),
+    email TEXT NOT NULL COLLATE NOCASE UNIQUE,
+    password_hash TEXT NOT NULL,
+    role TEXT NOT NULL CHECK(role IN ('student', 'publisher', 'admin')),
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE IF NOT EXISTS perfiles (
-  usuario_id TEXT PRIMARY KEY REFERENCES usuarios(id) ON DELETE CASCADE,
-  biografia TEXT NOT NULL DEFAULT '',
-  github_url TEXT NOT NULL DEFAULT '',
-  portafolio_url TEXT NOT NULL DEFAULT '',
-  linkedin_url TEXT NOT NULL DEFAULT '',
-  actualizado_en TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+CREATE TABLE student_profiles (
+    user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    bio TEXT NOT NULL DEFAULT '' CHECK(length(bio) <= 1200),
+    updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE IF NOT EXISTS habilidades (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  usuario_id TEXT NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
-  nombre TEXT NOT NULL,
-  UNIQUE (usuario_id, nombre)
+CREATE TABLE student_skills (
+    id INTEGER PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    name TEXT NOT NULL CHECK(length(trim(name)) BETWEEN 1 AND 50),
+    UNIQUE(user_id, name)
 );
 
-CREATE TABLE IF NOT EXISTS proyectos (
-  id TEXT PRIMARY KEY,
-  usuario_id TEXT NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
-  titulo TEXT NOT NULL,
-  descripcion TEXT NOT NULL,
-  tecnologias TEXT NOT NULL DEFAULT '',
-  repositorio_url TEXT NOT NULL DEFAULT '',
-  evidencia_url TEXT NOT NULL DEFAULT '',
-  creado_en TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  actualizado_en TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+CREATE TABLE professional_links (
+    id INTEGER PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    label TEXT NOT NULL CHECK(length(trim(label)) BETWEEN 1 AND 30),
+    url TEXT NOT NULL CHECK(length(url) <= 300),
+    UNIQUE(user_id, label)
 );
 
-CREATE TABLE IF NOT EXISTS oportunidades (
-  id TEXT PRIMARY KEY,
-  publicador_id TEXT NOT NULL REFERENCES usuarios(id) ON DELETE RESTRICT,
-  titulo TEXT NOT NULL,
-  organizacion TEXT NOT NULL,
-  tipo TEXT NOT NULL,
-  modalidad TEXT NOT NULL,
-  descripcion TEXT NOT NULL,
-  fecha_cierre TEXT NOT NULL,
-  estado TEXT NOT NULL DEFAULT 'publicada' CHECK (estado IN ('publicada', 'cerrada')),
-  creado_en TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  actualizado_en TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+CREATE TABLE publisher_profiles (
+    user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    organization TEXT NOT NULL CHECK(length(trim(organization)) BETWEEN 2 AND 120),
+    website TEXT NOT NULL DEFAULT '' CHECK(length(website) <= 300)
 );
 
-CREATE TABLE IF NOT EXISTS oportunidad_habilidades (
-  oportunidad_id TEXT NOT NULL REFERENCES oportunidades(id) ON DELETE CASCADE,
-  nombre TEXT NOT NULL,
-  PRIMARY KEY (oportunidad_id, nombre)
+CREATE TABLE portfolio_projects (
+    id INTEGER PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    title TEXT NOT NULL CHECK(length(trim(title)) BETWEEN 2 AND 100),
+    summary TEXT NOT NULL CHECK(length(trim(summary)) BETWEEN 2 AND 700),
+    url TEXT NOT NULL DEFAULT '' CHECK(length(url) <= 300),
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+CREATE INDEX portfolio_projects_user_idx ON portfolio_projects(user_id, created_at DESC);
 
-CREATE TABLE IF NOT EXISTS postulaciones (
-  id TEXT PRIMARY KEY,
-  oportunidad_id TEXT NOT NULL REFERENCES oportunidades(id) ON DELETE CASCADE,
-  estudiante_id TEXT NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
-  mensaje TEXT NOT NULL,
-  estado TEXT NOT NULL DEFAULT 'pendiente' CHECK (estado IN ('pendiente', 'aceptada', 'rechazada')),
-  creada_en TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  actualizada_en TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  UNIQUE (oportunidad_id, estudiante_id)
+CREATE TABLE opportunities (
+    id INTEGER PRIMARY KEY,
+    owner_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    title TEXT NOT NULL CHECK(length(trim(title)) BETWEEN 5 AND 120),
+    organization TEXT NOT NULL CHECK(length(trim(organization)) BETWEEN 2 AND 120),
+    category TEXT NOT NULL CHECK(length(trim(category)) BETWEEN 2 AND 60),
+    opportunity_type TEXT NOT NULL DEFAULT 'proyecto' CHECK(opportunity_type IN ('practica', 'proyecto', 'servicio_social', 'voluntariado')),
+    technologies TEXT NOT NULL DEFAULT '' CHECK(length(technologies) <= 500),
+    location TEXT NOT NULL CHECK(length(trim(location)) BETWEEN 2 AND 100),
+    modality TEXT NOT NULL CHECK(modality IN ('remoto', 'hibrido', 'presencial')),
+    description TEXT NOT NULL CHECK(length(trim(description)) BETWEEN 30 AND 5000),
+    requirements TEXT NOT NULL DEFAULT '' CHECK(length(requirements) <= 3000),
+    closes_on TEXT NOT NULL CHECK(length(closes_on) = 10),
+    status TEXT NOT NULL DEFAULT 'open' CHECK(status IN ('open', 'closed', 'deleted')),
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+CREATE INDEX opportunities_catalog_idx ON opportunities(status, closes_on, category, modality);
+CREATE INDEX opportunities_filters_idx ON opportunities(status, opportunity_type, closes_on);
+CREATE INDEX opportunities_owner_idx ON opportunities(owner_id, created_at DESC);
 
-CREATE INDEX IF NOT EXISTS indice_oportunidades_cierre ON oportunidades(fecha_cierre);
-CREATE INDEX IF NOT EXISTS indice_oportunidades_publicador ON oportunidades(publicador_id);
-CREATE INDEX IF NOT EXISTS indice_postulaciones_estudiante ON postulaciones(estudiante_id, creada_en DESC);
-CREATE INDEX IF NOT EXISTS indice_postulaciones_oportunidad ON postulaciones(oportunidad_id, estado);
-CREATE INDEX IF NOT EXISTS indice_habilidades_nombre ON habilidades(nombre COLLATE NOCASE);
-CREATE INDEX IF NOT EXISTS indice_oportunidad_habilidades_nombre ON oportunidad_habilidades(nombre COLLATE NOCASE);
+CREATE TABLE applications (
+    id INTEGER PRIMARY KEY,
+    student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    opportunity_id INTEGER NOT NULL REFERENCES opportunities(id) ON DELETE CASCADE,
+    cover_letter TEXT NOT NULL DEFAULT '' CHECK(length(cover_letter) <= 1500),
+    status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending', 'accepted', 'rejected')),
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(student_id, opportunity_id)
+);
+CREATE INDEX applications_student_idx ON applications(student_id, created_at DESC);
+CREATE INDEX applications_opportunity_idx ON applications(opportunity_id, status, created_at DESC);
+
+PRAGMA user_version = 2;

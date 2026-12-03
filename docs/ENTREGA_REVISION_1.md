@@ -8,27 +8,27 @@
 
 ## 1. Proyecto, equipo, fecha y repositorio
 
-Proyecto individual de una persona. Nombre y matrícula: —. Fecha: Semana 1 – 19 nov 2026. Repositorio privado: [Amsket/JobStart](https://github.com/Amsket/JobStart). Rama de integración: `develop`. Demo pública: no disponible; se ejecuta localmente.
+Proyecto individual; nombre y matrícula: —. La aplicación se ejecuta localmente; no hay demo pública.
 
 ## 2. Objetivo de esta entrega
 
-Presentar el MVP local de JobStart para la revisión de la Semana 1: explorar oportunidades académicas breves, mostrar perfiles y proyectos estudiantiles, y documentar el modelo de datos, las pruebas y el recorrido de demostración.
+Presentar el MVP local: catálogo de oportunidades académicas breves, perfiles y proyectos estudiantiles, junto con el modelo de datos, las pruebas y una guía de demostración.
 
 ## 3. Funcionalidades implementadas
 
-Las historias se describen en [HISTORIAS_USUARIO.md](HISTORIAS_USUARIO.md). La versión local incluye las funcionalidades siguientes. El código base quedó en el commit inicial local; no se reconstruyeron ramas feature ni PR históricos para esas historias.
+Las historias están en [HISTORIAS_USUARIO.md](HISTORIAS_USUARIO.md). Las funciones de la tabla ya estaban en el commit base; no se crearon ramas o PR retroactivos para ellas.
 
 | Historia/Issue | Qué hace | Responsable | Rama feature | PR | Estado |
 | --- | --- | --- | --- | --- | --- |
-| HU-01 | Catálogo público de oportunidades abiertas con organización, tipo, modalidad y fecha de cierre. | Responsable único | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
-| HU-02 | Búsqueda por tecnología o habilidad y filtros por tipo y fecha. | Responsable único | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
-| HU-03 [#2](https://github.com/Amsket/JobStart/issues/2) | Perfil estudiantil con biografía, habilidades y enlaces, editable por su titular. | Responsable único | No separada; commit inicial local | [PR #1](https://github.com/Amsket/JobStart/pull/1) (test T-13 y evidencia; funcionalidad en commit base) | Implementada localmente; T-13 cubre aislamiento entre cuentas |
-| HU-04 | Alta, edición y eliminación de proyectos propios con enlaces validados. | Responsable único | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
-| HU-05 | Postulación con mensaje, estado pendiente y control de duplicados. | Responsable único | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
-| HU-06 | Consulta del estado de postulaciones del estudiante. | Responsable único | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
-| HU-07 | Creación y actualización de oportunidades por su publicador. | Responsable único | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
-| HU-08 | Cierre de convocatorias y aceptación o rechazo de postulaciones. | Responsable único | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
-| HU-09 | Administración de convocatorias por el rol administrador. | Responsable único | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
+| HU-01 | Catálogo público de oportunidades abiertas con organización, tipo, modalidad y fecha de cierre. | — (responsable único) | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
+| HU-02 | Búsqueda por tecnología o habilidad y filtros por tipo y fecha. | — (responsable único) | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
+| HU-03 [#2](https://github.com/Amsket/JobStart/issues/2) | Perfil estudiantil con biografía, habilidades y enlaces, editable por su titular. | — (responsable único) | No separada; commit inicial local | [PR #1](https://github.com/Amsket/JobStart/pull/1) (test T-13 y evidencia; funcionalidad en commit base) | Implementada localmente; T-13 cubre aislamiento entre cuentas |
+| HU-04 | Alta, edición y eliminación de proyectos propios con enlaces validados. | — (responsable único) | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
+| HU-05 | Postulación con mensaje, estado pendiente y control de duplicados. | — (responsable único) | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
+| HU-06 | Consulta del estado de postulaciones del estudiante. | — (responsable único) | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
+| HU-07 | Creación y actualización de oportunidades por su publicador. | — (responsable único) | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
+| HU-08 | Cierre de convocatorias y aceptación o rechazo de postulaciones. | — (responsable único) | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
+| HU-09 | Administración de convocatorias por el rol administrador. | — (responsable único) | No separada; commit inicial local | — (sin PR histórico) | Implementada localmente |
 
 ## 4. Instrucciones para ejecutar
 
@@ -75,6 +75,9 @@ La matriz T-01 a T-16 está en [PRUEBAS.md](PRUEBAS.md). La salida actual está 
 | T-11 | Enviar un cambio sin token CSRF. | El servidor rechaza la petición. | Aprobada | [salida de pruebas](evidencias/pruebas-16-2026-11-19.txt) |
 | T-12 | Borrar los datos del perfil propio. | Se eliminan el perfil, las habilidades y los proyectos; la cuenta permanece. | Aprobada | [salida de pruebas](evidencias/pruebas-16-2026-11-19.txt) |
 | T-13 | Manipular el ID de destino en la edición de perfil desde una segunda sesión. | El perfil ajeno permanece intacto; la sesión edita solo el propio. | Aprobada en API | [Salida de 16 pruebas](evidencias/pruebas-16-2026-11-19.txt) |
+| T-14 | El publicador rechaza una postulación pendiente. | El estudiante consulta el estado rechazado. | Aprobada en API y flujo browser. | [Salida de 16 pruebas](evidencias/pruebas-16-2026-11-19.txt) · [Panel](evidencias/15-panel-estados-resueltos.png) · [seguimiento](evidencias/16-seguimiento-tres-estados.png) |
+| T-15 | Guardar una URL de perfil con esquema javascript:. | El servidor la rechaza con HTTP 400 y mensaje de validación. | Aprobada en API y browser. | [Salida de 16 pruebas](evidencias/pruebas-16-2026-11-19.txt) · [captura](evidencias/17-url-invalida-rechazada.png) |
+| T-16 | Administrador edita convocatoria de otro publicador. | El cambio se guarda con rol administrador. | Aprobada en API. | [Salida de 16 pruebas](evidencias/pruebas-16-2026-11-19.txt) |
 
 ### Capturas del recorrido
 
@@ -105,10 +108,8 @@ La matriz T-01 a T-16 está en [PRUEBAS.md](PRUEBAS.md). La salida actual está 
 
 ## 8. Problemas conocidos, pendientes y riesgos
 
-- El repositorio privado está publicado en GitHub; master es la rama predeterminada y master, develop y las ramas feature usadas están publicadas.
-- PR #1 y PR #14 se integraron en develop. La autoevaluación asistida no es aprobación humana independiente.
-- Proyecto individual (un responsable); nombre y matrícula sin proporcionar (—). La contribución verificable se enlaza al historial de GitHub.
-- La salida automatizada actual cubre T-01 a T-16. Las capturas documentan recorridos browser y no sustituyen las pruebas de API.
+- El release v1.0.0 está publicado; los PR #1, #14 y #15 están integrados en `develop`, y #16 y #17 completaron el release y su sincronización. No hubo aprobación humana de pares.
+- Las 16 pruebas automatizadas y las capturas tienen sus límites descritos en la matriz; una captura no sustituye una prueba de API.
 - La implementación usa JavaScript de navegador, Node.js HTTP integrado y SQLite; la guía solo enumera PHP + SQLite, JavaScript + Firebase o PHP + SQLite + API externa. No usa Express, pero el stack Node.js + SQLite no está entre las opciones indicadas.
 - Node.js puede mostrar un aviso ExperimentalWarning para node:sqlite. Las sesiones son en memoria y se pierden al reiniciar el servidor.
 - Antes de publicar en Internet hacen falta HTTPS, almacenamiento de sesiones compartido, recuperación de contraseña y una política de privacidad.

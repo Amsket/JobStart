@@ -1,86 +1,83 @@
-# Entrega de revisión 2
+# Plantilla de entrega — Revisión 2
 
-**Proyecto:** JobStart  
-**Equipo e integrantes:** Proyecto individual (1 integrante); nombre y matrícula: —  
-**Revisión/fecha:** Semana 2 – 26 nov 2026 (material preparado antes de la fecha; revisión no realizada)  
-**Repositorio GitHub:** [Amsket/JobStart](https://github.com/Amsket/JobStart)  
-**Rama de integración:** develop  
-**URL de demostración:** No disponible; aplicación local en http://127.0.0.1:3000
+> Documento histórico de 25–26 de noviembre de 2026. No describe por sí solo la release final del 2 de diciembre. Ver `ENTREGA_REVISION_FINAL.md` y `release-verification.md` para el estado actual.
 
-## 1. Proyecto, equipo, fecha y repositorio
+Plantilla completada con los campos de las páginas 32–33 de la guía oficial. Los enlaces a PR/issues indican lo que existe o queda autorizado localmente; no se presentan enlaces futuros como artefactos publicados.
 
-Proyecto individual de una persona. Nombre y matrícula: —. Revisión de semana 2: 26 nov 2026, fecha futura respecto de esta preparación. Repositorio privado: [Amsket/JobStart](https://github.com/Amsket/JobStart). Rama de integración: `develop`. Demo pública: no disponible; ejecución local.
+**Proyecto:** JobStart-PHP — remediación PHP + SQLite para JobStart
 
-## 2. Objetivo de esta entrega
+**Equipo e integrantes:** Proyecto individual según los registros históricos visibles de GitHub. Titular estudiante: Karlos Demian Flores Pineda; matrícula: completar por el titular, porque no aparece confirmada en este repositorio. Codex/Moon participó como asistencia de IA para implementación, pruebas y documentación; no es integrante humano. No se registró revisión humana independiente en esta remediación.
 
-Preparar la revisión de persistencia, operaciones de escritura/lectura, permisos, estados de postulaciones y validaciones. Este documento se preparó por anticipado. No afirma que la revisión del 26 de noviembre ya se haya realizado.
+**Revisión / fecha:** Revisión 2 / 26 de noviembre de 2026
 
-## 3. Funcionalidades implementadas
+**Repositorio GitHub:** [Amsket/JobStart](https://github.com/Amsket/JobStart), privado. La copia PHP independiente está solo local y aún no se integró ni publicó.
+
+**Rama de integración:** `develop`; `master` recibe una release mediante PR desde `release/*` únicamente.
+
+**URL de demostración (si existe):** <http://127.0.0.1:8001> (solo local; no desplegada).
+
+## 1. Objetivo de esta entrega
+
+Persistir perfiles, portafolios, oportunidades y expresiones de interés; aplicar filtros por tecnología, tipo y fecha; reforzar validaciones y permisos; y corregir la gestión de transacciones para que la instalación y la semilla sean reproducibles.
+
+## 2. Funcionalidades implementadas
 
 | Historia/Issue | Qué hace | Responsable | Rama feature | PR | Estado |
 | --- | --- | --- | --- | --- | --- |
-| HU-03 [#2](https://github.com/Amsket/JobStart/issues/2) | Perfil, habilidades y enlaces del estudiante. | — (responsable único) | — (perfil en commit base; evidencia en feature) | [PR #1](https://github.com/Amsket/JobStart/pull/1) (evidencia; funcionalidad en commit base) | Implementado; el control por sesión está probado en T-13 |
-| HU-04 [#9](https://github.com/Amsket/JobStart/issues/9) | CRUD de proyectos propios con URL de repositorio/evidencia. | — (responsable único) | Incluido en el commit base | — (sin PR histórico) | Implementado; prueba automatizada y browser |
-| HU-05 [#11](https://github.com/Amsket/JobStart/issues/11) | Envío de interés a una oportunidad vigente. | — (responsable único) | Incluido en el commit base | — (sin PR histórico) | Implementado; flujo browser documentado |
-| HU-06 [#5](https://github.com/Amsket/JobStart/issues/5) | Consulta de postulaciones y sus estados. | — (responsable único) | feature/evidencias-finales | [PR #15](https://github.com/Amsket/JobStart/pull/15) (capturas; funcionalidad en commit base) | Implementado; estados visibles en browser |
-| HU-07 [#4](https://github.com/Amsket/JobStart/issues/4) | CRUD de oportunidades para publicadores. | — (responsable único) | Incluido en el commit base | — (sin PR histórico) | Implementado; autorización cubierta por pruebas |
-| HU-08 [#6](https://github.com/Amsket/JobStart/issues/6) | Cierre y resolución de postulaciones. | — (responsable único) | Incluido en el commit base local | [PR #14](https://github.com/Amsket/JobStart/pull/14) (cobertura de rechazo) | Implementado; rechazo cubierto en T-14 y en browser |
-| HU-09 [#12](https://github.com/Amsket/JobStart/issues/12) | Administración de oportunidades. | — (responsable único) | Incluido en el commit base local | [PR #14](https://github.com/Amsket/JobStart/pull/14) (cobertura admin) | Implementado; permiso cubierto en T-16 |
+| HU-E01–E04 / historias locales | Cuenta, perfil propio y CRUD del portafolio | Titular estudiante define y valida alcance; Codex/Moon (IA) implementó esta remediación | `feature/php-transaction-schema` local; sin push | No creado | Implementado local; suite ejecutada |
+| HU-E05 / #8 | Catálogo y filtros por modalidad, tecnología, tipo y fecha | Titular estudiante define y valida alcance; Codex/Moon (IA) implementó esta remediación | `feature/php-transaction-schema` local; sin push | No creado | Implementado local; suite y recorrido ejecutados |
+| HU-E06 / historias locales | Interés único y seguimiento de estados | Titular estudiante define y valida alcance; Codex/Moon (IA) implementó esta remediación | `feature/php-transaction-schema` local; sin push | No creado | Implementado local; suite ejecutada |
+| HU-P01–P03 / #13 | Perfil de organización, CRUD de oportunidad, inspección de candidatos y decisión terminal | Titular estudiante define y valida alcance; Codex/Moon (IA) implementó esta remediación | `feature/php-transaction-schema` local; sin push | No creado | Implementado local; suite y recorridos ejecutados |
+| HU-A01–A02 / #7/#13 | Administración global de oportunidades y postulaciones | Titular estudiante define y valida alcance; Codex/Moon (IA) implementó esta remediación | `feature/php-transaction-schema` local; sin push | No creado | Implementado local; suite y recorrido ejecutados |
+| HU-I01 | Indicador SQLite de cierres próximos dentro de siete días | Codex/Moon (IA) implementó; titular de proyecto autorizó el enriquecimiento | `feature/php-transaction-schema` local; sin push | No creado | Implementado y probado en instalación limpia |
 
-## 4. Instrucciones para ejecutar
+Los Issues #7, #8 y #13 existen en el repositorio original, pero no fueron modificados en esta ejecución. Consulta el [plan de integración](github-integration-plan.md).
 
-Desde la carpeta JobStart, con Node.js 22.5 o posterior y npm 10 o posterior:
+## 3. Instrucciones para ejecutar (paso a paso)
 
-1. Ejecutar npm install.
-2. Ejecutar npm run css.
-3. Ejecutar npm start.
-4. Abrir http://127.0.0.1:3000.
+1. **Requisitos y versiones.** PHP 8.x con `PDO`, `pdo_sqlite`, `mbstring` y sesiones; SQLite 3.35 o posterior para la migración v1→v2. La verificación ejecutada fue PHP 8.6.0 de Homebrew y SQLite 3.54.1; PHP 8.3 no está instalado. Internet solo es necesario para cargar Tailwind Browser CDN y Google Fonts.
+2. **Clonar repositorio.** En esta remediación, usa el checkout local `JobStart-PHP`; el árbol PHP no está publicado. Si se autoriza la integración, el destino histórico que conserva la revisión 1 es [Amsket/JobStart](https://github.com/Amsket/JobStart), con ramas feature desde `develop`.
+3. **Configurar dependencias/variables (sin secretos reales).** No hay dependencias Composer/npm. Opcional: establece `JOBSTART_DB=/ruta/local/jobstart.sqlite`; sin variable, usa `storage/jobstart.sqlite`. No se requieren secretos.
+4. **Inicializar SQLite.** Abre la app una vez: se ejecutan `database/schema.sql` y, si la base está vacía, `database/seed.sql`. No se borran bases preexistentes. Consulta [README](../README.md) para la semilla y contraseñas ficticias.
+5. **Ejecutar servidor.** Desde la raíz del checkout PHP: `php -S 127.0.0.1:8001 -t public public/router.php`.
+6. **Abrir URL y credenciales demo.** Visita <http://127.0.0.1:8001> y utiliza solo las cuentas `@jobstart.local` descritas en el README.
 
-El esquema se instala en SQLite al primer inicio. La base persistente queda en data/jobstart.sqlite; no la elimines al probar persistencia tras reiniciar.
+## 4. Modelo de datos y cambios en esta revisión
 
-## 5. Modelo de datos y cambios en esta revisión
+El modelo y las relaciones están en [architecture.md](architecture.md) y el SQL canónico en `database/schema.sql`. Esta revisión agrega tipo de oportunidad, etiquetas de tecnología/habilidad, perfil de organización y reglas para los estados de interés; elimina el campo de compensación de la base nueva y su migración; y añade la semilla sintética independiente `database/seed.sql`. Las postulaciones son únicas por estudiante/oportunidad, utilizan claves foráneas y preservan el historial al cerrar/eliminar lógicamente publicaciones.
 
-SQLite almacena usuarios, perfiles, habilidades, proyectos, oportunidades, habilidades requeridas y postulaciones. Las claves foráneas y la unicidad de oportunidad/estudiante están en [MODELO_DATOS.md](MODELO_DATOS.md) y [schema.sql](../database/schema.sql). No se modificó el esquema en esta revisión.
+## 5. Evidencia de pruebas
 
-## 6. Matriz de pruebas
+Se registran 12 pruebas manuales con los seis campos de la plantilla: 12 aprobadas, cuatro negativas y mediciones responsive sin desbordamiento a 1280×900, 768×900 y 390×844. La integración automatizada actual reporta 155 aprobadas y 0 fallidas; el lint de nueve archivos PHP no mostró errores. Resultados y límites en [test-results.md](test-results.md), [manual-tests-revision-2.md](manual-tests-revision-2.md) y `docs/evidence/`.
 
-Resultados automatizados actuales: T-01 a T-16 aprobadas. La matriz está en [PRUEBAS.md](PRUEBAS.md); resultados browser y límites están en [pruebas manuales](evidencias/pruebas-manuales-finales-2026-11-19.md).
-
-| ID | Acción | Resultado esperado | Resultado actual | Evidencia | Estado |
+| ID | Acción | Resultado esperado | Resultado obtenido | Evidencia | Estado |
 | --- | --- | --- | --- | --- | --- |
-| R2-T01 | Editar perfil/proyecto y enviar postulación; detener y reiniciar el servidor con la misma ruta SQLite. | Los cambios y la postulación persisten. | Perfil, proyecto y postulación se conservaron tras restart real en la misma base aislada. | [Registro manual](evidencias/pruebas-manuales-finales-2026-11-19.md), [antes](evidencias/10-perfil-proyecto-antes-reinicio.png), [después](evidencias/13-perfil-proyecto-despues-reinicio.png), [postulación](evidencias/07-postulacion-pendiente-persistida.png) | Verificada |
-| R2-T02 | Crear y editar un proyecto propio. | Los cambios se conservan y el proyecto se puede consultar. | Aprobada en API y en flujo browser. | [T-03](evidencias/pruebas-16-2026-11-19.txt), [proyecto](evidencias/10-perfil-proyecto-antes-reinicio.png) | Verificada |
-| R2-T03 | Publicador crea/edita oportunidad propia. | Se conserva el cambio. | Aprobada en API. | [T-07](evidencias/pruebas-16-2026-11-19.txt) | Verificada en API |
-| R2-T04 | Publicador modifica oportunidad ajena. | Se rechaza por permiso. | Aprobada en API. | [T-08](evidencias/pruebas-16-2026-11-19.txt) | Verificada en API |
-| R2-T05 | Estudiante intenta publicar oportunidad. | Se rechaza por rol. | Aprobada en API. | [T-04](evidencias/pruebas-16-2026-11-19.txt) | Verificada en API |
-| R2-T06 | Usuario intenta cambiar el perfil de otra cuenta. | La sesión solo modifica su propio perfil. | Aprobada en T-13; el API deriva el dueño de la sesión y no acepta ID objetivo. | [Salida de 16 pruebas](evidencias/pruebas-16-2026-11-19.txt) | Verificada en API |
-| R2-T07 | Enviar postulación repetida y a oportunidad vencida. | Rechazar ambos casos sin duplicar filas. | Aprobadas en API; duplicado también se observó en la interfaz. | [T-05 y T-06](evidencias/pruebas-16-2026-11-19.txt), [duplicado](evidencias/06-postulacion-duplicada.png) | Verificada |
-| R2-T08 | Transitar una postulación por pendiente, aceptada y rechazada. | Mostrar y persistir los tres estados. | Los tres estados se mostraron simultáneamente; el publicador aceptó y rechazó desde la interfaz. | [Registro manual](evidencias/pruebas-manuales-finales-2026-11-19.md), [tres estados](evidencias/16-seguimiento-tres-estados.png), [panel](evidencias/15-panel-estados-resueltos.png), [T-14](evidencias/pruebas-16-2026-11-19.txt) | Verificada |
-| R2-T09 | Guardar enlaces inválidos y fechas imposibles. | Mostrar validación y no persistir entradas incorrectas. | Perfil rechazó esquema no permitido; campo de repositorio rechazó URL mal formada en browser; T-15 verifica HTTP 400; T-10 cubre fecha imposible. | [URL perfil](evidencias/17-url-invalida-rechazada.png), [URL repositorio](evidencias/20-repositorio-invalido-rechazado.png), [T-10/T-15](evidencias/pruebas-16-2026-11-19.txt) | Verificada |
+| T-01 | Instalación vacía, esquema, seed, `integrity_check`, transacción y rollback. | Inicializa versión 2, persiste las seis cuentas demo y revierte filas parciales conservando la excepción. | Suite: todos estos checks aprobaron; fila parcial ausente y `integrity_check=ok`. | [`test-run-2026-11-25-remediation.txt`](evidence/test-run-2026-11-25-remediation.txt) | Aprobado |
+| T-02 | Intentar registrar una contraseña corta; comparar mensaje y base. **Negativa.** | Mostrar mínimo de 12 caracteres y no crear cuenta. | Mensaje exacto contrastado; no hay fila del correo. | Suite automatizada + caso M-09 | Aprobado |
+| T-03 | Como publicador secundario, intentar modificar una oportunidad ajena. **Negativa.** | Denegar la mutación y preservar título, estado y relaciones. | Ruta de edición denegada y POST cruzado sin cambio en SQLite. | Suite automatizada + caso M-11 | Aprobado |
+| T-04 | Convertir un timestamp UTC cercano a medianoche a fecha local. | Presentar 03:05 UTC como el día anterior en Ciudad de México. | La UI muestra 25/11/2026 para 26/11/2026 03:05 UTC. | Suite automatizada, check de zona horaria | Aprobado |
+| T-05 | Clonar el commit en una carpeta limpia y ejecutar la suite con `TZ=UTC`. | Inicializa archivos temporales y aprueba el conjunto completo sin base previa. | El checkout limpio ejecutó 155 checks; 0 fallidos. | [`test-run-clean-checkout-2026-11-25.txt`](evidence/test-run-clean-checkout-2026-11-25.txt) | Aprobado |
+| T-06 | Clonar el `develop` integrado localmente y repetir la suite bajo `TZ=UTC`. | La rama de integración es reproducible desde checkout limpio. | El commit local `19f4b00` ejecutó 155 checks; 0 fallidos. | [`test-run-develop-checkout-2026-11-25.txt`](evidence/test-run-develop-checkout-2026-11-25.txt) | Aprobado |
 
-## 7. GitHub: commits, Issues, PR y release
+## 6. GitHub: enlaces de commits, PR, issues y release
 
-- Repositorio: [Amsket/JobStart](https://github.com/Amsket/JobStart).
-- PR #1 y PR #14 están integrados en develop. La cobertura de pruebas adicional está en [PR #14](https://github.com/Amsket/JobStart/pull/14); su autoevaluación asistida no representa revisión humana independiente.
-- Issues de historias: [HU-01](https://github.com/Amsket/JobStart/issues/3), [HU-02](https://github.com/Amsket/JobStart/issues/8), [HU-03](https://github.com/Amsket/JobStart/issues/2), [HU-04](https://github.com/Amsket/JobStart/issues/9), [HU-05](https://github.com/Amsket/JobStart/issues/11), [HU-06](https://github.com/Amsket/JobStart/issues/5), [HU-07](https://github.com/Amsket/JobStart/issues/4), [HU-08](https://github.com/Amsket/JobStart/issues/6), [HU-09](https://github.com/Amsket/JobStart/issues/12).
-- PR #1 y PR #14 están integrados en develop. [PR #14](https://github.com/Amsket/JobStart/pull/14) añade cobertura automatizada; no se registra aprobación humana.
-- Issues de revisiones: [Review 2](https://github.com/Amsket/JobStart/issues/7), [entrega final](https://github.com/Amsket/JobStart/issues/10).
-- PR #15 documenta estas capturas y la matriz actualizada; PR #16 integró el paquete técnico v1.0.0 en master y el tag está publicado. La compatibilidad académica del stack sigue pendiente de decisión docente.
+- Estado real a 25/11/2026: `develop` del original en `f82da5efa95020dc79a91759ed4d1dfdcfc1321b`; `master` y tag histórico `v1.0.0` en `e11bd1f4187244fa0fed46d1450b4caec9fa03d2`.
+- No hay commits remotos de esta remediación, PR nuevos, Issues actualizados ni release nueva. El repositorio independiente `JobStart-PHP` sí tiene un ensayo local de dos integraciones: `feature/rev2-php-sqlite-foundation` se integró en `develop` por `8a959f9`, y `feature/rev2-filters-and-evidence` por `19f4b00`. Son merges locales, no PR de GitHub. `master` local (`25ac1d7`) no se cambió.
+- El plan propuesto usa dos PR feature integrados en `develop` y actualiza Issues existentes con evidencia. Revisión 2 no requiere una release. Para la evaluación final, se debe resolver la colisión histórica de `v1.0.0` descrita en el plan; no se mueve esa etiqueta ni se reescribe historia.
+- Enlaces y secuencia propuestos: [github-integration-plan.md](github-integration-plan.md). Requiere autorización para operaciones remotas.
 
-## 8. Problemas conocidos, pendientes y riesgos
+## 7. Problemas conocidos, pendientes y riesgos
 
-- El curso permite PHP + SQLite, JavaScript + Firebase o PHP + SQLite + API externa. Esta implementación usa JavaScript de navegador, Node.js con servidor HTTP propio y SQLite. No usa PHP ni Firebase y, aunque no usa Express ni otro framework, la opción Node.js + SQLite no coincide literalmente con los stacks permitidos. Esto puede afectar la evaluación de cumplimiento tecnológico. Requiere decisión docente antes de una migración importante.
-- Se verificó persistencia tras reinicio para perfil, proyecto y postulación; también aceptación/rechazo, duplicado y estados vacíos. En Chrome emulado a 390×844 se abrió Mi perfil desde la navegación móvil.
-- El suite cubre vencimiento, duplicado, acceso de publicador, CSRF, aislamiento entre estudiantes, URL con esquema no permitido, rechazo y permiso admin (T-06, T-08, T-13 a T-16).
-- Proyecto individual: no existe otro integrante para hacer revisión de pares. La autoevaluación asistida se identifica como tal, no como aprobación humana.
-- Evaluación de semana 2 pendiente hasta el 26 nov 2026; estos materiales se prepararon el 19 nov.
+- No se ejecutó la aplicación en PHP 8.3 ni en PHP 8.1–8.5; solo se confirmó PHP 8.6.0.
+- Las pruebas responsive cubrieron 1280×900, 768×900 y 390×844 sin desbordamiento; las capturas fueron mostradas durante la sesión, pero no se exportaron al repositorio.
+- Tailwind CDN y Google Fonts necesitan conectividad. La justificación para no consumir una API de dominio está en README y architecture.
+- Las ramas, PR, Issues y participación de GitHub de esta remediación están pendientes de autorización y ejecución; no hay aprobación humana independiente registrada.
+- Antes de entregar, completar el nombre y matrícula del estudiante responsable y añadir los enlaces reales a commits/PR/Issues una vez publicados.
 
-## 9. Participación por integrante
+## 8. Participación por integrante (tarea, commit y evidencia)
 
-| Integrante | Actividades realizadas | Evidencia |
-| --- | --- | --- |
-| — (responsable único; matrícula —) | Trabajo individual verificable en el historial; no se infieren aportaciones anteriores a los commits disponibles. | [Commit base](https://github.com/Amsket/JobStart/commit/5160bb1) · [PR #1](https://github.com/Amsket/JobStart/pull/1) · [PR #14](https://github.com/Amsket/JobStart/pull/14) · [PR #15](https://github.com/Amsket/JobStart/pull/15) · [PR #16](https://github.com/Amsket/JobStart/pull/16) |
+La evidencia histórica visible describe un proyecto individual y no registra compañeros ni revisión por pares humana independiente. El titular estudiante Karlos Demian Flores Pineda definió el objetivo, decisiones y límites de la tarea; Codex/Moon aportó con IA en código, pruebas y documentación local. Esa asistencia no se atribuye a una persona estudiante ni se presenta como peer review. La matrícula debe completarla el titular.
 
-## 10. Guion de demostración
+## 9. Guion de demostración (8–10 minutos en la revisión final)
 
-Usa el [guion de demostración](GUIA_DEMO.md) como base. Para esta revisión, mostrar guardar/recargar el perfil, CRUD de proyecto y oportunidad, rechazo de permisos, envío de postulación y estados. Registrar la ejecución manual solo después de realizarla.
+Consulta [demo-guide.md](demo-guide.md): catálogo y cuatro filtros; editar perfil y portafolio como estudiante; expresar interés y revisar estado; administrar organización y publicación como publicador; inspeccionar un candidato y resolver una solicitud; mostrar permisos y decisión global de administración; y enseñar persistencia, validez de enlaces y registros de prueba. El guion debe mostrar una escritura real y recargar la página antes de presentar el resultado.
