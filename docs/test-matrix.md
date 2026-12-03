@@ -1,12 +1,12 @@
 # Release Test Matrix
 
-Execution date: December 2, 2026. The official course guide confirms at least eight functional tests and three negative cases; coverage below exceeds that minimum.
+Execution date: December 2, 2026. The official guide (pp. 8–10) requires at least eight functional tests and three negative cases; the automated and manual coverage below exceeds that minimum. The final direct GitHub tag clone was `v1.0.0` at `154cad75b21fe87dc49fbfc557600fa1cb711aab`.
 
 ## Automated coverage
 
 | Area | Executed cases | Result | Evidence |
 |---|---|---|---|
-| Install and schema | Empty DB, v1→v2 migration, integrity and seed | Entire suite 208/208 | `docs/evidence/test-run-2026-12-02-final.txt` |
+| Install and schema | Empty DB, v1→v2 migration, integrity and seed | Entire suite 208/208 | `docs/evidence/final-tag/test-run-2026-12-02-final-tag.txt` |
 | Registration and authentication | Correct/incorrect password, session regeneration, invalid registration and submitted role | Pass | Integration suite |
 | Profile and portfolio | Length limits, safe URL, XSS, CRUD, access to another user’s project | Pass | Integration suite |
 | Catalog and filters | Search, literal SQL injection input, modality, technology, type and date | Pass | Suite and combined browser filter |
@@ -15,7 +15,7 @@ Execution date: December 2, 2026. The official course guide confirms at least ei
 | Publisher | Edit, close, candidates and ownership | Pass | Suite and browser screens |
 | Administrator | Global read/manage and other-role restrictions | Pass | Suite and admin browser screen |
 | Persistence | Actual restart of test server process | Rows remain; pass | Integration suite |
-| Syntax | `php -l` over `app`, `public`, `tests` and `scripts` | All files pass | `docs/evidence/php-lint-2026-12-02-final.txt` |
+| Syntax | `php -l` over `app`, `public`, `tests` and `scripts` | All files pass | `docs/evidence/final-tag/php-lint-2026-12-02-final-tag.txt` |
 
 ## Fresh manual browser scenarios
 
@@ -34,18 +34,18 @@ Execution date: December 2, 2026. The official course guide confirms at least ei
 | B-11 | Application rejected for closed/expired opportunity | VERIFIED | No database row inserted |
 | B-12 | HTTPS blocked; local styling and mobile menu remain functional | VERIFIED | Google Fonts fallback used |
 
-Fresh workflow, data checks and screenshots: `docs/evidence/clean-clone-2026-12-02.txt`, `docs/evidence/browser-workflow-2026-12-02.md`, and `docs/evidence/screenshot-index.md`.
+Fresh remote-tag workflow, database checks, and screenshots: `docs/evidence/final-tag/`, `docs/evidence/final-tag/remote-browser-workflow-2026-12-02.json`, and `docs/evidence/final-tag/screenshots/`.
 
 ## Responsive coverage
 
-| View | Catalog result | Other major screens |
-|---|---|---|
-| 1440×900 | Checked; no horizontal overflow | Screens captured/inspected |
-| 1280×800 | Checked; no horizontal overflow | Not fully checked |
-| 768×1024 | Checked; no horizontal overflow | Not fully checked |
-| 390×844 | Checked; no horizontal overflow; menu opens | Not fully checked |
+| Viewport | Public | Student | Publisher | Administrator | Result |
+|---|---:|---:|---:|---:|---|
+| 1440×900 | Checked | Checked | Checked | Checked | No horizontal overflow |
+| 1280×800 | Checked | Checked | Checked | Checked | No horizontal overflow |
+| 768×1024 | Checked | Checked | Checked | Checked | No horizontal overflow |
+| 390×844 | Checked | Checked | Checked | Checked | No horizontal overflow; mobile menu opened |
 
-The final-review UX estimate is 3/5 until remaining screens receive tablet/mobile review.
+Twenty public and role-specific routes were inspected at all four viewports (80 total). No browser page errors were observed; the direct admin denial intentionally returns HTTP 403. See `docs/responsive-verification.md` and authentic screenshots/metrics under `docs/evidence/responsive/`. The final-review UX estimate is 5/5 based on this browser emulation; no physical devices were used.
 
 ## Reproduction commands
 
@@ -54,4 +54,4 @@ env TZ=UTC php tests/integration.php
 find app public tests scripts -name '*.php' -print0 | xargs -0 -n1 php -l
 ```
 
-These results are local-clone acceptance. Clean-clone verification from the published final PHP branch remains blocked because the named repository URL returns 404 and the accessible equivalent still has the Node.js implementation on `master`.
+These commands were run in a fresh clone directly from the published GitHub tag. The test and lint outputs are retained in `docs/evidence/final-tag/`.

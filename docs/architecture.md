@@ -139,7 +139,7 @@ La administración puede gestionar globalmente publicaciones y aplicaciones. Una
 
 ## Dependencias de presentación y API
 
-Tailwind CSS Browser 4.3.5 se sirve desde `public/assets/tailwind-browser-4.3.5.js`, así que el estilo funcional no depende de un CDN. Plus Jakarta Sans se solicita desde Google Fonts; si falla, se usa una fuente de sistema. No se llama a una API de dominio ni se envían perfiles o postulaciones a terceros. La guía académica no está disponible en este checkout y sus requisitos de tipografía se deben confirmar cuando se reciba. La decisión de producto y el enriquecimiento funcional interno están en el [README](../README.md) y la [trazabilidad provisional](requirements-traceability.md).
+Tailwind CSS Browser 4.3.5 se sirve desde `public/assets/tailwind-browser-4.3.5.js`, así que el estilo funcional no depende de un CDN. Plus Jakarta Sans se solicita desde Google Fonts; si falla, se usa una fuente de sistema. No se llama a una API de dominio ni se envían perfiles o postulaciones a terceros. La guía académica suministrada se usa como fuente de la matriz de trazabilidad. No se afirma una tipografía institucional específica; la interfaz conserva las fuentes verificadas en el código.
 
 ## Runtime verificado
 

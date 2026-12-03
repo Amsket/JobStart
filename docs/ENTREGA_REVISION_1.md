@@ -1,3 +1,5 @@
+> **Documento histórico — Revisión 1.** Conservado como registro de su revisión original. Los estados de repositorio, tag y release que aparecen aquí son históricos y pueden ser anteriores a la publicación PHP `v1.0.0`. Consulta [`docs/ENTREGA_REVISION_FINAL.md`](ENTREGA_REVISION_FINAL.md), [`docs/release-verification.md`](release-verification.md) y [`docs/RELEASE_1.0.0.md`](RELEASE_1.0.0.md) para el estado actual.
+
 # Entrega de revisión 1
 
 **Proyecto:** JobStart<br>
