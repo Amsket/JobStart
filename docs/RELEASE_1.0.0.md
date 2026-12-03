@@ -12,7 +12,7 @@
 
 ## Corrección transparente del release
 
-El `v1.0.0` publicado originalmente apuntaba a una implementación Node.js. Con autorización del propietario, se preservó el tag anotado original completo bajo `legacy-node-v1.0.0`, cuyo objeto original es `ce20eae86a545607acaf94d108cfaa8c44160fe0` y cuyo commit resuelve a `e11bd1f4187244fa0fed46d1450b4caec9fa03d2`. Las notas anteriores de GitHub y del repositorio se archivaron en `docs/archive/`. La release antigua no tenía assets adjuntos. Ninguna rama o historia fue forzada ni eliminada.
+El `v1.0.0` publicado originalmente apuntaba a una implementación Node.js. Con autorización del propietario, se preservó el tag anotado original completo bajo `legacy-node-v1.0.0`, cuyo objeto original es `ce20eae86a545607acaf94d108cfaa8c44160fe0` y cuyo commit resuelve a `e11bd1f4187244fa0fed46d1450b4caec9fa03d2`. Las notas y la evidencia anteriores de la implementación Node.js se preservaron en [`docs/archive/legacy-node/`](archive/legacy-node/INDEX.md). La release antigua no tenía assets adjuntos. Ninguna rama o historia fue forzada ni eliminada.
 
 El nuevo `v1.0.0` apunta a la línea PHP integrada en `master` mediante el flujo `develop` → `release/1.0.0` → PR a `master`. El estado y los SHA actuales se registran en `docs/release-verification.md`.
 

@@ -74,7 +74,7 @@ The guide assigns 40 points to the final review (pp. 9–10). This is an evidenc
 
 The required Git flow is complete. PR #31 integrated the PHP application and evidence into `develop`; PR #32 advanced the existing `release/1.0.0` branch through a normal merge; PR #33 merged the PHP release into `master`. No branch was force-pushed or deleted.
 
-The original annotated Node `v1.0.0` tag was preserved exactly under `legacy-node-v1.0.0`, still resolving to the original Node commit. After merging PHP to `master`, `v1.0.0` was updated using a guarded expected-old-tag lease. GitHub release notes transparently describe the correction; prior notes are archived in `docs/archive/`. The earlier GitHub release had no attached assets. No reviewers or collaboration history are invented.
+The original annotated Node `v1.0.0` tag was preserved exactly under `legacy-node-v1.0.0`, still resolving to the original Node commit. After merging PHP to `master`, `v1.0.0` was updated using a guarded expected-old-tag lease. GitHub release notes transparently describe the correction; prior Node.js notes and evidence are preserved in [`docs/archive/legacy-node/`](archive/legacy-node/INDEX.md). The earlier GitHub release had no attached assets. No reviewers or collaboration history are invented.
 
 Exact branch/tag state is recorded in `docs/release-verification.md` and is reported again after documentation follow-up merges.
 
