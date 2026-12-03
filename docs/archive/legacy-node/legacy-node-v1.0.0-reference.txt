@@ -1,7 +1,0 @@
-Legacy Node.js release reference
-
-Original annotated tag object: ce20eae86a545607acaf94d108cfaa8c44160fe0
-Original peeled commit: e11bd1f4187244fa0fed46d1450b4caec9fa03d2
-Original tagger and timestamp are preserved inside the annotated tag object.
-The GitHub release had zero attached assets when inspected on 2026-12-02.
-The original GitHub release notes and repository release notes are archived alongside this manifest.
