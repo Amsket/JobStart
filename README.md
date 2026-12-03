@@ -84,7 +84,7 @@ La suite se volvió a ejecutar el 2 de diciembre de 2026 después de los cambios
 
 ## Release actual
 
-El repositorio canónico es [Amsket/JobStart](https://github.com/Amsket/JobStart). El release PHP 1.0.0 está integrado en `master` y publicado como [`v1.0.0`](https://github.com/Amsket/JobStart/releases/tag/v1.0.0). La etiqueta Node histórica se conserva como `legacy-node-v1.0.0`; el tag y las notas anteriores se archivaron. La instalación desde un clon limpio del tag pasó 208 pruebas y PHP lint. Consulta [la verificación de release](docs/release-verification.md) y [el informe final](docs/ENTREGA_REVISION_FINAL.md).
+El repositorio canónico es [Amsket/JobStart](https://github.com/Amsket/JobStart). El release PHP 1.0.0 está integrado en `master` y publicado como [`v1.0.0`](https://github.com/Amsket/JobStart/releases/tag/v1.0.0). La etiqueta anterior se conserva como `legacy-node-v1.0.0`; la documentación y evidencia de esa implementación están preservadas en el [archivo histórico Node.js](docs/archive/legacy-node/INDEX.md). Ese contenido no es una guía para la aplicación PHP actual. La instalación desde un clon limpio del tag pasó 208 pruebas y PHP lint. Consulta [la verificación de release](docs/release-verification.md) y [el informe final](docs/ENTREGA_REVISION_FINAL.md).
 
 ## Documentación académica
 

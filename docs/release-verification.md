@@ -9,7 +9,7 @@
 - PHP release was merged into `master` through [PR #33](https://github.com/Amsket/JobStart/pull/33).
 - Original annotated Node `v1.0.0` object `ce20eae86a545607acaf94d108cfaa8c44160fe0` is preserved as `legacy-node-v1.0.0`, still peeling to `e11bd1f4187244fa0fed46d1450b4caec9fa03d2`.
 - Corrected `v1.0.0` is an annotated PHP tag on master. It was updated with a guarded expected-old-tag lease; no branch was force-pushed or deleted.
-- The prior GitHub release body and repository release notes are archived under `docs/archive/`; the prior release had no assets.
+- The prior GitHub release body, Node.js setup documents, and historical evidence are preserved in [`docs/archive/legacy-node/`](archive/legacy-node/INDEX.md); the prior release had no assets.
 
 ## Verified release reference
 
@@ -46,7 +46,7 @@ The browser emitted a console “resource 403” message for the deliberately un
 | Gate | Result | Evidence |
 |---|---|---|
 | Canonical repo, branches and release PR | VERIFIED | PR #31, #32, #33; branch refs above |
-| Original tag and release notes preserved | VERIFIED | `legacy-node-v1.0.0`, `docs/archive/` |
+| Original tag and release notes preserved | VERIFIED | `legacy-node-v1.0.0`, `docs/archive/legacy-node/` |
 | PHP `v1.0.0` tag points to master | VERIFIED | Git tag object and peeled commit above |
 | Automated suite and PHP syntax | VERIFIED | 208 passed; 10 lint checks; `docs/evidence/final-tag/` |
 | All three roles and persistence | VERIFIED | Tag-clone browser evidence and SQLite checks |
