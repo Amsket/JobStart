@@ -7,7 +7,7 @@
 - Persistencia: SQLite mediante node:sqlite.
 - Integración externa: ninguna.
 
-La guía de la materia enumera PHP + SQLite, JavaScript + Firebase, o PHP + SQLite + API externa. El stack actual Node.js + SQLite no coincide literalmente con las opciones. Es un riesgo académico aunque la aplicación satisfaga los flujos funcionales.
+La guía de la materia permite PHP + SQLite, JavaScript + Firebase o PHP + SQLite + API externa. Node.js + SQLite no aparece entre esas opciones, aunque la aplicación cubra los flujos funcionales. Hay que confirmar con el instructor si acepta esta diferencia.
 
 ## Rutas posibles
 
@@ -19,8 +19,8 @@ La guía de la materia enumera PHP + SQLite, JavaScript + Firebase, o PHP + SQLi
 
 ## Recomendación
 
-La opción de menor riesgo para cumplir literalmente la lista parece PHP + SQLite: reutilizar HTML/CSS/JavaScript, modelo relacional, semilla y reglas de negocio como especificación, y migrar solo la capa de servidor. Esto sigue siendo una reescritura mayor, no un ajuste pequeño. No se inició sin autorización explícita y aclaración del criterio del docente.
+Para acercarse a la lista con menos cambios de arquitectura, PHP + SQLite parece la ruta más directa: se conservarían la interfaz, el modelo, los datos semilla y las reglas, y se reescribiría el servidor. Sigue siendo una reescritura importante. No se inició mientras falta la decisión del instructor.
 
 ## Decisión y pendiente académico
 
-El proyecto se conserva con Node.js + SQLite. La verificación funcional y técnica se documenta por separado; crear el release no significa que este stack cumpla literalmente las opciones enumeradas ni que el instructor haya aprobado la excepción. La persona autora debe solicitar al instructor confirmación. Si se exige cumplimiento literal, hará falta autorización y una migración planificada a PHP + SQLite antes de afirmar cumplimiento académico.
+El proyecto conserva Node.js + SQLite. El release v1.0.0 acredita una versión técnica; no demuestra que el stack cumpla la lista ni que el instructor haya aceptado la excepción. Falta consultar al instructor. Si exige cumplimiento literal, se necesitará autorización para planear la migración a PHP + SQLite.

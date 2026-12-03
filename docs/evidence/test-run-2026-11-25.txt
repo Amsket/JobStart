@@ -1,0 +1,108 @@
+PASS  Inicio público carga desde una base vacía (HTTP 200, esperado 200)
+PASS  La base de demostración contiene publicaciones ficticias visibles
+PASS  La cookie de sesión incluye HttpOnly y SameSite
+PASS  Formulario de inicio de sesión carga (HTTP 200, esperado 200)
+PASS  Formulario de registro carga (HTTP 200, esperado 200)
+PASS  Detalle de oportunidad abierta carga (HTTP 200, esperado 200)
+PASS  Detalle presenta descripción y requisitos
+PASS  Detalle de oportunidad cerrada no es público (HTTP 404, esperado 404)
+PASS  POST sin token CSRF se rechaza (HTTP 419, esperado 419)
+PASS  Búsqueda con cadena de SQL injection responde sin error (HTTP 200, esperado 200)
+PASS  La búsqueda maliciosa se trata como texto y no amplía resultados
+PASS  Filtro de modalidad carga (HTTP 200, esperado 200)
+PASS  Filtro remoto limita los resultados
+PASS  Contraseña incorrecta redirige sin iniciar sesión (HTTP 303, esperado 303)
+PASS  Mensaje de error de acceso es legible (HTTP 200, esperado 200)
+PASS  Formulario de sesión vuelve a estar disponible
+PASS  Estudiante inicia sesión (HTTP 303, esperado 303)
+PASS  El ID de sesión cambia al autenticarse
+PASS  Estudiante accede a su perfil (HTTP 200, esperado 200)
+PASS  Estudiante accede a su portafolio (HTTP 200, esperado 200)
+PASS  Estudiante accede a sus postulaciones (HTTP 200, esperado 200)
+PASS  Estudiante no entra al panel de empresa (HTTP 403, esperado 403)
+PASS  Estudiante no entra a administración (HTTP 403, esperado 403)
+PASS  Enlace javascript se rechaza en el servidor (HTTP 303, esperado 303)
+PASS  El enlace con esquema peligroso no se conserva
+PASS  Perfil guarda datos profesionales válidos (HTTP 303, esperado 303)
+PASS  Biografía se escapa frente a XSS almacenado
+PASS  Habilidades y enlaces se guardan y presentan
+PASS  Proyecto se crea (HTTP 303, esperado 303)
+PASS  Título de proyecto se escapa frente a XSS
+PASS  Proyecto propio se edita (HTTP 303, esperado 303)
+PASS  La modificación de proyecto ajeno se rechaza sin revelar su contenido (HTTP 303, esperado 303)
+PASS  Proyecto ajeno permanece intacto
+PASS  Proyecto propio se elimina (HTTP 303, esperado 303)
+PASS  El borrado de proyecto se refleja en SQLite
+PASS  Postulación duplicada se rechaza con mensaje y redirección (HTTP 303, esperado 303)
+PASS  La restricción UNIQUE conserva una sola postulación
+PASS  Empresa inicia sesión (HTTP 303, esperado 303)
+PASS  Empresa abre su panel (HTTP 200, esperado 200)
+PASS  Formulario de nueva oportunidad precarga la organización (HTTP 200, esperado 200)
+PASS  La empresa se precarga en el formulario de publicación
+PASS  Empresa no entra a administración (HTTP 403, esperado 403)
+PASS  Empresa publica una oportunidad (HTTP 303, esperado 303)
+PASS  Publicación de empresa se persiste
+PASS  Empresa edita su oportunidad (HTTP 303, esperado 303)
+PASS  Edición propia queda en SQLite
+PASS  Estudiante envía postulación a una oportunidad propia de la empresa (HTTP 303, esperado 303)
+PASS  Estado nuevo aparece en seguimiento (HTTP 200, esperado 200)
+PASS  Seguimiento muestra título y estado de la oportunidad
+PASS  Empresa ve candidaturas de su oportunidad (HTTP 200, esperado 200)
+PASS  Empresa puede identificar a la persona postulante
+PASS  Empresa abre perfil y portafolio del postulante (HTTP 200, esperado 200)
+PASS  Inspección muestra proyectos profesionales
+PASS  Empresa acepta una postulación pendiente (HTTP 303, esperado 303)
+PASS  Estado aceptado aparece en candidaturas (HTTP 200, esperado 200)
+PASS  Transición posterior desde aceptada se rechaza (HTTP 303, esperado 303)
+PASS  Estado terminal aceptada no cambia
+PASS  Segunda empresa inicia sesión (HTTP 303, esperado 303)
+PASS  Segunda empresa accede a su panel (HTTP 200, esperado 200)
+PASS  Segunda empresa no entra a administración (HTTP 403, esperado 403)
+PASS  Empresa no puede abrir el editor de otra empresa (HTTP 404, esperado 404)
+PASS  POST de edición de vacante ajena se rechaza (HTTP 303, esperado 303)
+PASS  Vacante de otra empresa permanece intacta
+PASS  Empresa no puede cerrar o eliminar una vacante ajena
+PASS  Empresa no recibe datos de candidaturas ajenas (HTTP 303, esperado 303)
+PASS  Solicitud a oportunidad cerrada se rechaza en el servidor (HTTP 303, esperado 303)
+PASS  No se crea solicitud para vacante cerrada
+PASS  Oportunidad vencida desaparece del catálogo (HTTP 404, esperado 404)
+PASS  Postulación directa a vacante vencida se rechaza (HTTP 303, esperado 303)
+PASS  No se crea solicitud vencida
+PASS  Empresa acepta candidatura de vacante propia (HTTP 303, esperado 303)
+PASS  Estado de aplicación inválido se rechaza (HTTP 303, esperado 303)
+PASS  Estado inválido no modifica candidatura
+PASS  Decisiones de candidaturas de otra organización no se ven afectadas
+PASS  Estudiante no inspecciona perfil de postulante (HTTP 403, esperado 403)
+PASS  Empresa cierra una oportunidad propia
+PASS  Cerrar una vacante cerrada no cambia su estado
+PASS  Empresa elimina lógicamente una vacante propia
+PASS  El borrado lógico conserva historial de postulaciones
+PASS  Segundo estudiante inicia sesión (HTTP 303, esperado 303)
+PASS  Estudiante envía postulación a una vacante de la segunda empresa (HTTP 303, esperado 303)
+PASS  Administración inicia sesión (HTTP 303, esperado 303)
+PASS  Administración ve oportunidades y postulaciones globales (HTTP 200, esperado 200)
+PASS  Administración abre formulario de creación global (HTTP 200, esperado 200)
+PASS  Administración crea una oportunidad para empresa elegida (HTTP 303, esperado 303)
+PASS  Oportunidad global queda asignada a la publicadora elegida
+PASS  Administración edita publicación de cualquier empresa (HTTP 303, esperado 303)
+PASS  Edición global se guarda
+PASS  Administración resuelve una postulación de cualquier empresa (HTTP 303, esperado 303)
+PASS  Decisión administrativa global se guarda
+PASS  Administración cierra una vacante global
+PASS  Administración elimina globalmente sin borrar historial
+PASS  El historial permanece después de borrar la publicación
+PASS  Registro acepta cuenta válida e ignora rol enviado por el cliente (HTTP 303, esperado 303)
+PASS  El usuario no puede elevar su rol al registrarse
+PASS  Nombre de registro también se escapa al renderizar
+PASS  Nombre demasiado corto se rechaza en el servidor (HTTP 303, esperado 303)
+PASS  Correo duplicado se rechaza (HTTP 303, esperado 303)
+PASS  Contraseña corta se rechaza en el servidor (HTTP 303, esperado 303)
+PASS  Dos solicitudes HTTP concurrentes completan su respuesta
+PASS  Dos solicitudes simultáneas producen una única fila de postulación
+PASS  Servidor reiniciado vuelve a cargar la aplicación (HTTP 200, esperado 200)
+PASS  Oportunidades persisten tras reiniciar el proceso PHP
+PASS  Contenido renderizado permanece disponible tras reinicio
+PASS  Cierre de sesión se ejecuta mediante POST (HTTP 303, esperado 303)
+PASS  La sesión cerrada ya no accede al perfil privado (HTTP 303, esperado 303)
+
+Resultado: 106 aprobadas, 0 fallidas.

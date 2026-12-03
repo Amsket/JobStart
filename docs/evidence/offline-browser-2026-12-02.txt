@@ -1,0 +1,18 @@
+Prueba en navegador con bloqueo de HTTPS. Chrome/Playwright sobre 127.0.0.1:8011.
+### Result
+"{\"viewport\":[1440,900],\"scrollWidth\":1440,\"background\":\"rgb(247, 249, 248)\",\"external\":[\"https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap\"]}"
+### Ran Playwright code
+```js
+await page.evaluate('() => (JSON.stringify({viewport:[innerWidth,innerHeight],scrollWidth:document.documentElement.scrollWidth,background:getComputedStyle(document.body).backgroundColor,external:performance.getEntriesByType(\'resource\').filter(x=>x.name.startsWith(\'https:\')).map(x=>x.name)}))');
+```
+### Result
+197. [GET] http://127.0.0.1:8011/?r=admin => [403] Forbidden
+198. [GET] https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap => [503] Service Unavailable
+199. [GET] http://127.0.0.1:8011/assets/app.css => [200] OK
+200. [GET] http://127.0.0.1:8011/assets/tailwind-browser-4.3.5.js => [200] OK
+201. [GET] http://127.0.0.1:8011/assets/app.js => [200] OK
+### Result
+Total messages: 2 (Errors: 2, Warnings: 0)
+
+[ERROR] Failed to load resource: the server responded with a status of 403 (Forbidden) @ http://127.0.0.1:8011/?r=admin:1
+[ERROR] Failed to load resource: the server responded with a status of 503 (Service Unavailable) @ https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap:1

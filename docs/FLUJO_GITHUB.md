@@ -2,16 +2,16 @@
 
 ## Estado actualizado
 
-La raíz Git es esta carpeta. El repositorio padre y su remoto no se modificaron. El repositorio privado está en [Amsket/JobStart](https://github.com/Amsket/JobStart), con origin apuntando a ese URL.
+La raíz Git de JobStart es esta carpeta y `origin` apunta al [repositorio privado](https://github.com/Amsket/JobStart). El repositorio padre no se modificó.
 
 - master conserva el commit base 5160bb1; `develop` integra los cambios aprobados por PR.
 - `feature/evidencias-revision-1`, `feature/validaciones-pruebas` y `feature/evidencias-finales` están publicadas.
 - master es la rama predeterminada de GitHub. `release/1.0.0` se creó desde `develop` para preparar el release.
-- PR #1 se integró en develop mediante merge commit ad18f58; no se registró revisión de otro integrante.
-- PR #14 de pruebas se integró mediante merge commit fd14c5a. Su descripción declara autoevaluación asistida; no se atribuye aprobación humana.
-- PR #15 integró la verificación browser y la documentación de evidencias finales en `develop` mediante merge commit e163d61.
-- El proyecto tiene una persona; no existe revisión de otro integrante. La autoevaluación asistida no se atribuye a una persona revisora.
-- Las pruebas automatizadas y las verificaciones manuales están documentadas; el release PR aún no se abrió.
+- PR #1 se integró en `develop` con el merge commit `ad18f58`; no tuvo revisión de otro integrante.
+- PR #14 añadió pruebas y PR #15 añadió evidencia de navegador; ambos se integraron en `develop`. Sus autoevaluaciones asistidas no equivalen a aprobación humana.
+- El proyecto es individual y no tuvo revisión de pares.
+- PR #16 se integró en `master` mediante merge commit e11bd1f; `v1.0.0` apunta a ese commit y el [release publicado](https://github.com/Amsket/JobStart/releases/tag/v1.0.0) contiene las notas.
+- La sincronización `release/1.0.0` → `develop` se integró mediante [PR #17](https://github.com/Amsket/JobStart/pull/17), merge commit `4cceb8b10763141071ab5ca0fb57e87ea909877e`.
 
 ## Ramas de la guía
 
@@ -24,8 +24,8 @@ El código original de HU-01 a HU-09 quedó en el commit inicial local; no se in
 
 ## Publicación y revisión individual
 
-Los pasos iniciales ya se realizaron. Se trata de un proyecto académico individual (1 integrante). La guía exige que revise otro integrante solo cuando el equipo tenga más de una persona. Puede documentarse una auditoría asistida por IA sin presentarla como aprobación humana independiente; el autor realiza la integración legítima del PR. No usar el remoto del directorio padre.
+El proyecto es individual. La auditoría asistida por IA se identifica como tal y no como aprobación humana. Los PR se integraron sin atribuir revisiones a otra persona.
 
 ## Release
 
-`release/1.0.0` parte de `develop` después de las verificaciones. Antes de integrar a `master`, revisar el diff y las notas en [RELEASE_1.0.0.md](RELEASE_1.0.0.md). La excepción académica de Node.js + SQLite queda pendiente de respuesta del instructor y el release no afirmará cumplimiento de esa restricción. El orden es `feature/* → develop → release/1.0.0 → master`; después, abrir el PR de sincronización `release/1.0.0 → develop`.
+`release/1.0.0` partió de `develop`. El [PR #16](https://github.com/Amsket/JobStart/pull/16) se integró en `master`; el tag `v1.0.0` apunta a `e11bd1f4187244fa0fed46d1450b4caec9fa03d2` y el [release está publicado](https://github.com/Amsket/JobStart/releases/tag/v1.0.0). El [PR #17](https://github.com/Amsket/JobStart/pull/17) sincronizó los cambios con `develop`. Falta consultar al instructor sobre Node.js + SQLite; no se afirma que cumpla la restricción tecnológica.

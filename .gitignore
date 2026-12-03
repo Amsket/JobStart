@@ -1,4 +1,4 @@
-node_modules/
-data/*.sqlite*
-.DS_Store
-coverage/
+/storage/*.sqlite
+/storage/*.sqlite-*
+/storage/*.log
+/.DS_Store
