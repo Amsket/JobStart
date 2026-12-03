@@ -22,12 +22,12 @@ Local review of the PHP code and integration suite at baseline commit `9cc8dc47f
 
 ## Result
 
-The local automated review found no reproducible defect in the tested scenarios. The December 2, 2026 run reported 208 passed and 0 failed, including expiry/closure, cross-account access, XSS, CSRF, duplicate and concurrency cases. Runtime: PHP 8.6.0 and SQLite 3.54.1. The full run is `docs/evidence/test-run-2026-12-02-final.txt`.
+The final direct GitHub tag clone was tested on December 2, 2026 at `v1.0.0` / `154cad75b21fe87dc49fbfc557600fa1cb711aab`. The suite reported 208 passed and 0 failed, including expiry/closure, cross-account access, XSS, CSRF, duplicate and concurrency cases. All 10 PHP files passed lint. Runtime: PHP 8.6.0 and SQLite 3.54.1. Logs are in `docs/evidence/final-tag/`.
 
 ## Limitations
 
 - There is no general brute-force protection, rate limiting, or password recovery; these were not present as user-facing features.
 - The `Secure` cookie flag depends on HTTPS. The local presentation server uses HTTP and is not a public production configuration.
 - Google Fonts remains external but optional; local system fonts are used as fallback.
-- No remote deployment dynamic test or external security scanner was run.
-- The final PHP release has not been published to a stable remote branch; remote release security verification remains blocked.
+- No public production deployment dynamic test or external security scanner was run.
+- The final release was verified from a private GitHub clone; the instructor’s access to that private repository remains unverified.

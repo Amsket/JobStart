@@ -1,6 +1,6 @@
 # Guía de defensa técnica
 
-Las respuestas describen la implementación actual. Ajusta los conceptos a la guía de la asignatura cuando se reciba.
+Las respuestas describen la implementación del tag `v1.0.0` y se contrastaron con la guía académica suministrada.
 
 ## ¿Por qué PHP?
 
@@ -44,7 +44,7 @@ La suite `tests/integration.php` inicia un servidor PHP, hace peticiones HTTP co
 
 ## ¿Cómo se ramifica y libera?
 
-Este checkout local conserva `develop`, `master` y ramas feature; no tiene remote. La publicación PHP histórica estuvo en PR #28–#30 de `Amsket/JobStart`, pero actualmente ese repositorio y su rama por defecto deben inspeccionarse antes de concluir que sigue conteniendo PHP. No existe un remote confirmable `Amsket/Jobstart-PHP`; `v1.0.0` histórica no se debe mover.
+El flujo de release se completó en el repositorio canónico `Amsket/JobStart`: PR #31 integró la línea PHP a `develop`, PR #32 avanzó la rama existente `release/1.0.0` mediante un merge normal, y PR #33 integró esa rama a `master`. El `v1.0.0` Node original se conserva con el nombre `legacy-node-v1.0.0`; el nuevo tag anotado `v1.0.0` apunta al commit PHP probado en master. La corrección fue autorizada y se documenta en el release y en `docs/release-verification.md`.
 
 ## Límites y mejoras posibles
 

@@ -1,3 +1,5 @@
+> **Documento histórico — Revisión 2.** Conservado como registro de su revisión original. Los estados de repositorio, tag y release que aparecen aquí son históricos y pueden ser anteriores a la publicación PHP `v1.0.0`. Consulta [`docs/ENTREGA_REVISION_FINAL.md`](ENTREGA_REVISION_FINAL.md), [`docs/release-verification.md`](release-verification.md) y [`docs/RELEASE_1.0.0.md`](RELEASE_1.0.0.md) para el estado actual.
+
 # Plantilla de entrega — Revisión 2
 
 > Documento histórico de 25–26 de noviembre de 2026. No describe por sí solo la release final del 2 de diciembre. Ver `ENTREGA_REVISION_FINAL.md` y `release-verification.md` para el estado actual.

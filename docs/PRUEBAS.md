@@ -1,3 +1,5 @@
+> **Documento histórico — Matriz histórica de pruebas.** Conservado como registro de su revisión original. Los estados de repositorio, tag y release que aparecen aquí son históricos y pueden ser anteriores a la publicación PHP `v1.0.0`. Consulta [`docs/ENTREGA_REVISION_FINAL.md`](ENTREGA_REVISION_FINAL.md), [`docs/release-verification.md`](release-verification.md) y [`docs/RELEASE_1.0.0.md`](RELEASE_1.0.0.md) para el estado actual.
+
 # Matriz de pruebas
 
 Ejecuta `npm test` para correr las pruebas de API. Cada ejecución usa y elimina una base SQLite temporal; los datos locales de demostración no cambian.
