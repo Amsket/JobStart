@@ -24,6 +24,10 @@ find app public tests scripts -name '*.php' -print0 | xargs -0 -n1 php -l
 
 Actual result: **208 passed, 0 failed**; all **10 PHP files** passed syntax validation. The exact timed records are in `docs/evidence/test-run-2026-12-02-final.txt`, `docs/evidence/php-lint-2026-12-02-final.txt`, and runtime details in `docs/evidence/runtime-check-2026-12-02.txt`.
 
+## Final PHP-only submission cleanup re-run — December 2, 2026
+
+After removing obsolete submission material and rewriting the PHP setup documentation, the complete suite was executed again against source commit `eff340de6f3a7e7ed48e156cbb7f28a95ca9b66d`. Application and test files were unchanged by this documentation-only cleanup. Result: **208 passed, 0 failed**. The exact command and full output are in `docs/evidence/test-run-2026-12-02-php-only-cleanup.txt`. All 10 PHP files also passed `php -l`.
+
 ## Negative and regression cases
 
 The suite verifies server-side rejection for an expired or closed opportunity, cross-account profile/project modification, duplicate and concurrent applications, missing CSRF tokens, unauthorized administration, invalid URLs, oversized fields, and invalid registration. It compares persisted database state, not just frontend messages.
