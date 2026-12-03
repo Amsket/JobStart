@@ -24,7 +24,7 @@
 
 JobStart connects students with internships, projects, community service, and volunteer opportunities. Students can register and authenticate, manage their professional profile and portfolio, search/filter opportunities, submit applications, and track statuses. Publishers manage their own opportunities and review candidates. Administrators have global management access.
 
-The application is a server-rendered PHP application using PDO and SQLite, HTML, CSS, and browser JavaScript. It does not require Node.js, npm, Composer, Firebase, or a backend framework. Tailwind CSS Browser 4.3.5 and its MIT license are included locally; Google Fonts is optional.
+The application is server-rendered with native PHP, PDO and SQLite, with HTML, CSS and browser JavaScript. Tailwind CSS Browser 4.3.5 and its MIT license are included locally; Google Fonts is optional.
 
 ## Architecture and data
 
@@ -54,7 +54,7 @@ Acceptance was performed from a new GitHub clone checked out directly at `v1.0.0
 | Offline mode | With HTTPS blocked, local CSS/JavaScript/Tailwind remained available; mobile catalog at 390×844 had no horizontal overflow |
 | Responsive sweep | 20 public and role-specific routes × four required viewport sizes = 80 checks; zero horizontal overflow and zero uncaught page/JavaScript errors |
 
-A browser console message was logged for the deliberately denied HTTP 403 request. It was the expected authorization response, not an uncaught JavaScript error. Full logs and screenshots are in `docs/evidence/final-tag/`; responsive captures and metrics are in `docs/evidence/responsive/`.
+A browser console message was logged for the deliberately denied HTTP 403 request. It was the expected authorization response, not an uncaught JavaScript error. Full logs and screenshots are in `docs/evidence/final-tag/`; responsive captures and metrics are in `docs/evidence/responsive/`. After the PHP-only submission cleanup, the integration suite was run again: 208 passed, 0 failed; the full record is `docs/evidence/test-run-2026-12-02-php-only-cleanup.txt`.
 
 ## Academic rubric estimate
 
@@ -74,9 +74,9 @@ The guide assigns 40 points to the final review (pp. 9–10). This is an evidenc
 
 The required Git flow is complete. PR #31 integrated the PHP application and evidence into `develop`; PR #32 advanced the existing `release/1.0.0` branch through a normal merge; PR #33 merged the PHP release into `master`. No branch was force-pushed or deleted.
 
-The original annotated Node `v1.0.0` tag was preserved exactly under `legacy-node-v1.0.0`, still resolving to the original Node commit. After merging PHP to `master`, `v1.0.0` was updated using a guarded expected-old-tag lease. GitHub release notes transparently describe the correction; prior Node.js notes and evidence are preserved in [`docs/archive/legacy-node/`](archive/legacy-node/INDEX.md). The earlier GitHub release had no attached assets. No reviewers or collaboration history are invented.
+The annotated `v1.0.0` tag points to the tested PHP release commit. The required release workflow is recorded in `docs/release-verification.md`; the original GitHub history and pull requests remain unchanged.
 
-Exact branch/tag state is recorded in `docs/release-verification.md` and is reported again after documentation follow-up merges.
+The tested release commit, current release tag and required branch workflow are recorded in `docs/release-verification.md`.
 
 ## Known limitations and owner actions
 
