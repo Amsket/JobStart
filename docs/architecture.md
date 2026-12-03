@@ -2,9 +2,24 @@
 
 ## Resumen
 
-JobStart es una aplicación monolítica renderizada en servidor, implementada con PHP nativo y SQLite mediante PDO. `public/index.php` valida solicitudes y roles, `app/domain.php` concentra validaciones y reglas de negocio, `app/database.php` inicializa y migra el esquema, `app/security.php` gestiona sesión/CSRF/escape/permisos y `app/views.php` genera HTML en español. Las vistas usan clases Tailwind CSS Browser CDN 4.3.5, Google Font Plus Jakarta Sans, una hoja CSS pequeña y JavaScript nativo.
+JobStart es una aplicación monolítica renderizada en servidor, implementada con PHP nativo y SQLite mediante PDO. `public/index.php` valida solicitudes y roles, `app/domain.php` concentra validaciones y reglas de negocio, `app/database.php` inicializa y migra el esquema, `app/security.php` gestiona sesión/CSRF/escape/permisos y `app/views.php` genera HTML en español. Las vistas usan Tailwind CSS Browser 4.3.5 incluido localmente, Google Font Plus Jakarta Sans opcional, una hoja CSS pequeña y JavaScript nativo.
 
 El servidor de desarrollo escucha en `127.0.0.1:8001`. `public/router.php` entrega activos estáticos y envía las demás rutas a `public/index.php`. El código de servidor y los datos SQLite viven fuera de la carpeta pública.
+
+## Ciclo de una solicitud
+
+```mermaid
+flowchart LR
+    B[Cliente navegador] --> R[public/router.php]
+    R -->|activo estático| A[public/assets]
+    R -->|ruta o formulario| I[public/index.php]
+    I --> S[app/security.php\nSesión · CSRF · rol]
+    S --> D[app/domain.php\nValidación · propiedad · reglas]
+    D --> P[app/database.php\nPDO · transacción]
+    P --> Q[(SQLite local)]
+    I --> V[app/views.php\nHTML español]
+    V --> B
+```
 
 ## Archivos principales
 
@@ -124,7 +139,7 @@ La administración puede gestionar globalmente publicaciones y aplicaciones. Una
 
 ## Dependencias de presentación y API
 
-La guía oficial pide Tailwind y Google Fonts, por lo que el navegador solicita los estilos Tailwind CSS Browser CDN 4.3.5 y la fuente Plus Jakarta Sans. Son recursos de presentación. No se llama a una API externa ni se envían perfiles o postulaciones a terceros: el MVP se cubre con reglas locales y SQLite. La justificación y el enriquecimiento funcional interno están en el [README](../README.md) y la [trazabilidad de rúbrica](rubric-review.md).
+Tailwind CSS Browser 4.3.5 se sirve desde `public/assets/tailwind-browser-4.3.5.js`, así que el estilo funcional no depende de un CDN. Plus Jakarta Sans se solicita desde Google Fonts; si falla, se usa una fuente de sistema. No se llama a una API de dominio ni se envían perfiles o postulaciones a terceros. La guía académica no está disponible en este checkout y sus requisitos de tipografía se deben confirmar cuando se reciba. La decisión de producto y el enriquecimiento funcional interno están en el [README](../README.md) y la [trazabilidad provisional](requirements-traceability.md).
 
 ## Runtime verificado
 
