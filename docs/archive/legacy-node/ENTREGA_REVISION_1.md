@@ -1,4 +1,4 @@
-> **Documento histórico — Revisión 1.** Conservado como registro de su revisión original. Los estados de repositorio, tag y release que aparecen aquí son históricos y pueden ser anteriores a la publicación PHP `v1.0.0`. Consulta [`docs/ENTREGA_REVISION_FINAL.md`](ENTREGA_REVISION_FINAL.md), [`docs/release-verification.md`](release-verification.md) y [`docs/RELEASE_1.0.0.md`](RELEASE_1.0.0.md) para el estado actual.
+> **Documento histórico — Revisión 1.** Conservado como registro de su revisión original. Los estados de repositorio, tag y release que aparecen aquí son históricos y pueden ser anteriores a la publicación PHP `v1.0.0`. Consulta [current PHP delivery report](../../../docs/ENTREGA_REVISION_FINAL.md), [PHP release verification](../../../docs/release-verification.md) y [PHP release notes](../../../docs/RELEASE_1.0.0.md) para el estado actual.
 
 # Entrega de revisión 1
 
@@ -50,7 +50,7 @@ Se requiere Node.js 22.5 o posterior y npm 10 o posterior. Desde la carpeta del 
 
 4. Abrir http://127.0.0.1:3000.
 
-La base local se crea en data/jobstart.sqlite usando database/schema.sql y database/seed.sql en la primera ejecución. Las cuentas de demostración están en [README.md](../README.md). La guía completa de ejecución está también en ese archivo.
+La base local se crea en data/jobstart.sqlite usando database/schema.sql y database/seed.sql en la primera ejecución. Las cuentas de demostración están en [historical Node.js README](README.md). La guía completa de ejecución está también en ese archivo.
 
 ## 5. Modelo de datos y cambios en esta revisión
 
