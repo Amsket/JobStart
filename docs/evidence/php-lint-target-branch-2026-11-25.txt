@@ -1,9 +1,0 @@
-No syntax errors detected in app/domain.php
-No syntax errors detected in app/views.php
-No syntax errors detected in app/database.php
-No syntax errors detected in app/bootstrap.php
-No syntax errors detected in app/seed.php
-No syntax errors detected in app/security.php
-No syntax errors detected in public/index.php
-No syntax errors detected in public/router.php
-No syntax errors detected in tests/integration.php

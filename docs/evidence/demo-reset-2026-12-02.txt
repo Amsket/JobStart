@@ -1,5 +1,0 @@
-Fecha: 2026-12-02 (America/Mexico_City)
-Comando: JOBSTART_DB=/tmp/jobstart-release-reset-sentinel.sqlite php scripts/reset-demo.php
-Base de demostración reiniciada: storage/demo.sqlite (6 cuentas, 7 oportunidades).
-Verificación: centinela externo conservado; la ruta JOBSTART_DB externa no se creó; storage/jobstart.sqlite conservó su hash; storage/demo.sqlite contiene 6 cuentas y 7 oportunidades; integrity_check=ok.
-Prueba de symlink: el reset terminó con error y no alteró el destino; se restauró la base demo sintética.
